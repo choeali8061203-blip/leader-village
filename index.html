@@ -7,8 +7,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="승리 리더마을">
 <title>2026 승리 리더마을</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--ui:'Jua','Gowun Dodum',system-ui,sans-serif;--pf:'Galmuri11','Gowun Dodum',system-ui,sans-serif;--navy:#1b1747;--navy2:#2f2a6b;--gold:#ffc857;--cream:#fdfbf2;--wood:#b07a4a;--wood-d:#4a2d17;--ink:#2b2140;--pink:#f4b6c8;--red:#e0523a}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -415,20 +417,25 @@ function mkLocal(){
     async del(c,id){if(st[c])delete st[c][id];save()},
     inc:n=>({__inc:n})};
 }
-let DB=mkLocal();
+let REAL=mkLocal(),READY=null;
+const DB={get mode(){return REAL.mode},
+  async getDoc(...a){await READY;return REAL.getDoc(...a)},async setDoc(...a){await READY;return REAL.setDoc(...a)},
+  async list(...a){await READY;return REAL.list(...a)},async add(...a){await READY;return REAL.add(...a)},async del(...a){await READY;return REAL.del(...a)},
+  inc:n=>({__inc:n})};
 async function initDB(){
   if(!FIREBASE_CONFIG) return;
   try{
     const A=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');
     const F=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');
     const f=F.getFirestore(A.initializeApp(FIREBASE_CONFIG));
-    DB={mode:'firebase',
+    const conv=o=>(o&&typeof o==='object'&&!Array.isArray(o))?(o.__inc!==undefined?F.increment(o.__inc):Object.fromEntries(Object.entries(o).map(([k,v])=>[k,conv(v)]))):o;
+    REAL={mode:'firebase',
       async getDoc(c,id){const s=await F.getDoc(F.doc(f,c,id));return s.exists()?s.data():null},
-      async setDoc(c,id,data){await F.setDoc(F.doc(f,c,id),data,{merge:true})},
+      async setDoc(c,id,data){await F.setDoc(F.doc(f,c,id),conv(data),{merge:true})},
       async list(c,fl=[]){const cs=fl.map(([k,v])=>F.where(k,'==',v));const q=cs.length?F.query(F.collection(f,c),...cs):F.collection(f,c);const s=await F.getDocs(q);return s.docs.map(d=>({id:d.id,...d.data()}))},
-      async add(c,data){return (await F.addDoc(F.collection(f,c),data)).id},
+      async add(c,data){return (await F.addDoc(F.collection(f,c),conv(data))).id},
       async del(c,id){await F.deleteDoc(F.doc(f,c,id))},
-      inc:n=>F.increment(n)};
+      inc:n=>({__inc:n})};
   }catch(e){console.error(e);setTimeout(()=>toast('서버 연결 실패 → 체험 모드로 열렸어요'),600)}
 }
 
@@ -878,7 +885,8 @@ SCREENS.wall=async()=>{const t=RT;view.innerHTML=`<div class="screen brick">${ba
 ACT.nopen=el=>{const h=TMP.vs[+el.dataset.i];modal(`<h3>${esc(hdisp(h.id))}의 말씀</h3><div class="paper" style="max-width:none"><div class="to">나의 말씀</div><div class="tx" style="min-height:40px">${esc(h.verse.left||'-')}</div><div class="to" style="margin-top:12px">나의 1년</div><div class="tx" style="min-height:40px">${esc(h.verse.right||'-')}</div></div><div class="mbtns"><button class="btn-gold sm" data-act="close">닫기</button></div>`)};
 
 /* ===== 시작 ===== */
-(async function boot(){await initDB();await refreshCfg();render();try{history.replaceState({n:1},'')}catch(e){HIST=false}})();
+(function boot(){READY=initDB();render();try{history.replaceState({n:1},'')}catch(e){HIST=false}
+  READY.then(refreshCfg).then(()=>{if(cur().name==='lobby'&&!DRG&&!$('#layer').children.length)render()})})();
 </script>
 </body>
 </html>
