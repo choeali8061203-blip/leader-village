@@ -54,6 +54,7 @@ input,textarea,select{font-family:inherit;font-size:16px}
 .empty{color:#bfb9e6;font-size:13px;text-align:center;padding:24px 10px;line-height:1.6}
 .nb{position:absolute;top:-8px;right:-8px;background:var(--red);color:#fff;border:2px solid var(--ink);border-radius:50%;width:20px;height:20px;font-size:11px;display:grid;place-items:center;z-index:5;animation:pop 1s infinite alternate}
 @keyframes pop{to{transform:scale(1.15)}}
+.xdel.dl{right:auto;left:-6px;background:#3a7bd5}.xdel.dl2{right:auto;left:20px;background:#2a9d6a}
 .xdel{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:#e0523a;color:#fff;border:2px solid var(--ink);font-size:11px;padding:0;z-index:6}
 /* lobby */
 .lobby{align-items:center;justify-content:flex-start}
@@ -66,6 +67,10 @@ input,textarea,select{font-family:inherit;font-size:16px}
 .sk{display:flex;justify-content:space-around;align-items:flex-end;padding:0 4px;position:absolute;left:0;right:0}
 .sk.r1{top:-26px}.sk.r2{top:16px}
 .th{width:22px;flex:none}.sk.r2 .th{width:30px}
+.me-btn.r0{right:10px}.adm-btn.anb{bottom:auto;right:auto;top:calc(12px + env(safe-area-inset-top));left:48px;z-index:30;width:28px;height:28px;font-size:13px}
+.adm-btn.top{bottom:auto;top:calc(10px + env(safe-area-inset-top));z-index:30}.me-btn{position:absolute;top:calc(10px + env(safe-area-inset-top));right:50px;height:32px;padding:0 11px;border-radius:16px;background:rgba(43,33,64,.85);border:2px solid #8a85b8;color:#ffe9a0;font-size:12px;z-index:30}
+.tabs{display:flex;gap:6px;margin-bottom:6px}.tabs button{flex:1;padding:5px;border:2px solid var(--ink);border-radius:8px;background:#fff;font-size:13px}.tabs button.on{background:var(--gold)}.wsec{margin:8px 0;font-size:14px;line-height:1.6}.wgr{display:flex;flex-wrap:nowrap;gap:6px;font-size:11.5px;margin-top:2px;white-space:nowrap}
+.tbox{background:var(--gold);border:2px solid var(--ink);border-radius:8px;padding:5px 8px;margin:0 0 8px;font-size:15px;text-align:center}.mb4{flex-wrap:nowrap;gap:4px}.mb4 button{padding:6px 7px;font-size:12px;white-space:nowrap;flex:1}.rg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:4px}.rc{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:3px;border:2px dashed #b9b3d8;border-radius:8px;padding:4px 2px;font-size:11px;line-height:1.25;text-align:center;min-width:0}.rc span{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}.rc button{padding:3px 6px;font-size:11px}.infl{display:flex;gap:10px;white-space:nowrap;font-size:12.5px;overflow:hidden;margin-bottom:6px}.infl span{overflow:hidden;text-overflow:ellipsis}.ulist{max-height:60vh;overflow:auto;font-size:13px}.ucnt{font-size:12px;color:#6a6088;margin-bottom:4px}.urow{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px dashed #cfc8e6;padding:6px 0}.urow small{color:#6a6088;font-size:11px}
 .adm-btn{position:absolute;right:10px;bottom:calc(4px + env(safe-area-inset-bottom));width:32px;height:32px;display:grid;place-items:center;background:rgba(43,33,64,.8);border:2px solid #8a85b8;color:#d8d4ff;border-radius:50%;font-size:15px;padding:0;z-index:3}
 /* gate */
 .gate{align-items:center}
@@ -104,10 +109,10 @@ input,textarea,select{font-family:inherit;font-size:16px}
 .cells{display:grid;grid-template-columns:1fr 1fr;gap:8px 8px;padding:10px 8px 18px}
 .cell{color:var(--ink);min-width:0}
 .cell.wide{grid-column:1/-1}.cells{container-type:inline-size}.cell.wide .houses{--hw:calc(((100cqw - 8px)/2 - 32px)/3)}.vh.closed svg{opacity:.45;filter:grayscale(.6)}.vh .lk{position:absolute;top:28%;left:0;right:0;text-align:center;font-size:14px;pointer-events:none}.vn.ph{opacity:.5}.vtrees{position:absolute;left:0;right:0;top:62px;height:40px;z-index:3;pointer-events:none}.vtrees i{position:absolute;display:block;bottom:0}.vtrees svg{width:100%;display:block}.mp{position:absolute;width:12px;bottom:7px;animation:hop .7s ease-in-out infinite;z-index:3;pointer-events:none;display:block}.mp svg{width:100%;display:block}.vslot{position:relative;aspect-ratio:24/26}.vslot .mp{left:38%;bottom:14%;width:14px}.cell.wide .houses{grid-template-columns:repeat(4,var(--hw));gap:2px;justify-content:start;position:relative}.houses>.notes{position:absolute;top:0;bottom:0;left:calc(4*var(--hw) + 14px);right:0;pointer-events:none}.houses>.notes .church{position:absolute;left:50%;bottom:4px;width:72px;transform:translateX(-50%)}.houses>.notes .church svg{width:100%;display:block}.houses>.notes i{position:absolute;display:block;animation:noteb 1.5s ease-in-out infinite}.houses>.notes svg{width:100%;display:block}@keyframes noteb{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-7px) rotate(6deg)}}
-.cell-sign{display:table;margin:0 auto -9px;position:relative;z-index:3;background:linear-gradient(#c99562 50%,#b07a4a 50%);border:3px solid var(--wood-d);border-radius:8px;padding:2px 12px;color:#fff6e0;font-size:14px;box-shadow:0 3px 0 var(--wood-d)}
+.cell-sign{display:table;margin:0 auto -9px;position:relative;z-index:6;background:linear-gradient(#c99562 50%,#b07a4a 50%);border:3px solid var(--wood-d);border-radius:8px;padding:2px 12px;color:#fff6e0;font-size:14px;box-shadow:0 3px 0 var(--wood-d)}
 .fence{position:relative;padding:22px 14px 26px;background:#e9e7fa;border-radius:4px}
 .fence::before,.fence::after{content:"";position:absolute;left:0;right:0;height:14px;background:linear-gradient(#7a4a2b,#7a4a2b) 0 55%/100% 3px no-repeat,repeating-linear-gradient(90deg,#b88251 0 5px,transparent 5px 10px)}
-.fence::before{top:-3px}.fence::after{bottom:-3px;right:42px}
+.fence .mp{z-index:3}.fence::before,.fence::after,.fence .fl,.fence .fr{z-index:4}.fence::before{top:-3px}.fence::after{bottom:-3px;right:42px}
 .fence .fl,.fence .fr{position:absolute;top:0;bottom:0;width:12px;background:linear-gradient(90deg,#7a4a2b,#7a4a2b) 55% 0/3px 100% no-repeat,repeating-linear-gradient(180deg,#b88251 0 5px,transparent 5px 10px)}
 .fence .fl{left:-3px}.fence .fr{right:-3px;bottom:34px}
 .houses{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;position:relative;z-index:2}
@@ -144,7 +149,7 @@ input,textarea,select{font-family:inherit;font-size:16px}
 .ui svg{display:block;width:100%}
 /* house */
 .house{justify-content:flex-end;padding-bottom:0}
-.house .moon{right:18px;top:16px;width:42px;height:42px}.moonmsg{position:absolute;right:76px;top:18px;max-width:min(64%,250px);display:flex;flex-direction:column;align-items:flex-end;gap:6px;z-index:3}.mm{position:relative;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:6px 10px;font-size:13px;line-height:1.4;word-break:keep-all}.mm.a::after{content:"";position:absolute;right:-8px;top:12px;border:5px solid transparent;border-left:8px solid #fff;border-right:0}.mm.v{font-size:12px;background:#fffbe6;border-color:#8a7440}.mm.v small{display:block;font-size:10.5px;color:#8a7440;margin-top:2px;text-align:right}
+.house .moon{right:18px;top:16px;width:42px;height:42px}.moonmsg{position:absolute;right:76px;top:18px;max-width:min(64%,250px);display:flex;flex-direction:column;align-items:flex-end;gap:6px;z-index:3}.mm{position:relative;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:12px;padding:6px 10px;font-size:13px;line-height:1.4;word-break:keep-all}.mm.a::after{content:"";position:absolute;right:-8px;top:12px;border:5px solid transparent;border-left:8px solid #fff;border-right:0}.mm.v{font-size:12px;background:#fffbe6;border-color:#8a7440}.mm.v small{display:inline;font-size:10.5px;color:#8a7440;margin-left:4px;white-space:nowrap}
 .hwrap{position:relative;width:min(calc(100% - 28px),calc((100dvh - 268px)*.9));margin:0 auto 8px;z-index:2}
 .roofbox{position:relative;height:92px;margin:0 -12px}
 .roofbox svg{position:absolute;inset:0;width:100%;height:100%;z-index:2}
@@ -177,6 +182,7 @@ input,textarea,select{font-family:inherit;font-size:16px}
 @keyframes flick{to{transform:scale(1,.8)}}
 .fpglow{position:absolute;left:8%;top:40%;width:36%;height:30%;background:radial-gradient(rgba(255,170,70,.38),transparent 70%);animation:tw 3s infinite;pointer-events:none}
 .carpet{position:absolute;left:27%;top:86%;width:46%;height:10%;border-radius:50%;border:3px solid rgba(0,0,0,.25)}
+.mk{position:absolute;width:7%;min-width:20px;padding:0;background:none;border:0;z-index:2;animation:mkb 1.6s ease-in-out infinite alternate}.mk svg{width:100%;display:block}@keyframes mkb{to{transform:translateY(-4px)}}.kbub{position:absolute;z-index:6;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:4px 8px;font-size:11px;white-space:nowrap;pointer-events:none}
 .hero{left:38%;top:60%;width:24%;z-index:2}
 .hero svg,.chr{width:100%;display:block}
 .mbox{left:71%;top:53%;width:24%}.mbox .nb{top:4%;right:9%}
@@ -369,7 +375,7 @@ const HOUSES = []; CELLS.forEach(([n,c],ci)=>{ for(let i=0;i<c;i++) HOUSES.push(
 const HIDX = Object.fromEntries(HOUSES.map((h,k)=>[h.id,k]));
 const WORDS = ['다정한','따뜻한','든든한','유쾌한','성실한','섬세한','열정적','긍정적','차분한','믿음직','친절한','센스쟁이','웃음왕','헌신적','겸손한','사랑꾼','리더십','경청왕','기도왕','부지런',
  '사랑넘침','기쁨넘침','평화로운','오래참는','자비로운','선한마음','충성된','온유한','절제왕','성령충만',
- '나눔왕','솔직한','꼼꼼한','용감한','슬기로운','포근한','귀염둥이','멋진','듬직한','은혜로운','활기찬','명랑한','꾸준한','책임감','정직한','배려왕','칭찬왕','분위기왕','햇살같은','미소천사','신실한','감사왕','찬양왕','말씀왕','평안한','소통왕','감동왕','영리한','다재다능'];
+ '나눔왕','솔직한','꼼꼼한','용감한','슬기로운','포근한','귀염둥이','멋진','듬직한','은혜로운','활기찬','명랑한','꾸준한','책임감','정직한','배려왕','칭찬왕','분위기왕','햇살같은','미소천사','신실한','감사왕','찬양왕','말씀왕','평안한','소통왕','감동왕','영리한','다재다능','사랑스런','기쁨주는','마음넓은','한결같은','지혜로운','생기발랄'];
 const DEF = {
   lobby_t1:'2026 승리', lobby_t2:'리더마을',
   lobby_msg:'사랑스러운 승리청년 리더들이\n오순도순 모여 살았어요.\n함께 구경해볼까요?',
@@ -408,6 +414,7 @@ const rng=seed=>()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
 const app=$('#app'), view=$('#view');
 const S={cfg:{texts:{},boards:DEFBOARDS},admin:false};
 try{S.admin=sessionStorage.getItem('lv_admin')==='1'}catch(e){}
+let ME=LS.get('lv_me');
 const HC={}; // house cache
 const TMP={};
 
@@ -650,10 +657,81 @@ function guideOnce(key,text){if(LS.get('guide_'+key))return;LS.set('guide_'+key,
 const SCREENS={},ACT={},SWIPE={};
 let STACK=[{name:'lobby',p:{}}],RT=0,HIST=true;
 const cur=()=>STACK[STACK.length-1];
+/* ===== 입장(로그인) ===== */
+const who=()=>ME||(S.admin?{id:'admin',home:'',house:'',real:'관리자',nick:'관리자'}:null);
+const can=(uid,hid)=>{if(S.admin)return true;if(!ME)return false;return !!((uid&&uid===ME.id)||(hid&&ME.house&&ME.house===hid))};
+function needLogin(after){if(who())return false;loginModal(after);return true}
+function loginModal(after){
+  const named=HOUSES.filter(h=>hname(h.id)),pool=named.length?named:HOUSES,cells={};
+  pool.forEach(h=>(cells[h.ci]=cells[h.ci]||[]).push(h));
+  const opts=`<option value="">선택해 주세요</option>`+Object.keys(cells).map(ci=>`<optgroup label="${esc(tx('cn_c'+ci))}">${cells[ci].map(h=>`<option value="${h.id}">${esc(hname(h.id)||('집'+(h.i+1)))}</option>`).join('')}</optgroup>`).join('');
+  const m=formModal('🏡 마을 입장',[{html:`<label class="fl">나는<select id="f_role"><option value="leader">리더</option><option value="member">셀원</option><option value="guest">게스트</option></select></label><label class="fl" id="w_who">리더 이름 (내 집)<select id="f_who">${opts}</select></label><label class="fl" id="w_lead" style="display:none">내 리더 (집)<select id="f_lead">${opts}</select></label>`},{id:'real',label:'실명',max:8,ph:'실명을 입력해 주세요'},{id:'nick',label:'닉네임 (3글자 이내)',max:3,ph:'예) 별이'},{id:'pw',label:'🔒 비밀번호 (다시 입장할 때 필요해요)',type:'password',max:20}],{ok:'입장하기',
+    onSave:async v=>{const role=v.role,nick=(v.nick||'').trim(),pw=v.pw||'',wh=v.who,ld=v.lead;
+      let real=role==='leader'?hname(wh):(v.real||'').trim();
+      if(role==='leader'&&!wh){toast('내 집을 선택해 주세요');return false}
+      if(role==='member'&&!ld){toast('내 리더(집)를 선택해 주세요');return false}
+      if(!real){toast('실명을 입력해 주세요');return false}
+      if(!nick){toast('닉네임을 입력해 주세요 (3글자 이내)');return false}
+      if(pw.length<4){toast('비밀번호는 4자 이상이에요');return false}
+      const now=Date.now();let uid,d=null;
+      try{
+        if(role==='leader'){uid='u_'+wh;d=await DB.getDoc('items',uid)}
+        else{const L=await DB.list('items',[['type','user'],['real',real]]);d=L.find(u=>u.pwh===H(pw))||null;
+          if(!d&&L.length){toast('이미 있는 이름이에요. 비밀번호를 확인해 주세요');return false}uid=d?d.id:'u_'+newId()}
+      }catch(e){toast('서버에 연결하지 못했어요. 인터넷을 확인해 주세요');return false}
+      const home=role==='leader'?wh:'',leader=role==='member'?ld:'';
+      if(d&&d.pwh){if(d.pwh!==H(pw)){toast('비밀번호가 달라요');return false}await DB.setDoc('items',uid,{nick,role,home,leader,last:now})}
+      else await DB.setDoc('items',uid,{type:'user',role,real,home,leader,nick,pwh:H(pw),ts:now,last:now});
+      ME={id:uid,role,house:home,leader,real,nick,pwh:H(pw)};LS.set('lv_me',ME);LS.set('lv_name',nick);
+      toast(nick+'님 환영해요! 🎄');setTimeout(()=>{if(after)after();else if(cur().name==='lobby')go('gate');else render()},0)}});
+  const rs=m.querySelector('#f_role'),rl=m.querySelector('#f_real').closest('label'),ww=m.querySelector('#w_who'),wl=m.querySelector('#w_lead');
+  const sync=()=>{const r=rs.value;ww.style.display=r==='leader'?'':'none';wl.style.display=r==='member'?'':'none';rl.style.display=r==='leader'?'none':''};sync();rs.addEventListener('change',sync);
+  return m}
+ACT.myinfo=async()=>{if(!ME)return;const m=modal(`<h3 class="tbox">✅ 내 정보 ✅</h3><div class="infl"><span><b>실명</b> ${esc(ME.real)}</span><span><b>${ME.role==='leader'?'내 집':ME.role==='member'?'내 리더':'구분'}</b> ${ME.role==='leader'?esc(hlabel(ME.house)):ME.role==='member'&&ME.leader?esc(hdisp(ME.leader)):'게스트'}</span><span><b>닉네임</b> ${esc(ME.nick)}</span></div>
+  <h3 class="tbox" style="margin-top:8px">💞 주고 받은 온기 💞</h3><div id="wbox" class="ulist">불러오는 중…</div>
+  <div class="mbtns mb4"><button class="btn-cream" data-act="mynick">닉네임 변경</button><button class="btn-cream" data-act="myreal">실명 변경</button><button class="btn-red" data-act="logout">로그아웃</button><button class="btn-gold sm" data-act="close">닫기</button></div>`);
+  let u={},HL=[];try{u=(await DB.getDoc('items',ME.id))||{}}catch(e){}try{HL=await DB.list('houses')}catch(e){}
+  const n=k=>Math.max(0,u[k]||0),tot=n('nw')+n('nc')+n('np')+n('nl')+n('nv'),vis=Object.keys(u.visits||{}).length,map={};HL.forEach(h=>map[h.id]=h);
+  const sc=id=>{const h=map[id]||{};return (h.postCount||0)+(h.tr||0)+wsum(h)};
+  const ok=h=>hname(h.id)&&!isClosed(h.id)&&h.id!==ME.house;
+  let pool=HOUSES.filter(ok);if(pool.length<4)pool=HOUSES.filter(h=>h.id!==ME.house&&hname(h.id));if(pool.length<4)pool=HOUSES.filter(h=>h.id!==ME.house);
+  const rec=pool.map(h=>({id:h.id,sc:sc(h.id),r:Math.random()})).sort((a,b)=>a.sc-b.sc||a.r-b.r).slice(0,4);
+  const hid=ME.house||ME.leader,gs=hid?Object.entries((map[hid]||{}).guests||{}).filter(([k])=>k!==ME.id).map(([k,g])=>({...g,k})).sort((a,b)=>(b.t||0)-(a.t||0)):[];
+  const el=m.querySelector('#wbox');if(!el)return;
+  el.innerHTML=`<div class="wsec"><b>🏠 내가 방문한 집</b> ${vis}곳</div><div class="wsec"><b>👋 내가 남긴 온기</b> 전체 ${tot}<div class="wgr"><span>💬 단어 ${n('nw')}</span><span>👕 캐릭터 ${n('nc')}</span><span>🖼️ 사진 ${n('np')}</span><span>💌 편지 ${n('nl')}</span><span>📖 말씀 ${n('nv')}</span></div></div>`+
+   (ME.house?`<div class="wsec"><b>내 집에 모인 온기</b> ${sc(ME.house)}</div>`:'')+
+   `<div class="wsec"><b>🌱 온기를 더해줄 집</b><div class="rg">${rec.map(r=>`<div class="rc"><span>${esc(tx('cn_c'+HOUSES[HIDX[r.id]].ci))}<br>${esc(hname(r.id))}</span><button class="btn-gold sm" data-act="gohouse" data-id="${r.id}">방문</button></div>`).join('')}</div></div>`+
+   (hid?`<div class="wsec"><b>👣 다녀간 손님</b>${gs.length?`<div class="rg">${gs.map(g=>`<div class="rc"><span>${esc(g.n)}<br><small>${fmtT(g.t).split(' ').slice(0,2).join(' ')}</small></span>${g.h&&HIDX[g.h]?`<button class="btn-gold sm" data-act="gohouse" data-id="${g.h}">방문</button>`:''}</div>`).join('')}</div>`:'<div style="font-size:12px;color:#6a6088">아직 없어요</div>'}</div>`:'')};
+ACT.mynick=()=>formModal('닉네임 변경',[{id:'v',label:'닉네임 (3글자 이내)',value:ME.nick,max:3}],{onSave:async v=>{const n=v.v.trim();if(!n){toast('닉네임을 입력해 주세요');return false}await DB.setDoc('items',ME.id,{nick:n});ME.nick=n;LS.set('lv_me',ME);LS.set('lv_name',n);toast('바꿨어요');setTimeout(render,0)}});
+ACT.myreal=()=>formModal('실명 변경',[{id:'v',label:'실명',value:ME.real,max:8}],{onSave:async v=>{const n=v.v.trim();if(!n){toast('실명을 입력해 주세요');return false}await DB.setDoc('items',ME.id,{real:n});ME.real=n;LS.set('lv_me',ME);toast('바꿨어요');ACT.close();setTimeout(ACT.myinfo,0)}});
+const bump=(uid,k,d,hid)=>{if(uid&&uid!=='admin')DB.setDoc('items',uid,{[k]:DB.inc(d)});if(hid){const o={tr:DB.inc(d)};if(k==='nc'||k==='np'||k==='nv')o[k]=DB.inc(d);DB.setDoc('houses',hid,o);if(d>0)guest(uid,hid)}};
+function guest(uid,hid){if(!ME||ME.id!==uid||hid===ME.house)return;DB.setDoc('houses',hid,{guests:{[uid]:{n:ME.nick,h:ME.house||ME.leader||'',t:Date.now()}}})}
+function noteVisit(id){if(!ME||id===ME.house)return;const k='vis_'+ME.id,v=LS.get(k)||[];if(v.includes(id))return;v.push(id);LS.set(k,v);DB.setDoc('items',ME.id,{visits:{[id]:1}})}
+const wsum=h=>Object.values(h.words||{}).reduce((a,b)=>a+Math.max(0,b||0),0);
+ACT.gohouse=el=>{const id=el.dataset.id;ACT.close();go('house',{id})};
+ACT.logout=()=>{if(!confirm('로그아웃할까요? 다시 입장할 때 실명과 비밀번호가 필요해요.'))return;ME=null;LS.set('lv_me',null);STACK=[{name:'lobby',p:{}}];render();toast('로그아웃했어요')};
+async function verifyMe(){if(!ME||offline())return;let d=null;try{d=await DB.getDoc('items',ME.id)}catch(e){return}
+  if(!d||!d.pwh||d.pwh!==ME.pwh){ME=null;LS.set('lv_me',null);STACK=[{name:'lobby',p:{}}];render();toast('다시 입장해 주세요');return}
+  if(d.nick&&d.nick!==ME.nick){ME.nick=d.nick;LS.set('lv_me',ME)}DB.setDoc('items',ME.id,{last:Date.now()})}
+const fmtT=t=>t?new Date(t).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}):'-';
+ACT.ausers=async()=>{const m=modal(`<h3>🛠 종합 현황</h3><div id="ulist" class="ulist">불러오는 중…</div><div class="mbtns"><button class="btn-gold sm" data-act="close">닫기</button></div>`);
+  let L=[],HL=[];try{L=(await DB.list('items',[['type','user']])).sort((a,b)=>(b.last||0)-(a.last||0))}catch(e){}try{HL=await DB.list('houses')}catch(e){}
+  const el=m.querySelector('#ulist');if(!el)return;const map={};HL.forEach(h=>map[h.id]=h);
+  const nn=(u,k)=>Math.max(0,u[k]||0),by=r=>L.filter(u=>(u.role||'guest')===r).length;
+  const sumC=HL.reduce((a,h)=>a+Math.max(0,h.nc||0),0),sumP=HL.reduce((a,h)=>a+Math.max(0,h.np||0),0),sumV=HL.reduce((a,h)=>a+Math.max(0,h.nv||0),0),sumL=HL.reduce((a,h)=>a+(h.postCount||0),0),sumW=HL.reduce((a,h)=>a+wsum(h),0);
+  const hrows=HOUSES.filter(h=>hname(h.id)).map(h=>{const d=map[h.id]||{};return {id:h.id,kids:L.filter(u=>u.leader===h.id).length,lead:L.some(u=>u.home===h.id),pc:d.postCount||0,c:Math.max(0,d.nc||0),pp:Math.max(0,d.np||0),v:Math.max(0,d.nv||0),w:wsum(d),sc:(d.postCount||0)+(d.tr||0)+wsum(d)}}).sort((a,b)=>a.sc-b.sc);
+  const rl={leader:'리더',member:'셀원',guest:'게스트'};
+  el.innerHTML=`<div class="tabs"><button class="on" data-act="atab" data-t="u">입장자</button><button data-act="atab" data-t="h">집 소식</button></div>
+  <div class="ucnt">입장자 ${L.length}명 (리더 ${by('leader')} · 셀원 ${by('member')} · 게스트 ${by('guest')})<br>단어 ${sumW} 캐릭터 ${sumC} 사진 ${sumP} 편지 ${sumL} 말씀 ${sumV}</div>
+  <div id="tab_u">${L.map(u=>`<div class="urow"><div><b>${esc(u.real)}</b> <small>${rl[u.role||'guest']}${u.home?' · '+esc(hlabel(u.home)):u.leader?' · '+esc(hdisp(u.leader))+' 셀원':''}</small><br><small>닉 ${esc(u.nick)} · 방문 ${Object.keys(u.visits||{}).length}집 · 최근 ${fmtT(u.last)}<br>단어 ${nn(u,'nw')} 캐릭터 ${nn(u,'nc')} 사진 ${nn(u,'np')} 편지 ${nn(u,'nl')} 말씀 ${nn(u,'nv')}</small></div><button class="btn-red" data-act="udel" data-id="${u.id}">삭제</button></div>`).join('')||'아직 입장한 사람이 없어요.'}</div>
+  <div id="tab_h" style="display:none">${hrows.map(r=>`<div class="urow"><div><b>${esc(hlabel(r.id))}</b><br><small>리더 ${r.lead?'입장함':'아직'} · 셀원 ${r.kids}명<br>단어 ${r.w} 캐릭터 ${r.c} 사진 ${r.pp} 편지 ${r.pc} 말씀 ${r.v}</small></div><b>${r.sc}</b></div>`).join('')||'이름이 정해진 집이 없어요.'}</div>`};
+ACT.atab=el=>{const t=el.dataset.t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b===el));$('#tab_u').style.display=t==='u'?'':'none';$('#tab_h').style.display=t==='h'?'':'none'};
+ACT.udel=async el=>{if(!confirm('이 사람의 입장 정보를 삭제할까요?\n(쓴 글은 그대로 남고, 같은 실명으로 다시 입장하면 새 비밀번호로 만들 수 있어요)'))return;await DB.del('items',el.dataset.id);ACT.close();ACT.ausers()};
+
 function go(name,p={}){STACK.push({name,p});try{history.pushState({n:STACK.length},'')}catch(e){HIST=false}render()}
 function swap(name,p={}){STACK[STACK.length-1]={name,p};render()}
 function render(){RT++;$('#layer').innerHTML='';const c=cur();view.innerHTML='';SCREENS[c.name](c.p,RT);
-  const ab=$('#adminbar');ab.hidden=!S.admin;ab.innerHTML=S.admin?'🛠 관리자 모드<button data-act="adminoff">끝내기</button>':''}
+  const ab=$('#adminbar');ab.hidden=!S.admin;ab.innerHTML=S.admin?'🛠 관리자 모드<button data-act="ausers">👥 입장자</button><button data-act="adminoff">끝내기</button>':''}
 window.addEventListener('popstate',()=>{if(STACK.length>1){STACK.pop();render()}});
 ACT.back=()=>{if(STACK.length<=1)return;if(HIST){try{history.back();return}catch(e){}}STACK.pop();render()};
 const backBtn='<button class="back" data-act="back" aria-label="뒤로">←</button>';
@@ -686,7 +764,7 @@ app.addEventListener('mouseup',e=>{if(mdx==null)return;const dx=e.clientX-mdx;md
   (function tick(){x.clearRect(0,0,W,Hh);x.fillStyle='rgba(255,255,255,.85)';fl.forEach(f=>{f.y+=f.v;f.d+=.02;f.x+=Math.sin(f.d)*.4;if(f.y>Hh){f.y=-4;f.x=Math.random()*W}x.fillRect(Math.round(f.x),Math.round(f.y),f.s,f.s)});requestAnimationFrame(tick)})()})();
 
 /* ===== 관리자 ===== */
-ACT.adminlogin=()=>formModal('관리자 모드',[{id:'pw',label:'비밀번호',type:'password',max:30}],{ok:'들어가기',onSave:async v=>{if(v.pw!==ADMIN_PASSWORD){toast('비밀번호가 달라요');return false}S.admin=true;try{sessionStorage.setItem('lv_admin','1')}catch(e){}toast('관리자 모드 ON 🛠');setTimeout(render,0)}});
+ACT.adminlogin=()=>S.admin?ACT.ausers():formModal('관리자 모드',[{id:'pw',label:'비밀번호',type:'password',max:30}],{ok:'들어가기',onSave:async v=>{if(v.pw!==ADMIN_PASSWORD){toast('비밀번호가 달라요');return false}S.admin=true;try{sessionStorage.setItem('lv_admin','1')}catch(e){}toast('관리자 모드 ON 🛠');setTimeout(render,0)}});
 ACT.adminoff=()=>{S.admin=false;try{sessionStorage.removeItem('lv_admin')}catch(e){}render()};
 function editText(k){const raw=S.cfg.texts[k]||'';const multi=(tx(k)||'').length>16||k.includes('msg')||k.includes('board')||k.includes('verse');
   formModal('글 수정',[{id:'v',label:'',value:raw||(k.startsWith('hn_')||k.startsWith('cn_')?'':DEF[k]||''),multi,rows:5,max:300}],{note:'비우고 저장하면 기본 문구로 돌아가요.',onSave:async v=>{await saveText(k,v.v.trim());render()}})}
@@ -694,6 +772,7 @@ function editText(k){const raw=S.cfg.texts[k]||'';const multi=(tx(k)||'').length
 /* ===== 로비 ===== */
 const lpos=k=>{const v=(S.cfg.texts['lp_'+k]||'').split(',').map(Number);return v.length===2&&v.every(x=>!isNaN(x))?v:[0,0]};
 const lstyle=k=>{const [x,y]=lpos(k);return x||y?` style="transform:translate(${x}vw,${y}dvh)"`:''};
+const topBtns=v=>`${ME?`<button class="me-btn${v?' r0':''}" data-act="myinfo">${esc(ME.nick)}</button>`:''}<button class="adm-btn ${v?'anb':'top'}" data-act="adminlogin" aria-label="관리자">🛠</button>`;
 const dh=k=>S.admin?'<i class="dh" title="끌어서 옮기기">✥</i>':'';
 SCREENS.lobby=()=>{
   const sky=(n,c)=>Array.from({length:n},(_,i)=>tinyHouse(ROOFS[(i+c)%7],(i*7+c)%5!==0)).join('');
@@ -709,11 +788,11 @@ document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.c
 document.addEventListener('pointermove',e=>{if(!DRG)return;DRG.moved=true;DRG.x=DRG.x0+(e.clientX-DRG.sx)/innerWidth*100;DRG.y=DRG.y0+(e.clientY-DRG.sy)/innerHeight*100;DRG.w.style.transform=`translate(${DRG.x}vw,${DRG.y}dvh)`});
 const dragEnd=async()=>{if(!DRG)return;const d=DRG;DRG=null;if(d.moved){try{await saveText('lp_'+d.k,d.x.toFixed(1)+','+d.y.toFixed(1))}catch(x){toast('저장에 실패했어요')}}};
 document.addEventListener('pointerup',dragEnd);document.addEventListener('pointercancel',dragEnd);
-ACT.enter=()=>go('gate');
+ACT.enter=()=>{if(needLogin(()=>go('gate')))return;go('gate')};
 
 /* ===== 마을 입구 ===== */
 SCREENS.gate=async()=>{const t=RT;
-  const draw=()=>{view.innerHTML=`<div class="screen sky gate">${stars(30,11)}<div class="gnd"></div>${backBtn}<h2 class="welcome">WELCOME</h2>
+  const draw=()=>{view.innerHTML=`<div class="screen sky gate">${stars(30,11)}<div class="gnd"></div>${backBtn}${topBtns()}<h2 class="welcome">WELCOME</h2>
   <div class="bd"><div class="frame2"><div class="ttl">${E('gate_title')}</div><div class="body">${E('gate_board','div')}</div></div><div class="legs"><i></i><i></i></div></div>
   <div class="gbot"><button class="btn-gold go" data-act="tovillage">들어가기 ▶</button>
   <div class="snrow">${snowman()}<div class="bub">${E('gate_snow')}</div></div></div></div>`};
@@ -732,7 +811,7 @@ SCREENS.village=async()=>{const t=RT;
     CELLS.forEach(([n,cnt],ci)=>{let hs='';for(let i=0;i<cnt;i++){const id=`c${ci}h${i}`;hs+=`<button class="vh${S.admin?' adm':''}${S.admin&&isClosed(id)?' closed':''}" data-act="vhouse" data-id="${id}">${houseSVG(ROOFS[(ci*3+i)%7])}${S.admin&&isClosed(id)?'<span class="lk">🔒</span>':''}<span class="vn${hname(id)?'':' ph'}">${esc(hname(id)||(S.admin?'OO':''))}</span></button>`}
       const wide=ci===CELLS.length-1,empt=wide?0:(3-cnt%3)%3;for(let e=0;e<empt;e++)hs+=`<div class="vslot"><i class="mp" style="animation-delay:-${(e*3+ci)%7*.1}s">${personSVG(ci+e*2+3)}</i></div>`;
       cells+=`<section class="cell${wide?' wide':''}"><div class="cell-sign">${E('cn_c'+ci)}${S.admin?`<button class="cell-reset" data-act="creset" data-ci="${ci}">♻</button>`:''}</div><div class="fence"><i class="fl"></i><i class="fr"></i><div class="houses">${hs}${wide?notesHTML():''}</div>${mpHTML(ci)}</div></section>`});
-    view.innerHTML=`<div class="screen vill"><div class="vscroll scroll-y"><div class="vsky sky">${stars(18,5)}<div class="moon">${moonSVG()}</div>
+    view.innerHTML=`<div class="screen vill">${backBtn}${topBtns(1)}<div class="vscroll scroll-y"><div class="vsky sky">${stars(18,5)}<div class="moon">${moonSVG()}</div>
     <svg class="mts" viewBox="0 0 400 90" preserveAspectRatio="none"><defs><clipPath id="mtc"><path d="M0,90 L0,66 C26,54 48,30 72,22 C94,15 108,44 136,54 C160,62 172,26 194,12 C214,0 234,40 264,54 C290,66 312,42 336,30 C358,20 378,46 400,58 L400,90Z"/></clipPath></defs><path d="M0,90 L0,50 C25,40 45,30 70,34 C100,38 120,52 150,42 C175,34 200,28 225,38 C250,48 270,40 300,38 C335,34 360,44 400,40 L400,90Z" fill="#2c2874"/><path d="M0,90 L0,66 C26,54 48,30 72,22 C94,15 108,44 136,54 C160,62 172,26 194,12 C214,0 234,40 264,54 C290,66 312,42 336,30 C358,20 378,46 400,58 L400,90Z" fill="#3a3484"/><g clip-path="url(#mtc)"><path d="M22,32 Q34,39 45,35 Q55,45 65,38 Q75,47 85,39 Q95,45 105,37 Q116,31 126,25 L126,-2 L22,-2Z" fill="#e9e7fa"/><path d="M145,20 Q157,27 168,23 Q178,33 188,26 Q198,35 208,27 Q218,33 228,25 Q239,19 249,13 L249,-14 L145,-14Z" fill="#e9e7fa"/><path d="M294,35 Q306,42 317,38 Q327,48 337,41 Q347,50 357,42 Q367,48 377,40 Q388,34 398,28 L398,1 L294,1Z" fill="#e9e7fa"/></g></svg>
     <div class="road"></div><div class="vtrees">${[[24,13,0],[31,10,4],[46,14,2],[57,9,5],[68,13,1],[74,10,3],[93,12,0]].map(([l,w,b])=>`<i style="left:${l}%;width:${w}px;bottom:${b}px">${pineSVG()}</i>`).join('')}</div><div class="kids">${kidsHTML()}</div><button class="tmi-sign" data-act="gotmi"><span>TMI 거리</span></button></div>
     <div class="cells">${cells}</div></div>${backBtn}<div class="vbar"><button class="btn-wood" data-act="gohall">🏆 명예의 전당</button><button class="btn-wood" data-act="gogal">📷 추억 사진관</button><button class="btn-wood" data-act="gooffice">💌 사랑의 우체국</button><button class="btn-wood" data-act="gowall">📜 말씀 담벼락</button></div></div>`;
@@ -784,6 +863,9 @@ ACT.boardedit=el=>{const i=+el.dataset.i,b=S.cfg.boards[i];
 ACT.boarddel=async el=>{const i=+el.dataset.i;if(!confirm('이 게시판을 삭제할까요?'))return;S.cfg.boards=S.cfg.boards.filter((_,k)=>k!==i);await saveBoards();ACT.close();render()};
 
 /* ===== 집 ===== */
+const KSLOT=[[3,74],[11,88],[26,82],[66,86],[74,90],[88,88],[34,91],[57,92],[2,88],[18,91]];
+function mkidsHTML(id){const K=TMP.kids&&TMP.kids.id===id?TMP.kids.list:[];return K.slice(0,10).map((u,i)=>`<button class="mk" data-act="mkid" data-n="${esc(u.real)}" style="left:${KSLOT[i][0]}%;top:${KSLOT[i][1]-11}%;animation-delay:-${(i*7)%10*.25}s">${personSVG(i+(u.ts||0)%5)}</button>`).join('')}
+ACT.mkid=el=>{const r=el.parentElement;r.querySelectorAll('.kbub').forEach(x=>x.remove());const b=document.createElement('div');b.className='kbub';b.textContent=`${hname(cur().p.id)||'OO'}의 사랑스러운 셀원, ${el.dataset.n}`;r.appendChild(b);b.style.left=Math.min(Math.max(el.offsetLeft-50,4),r.clientWidth-b.offsetWidth-4)+'px';b.style.top=Math.max(el.offsetTop-b.offsetHeight-4,2)+'px';setTimeout(()=>b.remove(),2600)};
 function roomHTML(id,h,inter=true){
   const d={...DECO0,...(h.deco||{})},tops=topWords(h,6),A=inter?'data-act':'data-x';
   const nA=inter&&isNew(id,'album',h),nP=inter&&isNew(id,'post',h),nV=inter&&isNew(id,'verse',h),NB='<b class="nb">N</b>';
@@ -795,7 +877,7 @@ function roomHTML(id,h,inter=true){
   <div class="fpglow"></div><div class="fp">${fireSVG()}<div class="pots">${[1,2,0].map(k=>`<i class="pot">${potSVG(k)}</i>`).join('')}</div></div>
   <div class="carpet" style="background:${d.carpet}"></div><div class="sbs">${bubs}</div>
   <button class="hero" ${A}="go_dress">${charSVG(lookOf(h))}</button>
-  <button class="mbox" ${A}="go_post">${mailSVG(d.post)}<span class="mt">POST</span><span class="mc">${h.postCount||0}통</span>${nP?NB:''}</button></div>`}
+  ${inter?mkidsHTML(id):''}<button class="mbox" ${A}="go_post">${mailSVG(d.post)}<span class="mt">POST</span><span class="mc">${h.postCount||0}통</span>${nP?NB:''}</button></div>`}
 function roofHTML(id,h){const c=(h.deco&&h.deco.roof)||DECO0.roof;
   return `<div class="roofbox"><span class="chim"></span><svg viewBox="0 0 100 40" preserveAspectRatio="none" shape-rendering="crispEdges"><polygon points="0,40 50,2 100,40" fill="${c}" stroke="${INK}" stroke-width="2.5" vector-effect="non-scaling-stroke"/><polygon points="14,40 50,10 86,40 78,40 50,17 22,40" fill="rgba(0,0,0,.14)"/><polygon points="29,40 50,22 71,40 64,40 50,29 36,40" fill="rgba(0,0,0,.14)"/><polygon points="50,2 41,9.5 46,9.5 50,13 54,9.5 59,9.5" fill="#fff"/><polygon points="0,40 100,40 100,36 0,36" fill="rgba(0,0,0,.28)"/></svg>${hname(id)||S.admin?`<div class="rsign">${E('hn_'+id,'span','','OO')}네</div>`:''}</div>`}
 function houseHTML(id,h){const nA=isNew(id,'album',h),nP=isNew(id,'post',h),nV=isNew(id,'verse',h),NB='<b class="nb">N</b>';
@@ -804,10 +886,10 @@ function houseHTML(id,h){const nA=isNew(id,'album',h),nP=isNew(id,'post',h),nV=i
   <div class="hwrap">${roofHTML(id,h)}${roomHTML(id,h)}</div><div class="snowfloor"></div>
   <div class="hbtns">${btn('go_words','💬','내 리더는요')}${btn('go_dress','👕','리더 꾸미기')}${btn('go_album','🖼️','추억의 앨범',nA)}${btn('go_post','💌','사랑의 우체통',nP)}${btn('go_verse','📖','2026 나의 말씀',nV)}${btn('go_decor','🏠','집 꾸미기',0,'deco')}</div>
   <span class="edge l">◀</span><span class="edge r">▶</span></div>`}
-const VERSES=[['두려워하지 말라 내가 너와 함께 함이라','이사야 41:10'],['수고하고 무거운 짐 진 자들아 다 내게로 오라 내가 너희를 쉬게 하리라','마태복음 11:28'],['내게 능력 주시는 자 안에서 내가 모든 것을 할 수 있느니라','빌립보서 4:13'],['내가 너희를 사랑한 것같이 너희도 서로 사랑하라','요한복음 15:12'],['그 중의 제일은 사랑이라','고린도전서 13:13'],['선을 행하되 낙심하지 말지니 포기하지 아니하면 때가 이르매 거두리라','갈라디아서 6:9'],['항상 기뻐하라 쉬지 말고 기도하라 범사에 감사하라','데살로니가전서 5:16-18'],['여호와는 나의 목자시니 내가 부족함이 없으리로다','시편 23:1'],['너희 수고가 주 안에서 헛되지 않은 줄 앎이라','고린도전서 15:58'],['우리가 사랑함은 그가 먼저 우리를 사랑하셨음이라','요한일서 4:19'],['착하고 충성된 종아 잘하였도다','마태복음 25:21'],['내 은혜가 네게 족하도다','고린도후서 12:9'],['그가 너로 말미암아 기뻐하시며 사랑으로 잠잠하시며','스바냐 3:17'],['너희 안에서 착한 일을 시작하신 이가 이루실 줄을 확신하노라','빌립보서 1:6']];
+const VERSES=[['두려워하지 말라 내가 너와 함께 함이라','이사야 41:10'],['수고하고 무거운 짐 진 자들아 다 내게로 오라 내가 너희를 쉬게 하리라','마태복음 11:28'],['내게 능력 주시는 자 안에서 내가 모든 것을 할 수 있느니라','빌립보서 4:13'],['내가 너희를 사랑한 것같이 너희도 서로 사랑하라','요한복음 15:12'],['그 중의 제일은 사랑이라','고린도전서 13:13'],['선을 행하되 낙심하지 말지니 포기하지 아니하면 때가 이르매 거두리라','갈라디아서 6:9'],['항상 기뻐하라 쉬지 말고 기도하라 범사에 감사하라','데살로니가전서 5:16-18'],['여호와는 나의 목자시니 내가 부족함이 없으리로다','시편 23:1'],['너희 수고가 주 안에서 헛되지 않은 줄 앎이라','고린도전서 15:58'],['우리가 사랑함은 그가 먼저 우리를 사랑하셨음이라','요한일서 4:19'],['착하고 충성된 종아 잘하였도다','마태복음 25:21'],['내 은혜가 네게 족하도다','고린도후서 12:9'],['그가 너로 말미암아 기뻐하시며 사랑으로 잠잠하시며','스바냐 3:17'],['너희 안에서 착한 일을 시작하신 이가 이루실 줄을 확신하노라','빌립보서 1:6'],['여호와는 나의 빛이요 나의 구원이시니 내가 누구를 두려워하리요','시편 27:1'],['너는 마음을 다하여 여호와를 신뢰하고 네 명철을 의지하지 말라','잠언 3:5'],['오직 여호와를 앙망하는 자는 새 힘을 얻으리니','이사야 40:31'],['강하고 담대하라 두려워하지 말며 놀라지 말라','여호수아 1:9'],['사랑은 오래 참고 사랑은 온유하며','고린도전서 13:4'],['네 길을 여호와께 맡기라 그를 의지하면 그가 이루시고','시편 37:5'],['너희는 세상의 빛이라','마태복음 5:14'],['내가 세상 끝날까지 너희와 항상 함께 있으리라','마태복음 28:20'],['너를 지키시는 이가 졸지 아니하시리로다','시편 121:3'],['사람이 마음으로 자기의 길을 계획할지라도 그 걸음을 인도하는 자는 여호와시니라','잠언 16:9'],['아름다운 말은 꿀송이 같아서 마음에 달고 뼈에 양약이 되느니라','잠언 16:24'],['즐거워하는 자들과 함께 즐거워하고 우는 자들과 함께 울라','로마서 12:15'],['오직 성령의 열매는 사랑과 희락과 화평과 오래 참음과 자비와 양선과 충성과 온유와 절제니','갈라디아서 5:22-23'],['누구든지 그리스도 안에 있으면 새로운 피조물이라','고린도후서 5:17'],['너희가 서로 사랑하면 이로써 모든 사람이 너희가 내 제자인 줄 알리라','요한복음 13:35'],['그러므로 우리가 낙심하지 아니하노라','고린도후서 4:16'],['하나님을 사랑하는 자에게는 모든 것이 합력하여 선을 이루느니라','로마서 8:28'],['주의 말씀은 내 발에 등이요 내 길에 빛이니이다','시편 119:105'],['너희 염려를 다 주께 맡기라 이는 그가 너희를 돌보심이라','베드로전서 5:7'],['각각 은사를 받은 대로 서로 봉사하라','베드로전서 4:10']];
 const moonText=id=>{let m=MOONMSG[Math.floor(Math.random()*MOONMSG.length)],n=hname(id);return n?m.replace(/\{n\}/g,n):m.replace(/, ?\{n\}/,'').replace(/\{n\}, ?/,'').replace('{n}의','너의').replace('{n} 덕분','너 덕분')};
-const MOONMSG=['{n}, 올해도 수고했어 💛','{n}, 네가 최고야!','{n} 덕분에 우리가 참 든든했어','{n}, 정말 고마워. 사랑해!','네가 있어서 참 좋았어, {n}','{n}, 오늘도 하나님이 널 응원해 ✨','{n}의 헌신, 하나님이 다 기억하셔','{n}, 너는 우리 공동체의 보물이야','{n}, 네 따뜻한 마음에 늘 힘을 얻어','수고 많았어, {n}! 푹 쉬어 🌙','{n}, 네 미소가 최고의 선물이야','{n}, 올 한 해 정말 멋졌어!'];
-SCREENS.house=async p=>{const id=p.id,t=RT;TMP.moon={id,msg:moonText(id),verse:VERSES[Math.floor(Math.random()*VERSES.length)]};view.innerHTML=houseHTML(id,HC[id]||{});const h=await getHouse(id);if(t!==RT)return;view.innerHTML=houseHTML(id,h);
+const MOONMSG=['{n}, 올해도 수고했어 💛','{n}, 네가 최고야!','{n} 덕분에 우리가 참 든든했어','{n}, 정말 고마워. 사랑해!','네가 있어서 참 좋았어, {n}','{n}, 오늘도 하나님이 널 응원해 ✨','{n}의 헌신, 하나님이 다 기억하셔','{n}, 너는 우리 공동체의 보물이야','{n}, 네 따뜻한 마음에 늘 힘을 얻어','수고 많았어, {n}! 푹 쉬어 🌙','{n}, 네 미소가 최고의 선물이야','{n}, 올 한 해 정말 멋졌어!','{n}, 네 수고를 달님도 알아줘 🌙','{n}, 오늘 하루도 잘 버텨줘서 고마워','{n}, 네가 우리 곁에 있어서 든든해','{n} 덕분에 웃은 날이 참 많았어','{n}, 한 해 동안 정말 애썼어 👏','{n}, 네 기도가 누군가에게 큰 힘이었어','{n}, 하나님이 너를 보며 기뻐하셔 💛','{n}, 너라서 가능했던 일들이 많았어','{n}, 지금 모습 그대로도 충분히 멋져','{n}, 따뜻한 겨울밤 보내 ☕','{n}, 내년에도 우리 같이 걷자!','{n}, 네가 심은 사랑이 열매 맺고 있어 🌱','{n}, 오늘은 네가 쉬어도 괜찮은 밤이야','{n}, 너의 한마디가 우리에겐 힘이었어'];
+SCREENS.house=async p=>{const id=p.id,t=RT;noteVisit(id);TMP.kids={id,list:[]};TMP.moon={id,msg:moonText(id),verse:VERSES[Math.floor(Math.random()*VERSES.length)]};view.innerHTML=houseHTML(id,HC[id]||{});const h=await getHouse(id);try{TMP.kids={id,list:(await DB.list('items',[['type','user'],['leader',id]])).sort((a,b)=>(a.ts||0)-(b.ts||0))}}catch(e){}if(t!==RT)return;view.innerHTML=houseHTML(id,h);
   guideOnce('house','좌우로 스와이프하면<br>다른 집으로 넘어갈 수 있어요 👈👉')};
 SWIPE.house=dir=>{let k=HIDX[cur().p.id]+dir;while(k>=0&&k<HOUSES.length&&!S.admin&&isClosed(HOUSES[k].id))k+=dir;if(k<0||k>=HOUSES.length){toast(dir>0?'마지막 집이에요':'첫 번째 집이에요');return}swap('house',{id:HOUSES[k].id})};
 SUB.forEach(s=>{ACT['go_'+s]=()=>go(s,{id:cur().p.id});SWIPE[s]=dir=>{const i=SUB.indexOf(cur().name);swap(SUB[(i+dir+SUB.length)%SUB.length],{id:cur().p.id})}});
@@ -817,10 +899,10 @@ const subGuide=()=>guideOnce('sub','좌우로 스와이프하면<br>다른 메�
 
 /* ===== 내 리더는요 ===== */
 function fitWords(){const b=$('.wbub'),g=$('.wgrid');if(!b||!g)return;const cs=getComputedStyle(b),bt=[...g.children];
-  g.style.gridTemplateRows='none';bt.forEach(e=>e.style.display='');
-  const av=b.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
-  const rows=Math.max(4,Math.min(Math.ceil(bt.length/5),Math.floor((av+5)/45)));
-  bt.forEach((e,i)=>e.style.display=i<rows*5?'':'none');g.style.gridTemplateRows=`repeat(${rows},1fr)`}
+  const av=b.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),rows=Math.ceil(bt.length/5);
+  bt.forEach(e=>e.style.display='');
+  if(rows*33+(rows-1)*5<=av){g.style.gridTemplateRows=`repeat(${rows},1fr)`;b.style.overflowY='hidden'}
+  else{g.style.gridTemplateRows=`repeat(${rows},38px)`;b.style.overflowY='auto'}}
 SCREENS.words=async p=>{const id=p.id,t=RT;let h=HC[id]||{};TMP.w={id,sel:[...(LS.get('picks_'+id)||[])]};
   const draw=()=>{const sel=TMP.w.sel,wd=h.words||{};
     view.innerHTML=`<div class="screen sky sub">${stars(18,31)}${subHead(id,'words')}<div class="sbody">
@@ -834,12 +916,12 @@ ACT.wpick=el=>{const w=el.dataset.w,s=TMP.w.sel,i=s.indexOf(w);if(i>=0){s.splice
 ACT.wsave=async()=>{const {id,sel}=TMP.w,old=LS.get('picks_'+id)||[],add=sel.filter(w=>!old.includes(w)),rem=old.filter(w=>!sel.includes(w));
   if(!add.length&&!rem.length){toast(sel.length?'이미 보냈어요 💛':'단어를 골라주세요');return}
   const wd={};add.forEach(w=>wd[w]=DB.inc(1));rem.forEach(w=>wd[w]=DB.inc(-1));
-  try{await DB.setDoc('houses',id,{words:wd});LS.set('picks_'+id,sel);toast('고마워요! 마음이 전달됐어요 💛');await getHouse(id);if(cur().name==='words')SCREENS.words({id})}catch(e){toast('저장에 실패했어요')}};
+  try{await DB.setDoc('houses',id,{words:wd});const net=add.length-rem.length;if(net){const w0=who();bump(w0&&w0.id,'nw',net,id)}LS.set('picks_'+id,sel);toast('고마워요! 마음이 전달됐어요 💛');await getHouse(id);if(cur().name==='words')SCREENS.words({id})}catch(e){toast('저장에 실패했어요')}};
 
 /* ===== 리더 꾸미기 ===== */
 SCREENS.dress=async p=>{const id=p.id,t=RT;let h=HC[id]||{},chars=[];TMP.d={id,look:{...lookOf(h)},h,chars};
   const draw=()=>{const D=TMP.d,main=D.h.mainId;
-    const cards=D.chars.map(c=>`<div class="ccard${c.id===main?' main':''}${c.id===D.editId?' sel':''}" data-cid="${c.id}"><button style="all:unset;display:block;cursor:pointer;width:100%" data-act="cload" data-cid="${c.id}"><div class="cthumb">${charSVG(c.look,{pad:1})}</div><div class="cby">by ${esc(c.by)}</div></button><button class="star" data-act="cstar" data-cid="${c.id}">${c.id===main?'★':'☆'}</button>${S.admin?`<button class="xdel" data-act="cdel" data-cid="${c.id}">✕</button>`:''}</div>`).join('')||'<div class="empty">아직 꾸며진 캐릭터가 없어요.<br>첫 번째로 꾸며볼까요?</div>';
+    const cards=D.chars.map(c=>`<div class="ccard${c.id===main?' main':''}${c.id===D.editId?' sel':''}" data-cid="${c.id}"><button style="all:unset;display:block;cursor:pointer;width:100%" data-act="cload" data-cid="${c.id}"><div class="cthumb">${charSVG(c.look,{pad:1})}</div><div class="cby">by ${esc(c.by)}</div></button><button class="star" data-act="cstar" data-cid="${c.id}">${c.id===main?'★':'☆'}</button>${can(c.uid,id)?`<button class="xdel" data-act="cdel" data-cid="${c.id}">✕</button>`:''}</div>`).join('')||'<div class="empty">아직 꾸며진 캐릭터가 없어요.<br>첫 번째로 꾸며볼까요?</div>';
     view.innerHTML=`<div class="screen sky sub">${stars(14,41)}${subHead(id,'dress')}<div class="sbody"><div class="cgal">${cards}</div>
     <div class="editor"><div class="ecol">${CATS.map(c=>`<button class="arr" data-act="dcat" data-c="${c.k}" data-d="-1">◀</button>`).join('')}</div><div class="echar" id="echar">${charSVG(D.look,{pad:1})}</div>
     <div class="ecol" id="elab">${CATS.map(c=>`<button class="arr lab" data-act="dcat" data-c="${c.k}" data-d="1"><b>${c.l} ▶</b><small>${c.o[D.look[c.k]].n}</small></button>`).join('')}</div></div>
@@ -852,14 +934,15 @@ ACT.dcat=el=>{const c=CATS.find(x=>x.k===el.dataset.c),D=TMP.d;D.look[c.k]=(D.lo
 ACT.cload=el=>{const c=TMP.d.chars.find(x=>x.id===el.dataset.cid);if(c){TMP.d.look={...LOOK0,...c.look};TMP.d.editId=c.id;dRefresh();toast(`by ${c.by} 캐릭터를 불러왔어요 · 고쳐서 「✎ 수정 저장」을 눌러요`)}};
 ACT.cstar=async el=>{const D=TMP.d,c=D.chars.find(x=>x.id===el.dataset.cid);if(!c)return;const same=D.h.mainId===c.id;
   const upd=same?{mainId:'',mainLook:null}:{mainId:c.id,mainLook:c.look};await DB.setDoc('houses',D.id,upd);D.h={...D.h,...upd};HC[D.id]={...(HC[D.id]||{}),...upd};toast(same?'대표 캐릭터를 해제했어요':'⭐ 대표 캐릭터로 설정했어요!');SCREENS.dress({id:D.id})};
-ACT.cdel=async el=>{if(!confirm('이 캐릭터를 삭제할까요?'))return;const D=TMP.d;await DB.del('items',el.dataset.cid);if(D.h.mainId===el.dataset.cid){await DB.setDoc('houses',D.id,{mainId:'',mainLook:null})}SCREENS.dress({id:D.id})};
+ACT.cdel=async el=>{const D=TMP.d,cc=D.chars.find(x=>x.id===el.dataset.cid);if(cc&&!can(cc.uid,D.id)){toast('내가 만든 캐릭터만 지울 수 있어요');return}if(!confirm('이 캐릭터를 삭제할까요?'))return;await DB.del('items',el.dataset.cid);if(cc)bump(cc.uid,'nc',-1,D.id);if(D.h.mainId===el.dataset.cid){await DB.setDoc('houses',D.id,{mainId:'',mainLook:null})}SCREENS.dress({id:D.id})};
 ACT.dall=()=>{const D=TMP.d;const m=modal(`<h3>한 눈에 고르기</h3>${CATS.map(c=>`<div style="font-size:13px;margin:8px 0 4px;font-weight:400">${c.l}</div><div class="agrid">${c.o.map((o,i)=>`<button class="${D.look[c.k]===i?'on':''}" data-act="apick" data-c="${c.k}" data-i="${i}" title="${o.n}">${partSVG(c.k,i)}<small>${o.n}</small></button>`).join('')}</div>`).join('')}<div class="mbtns"><button class="btn-gold sm" data-act="close">완료</button></div>`);m.id='allm'};
 ACT.apick=el=>{const D=TMP.d;D.look[el.dataset.c]=+el.dataset.i;dRefresh();const st=topModal().querySelector('.modal').scrollTop;ACT.close();ACT.dall();topModal().querySelector('.modal').scrollTop=st};
-ACT.dsave=()=>{const D=TMP.d;formModal('캐릭터 저장',[{id:'by',label:'만든 사람 이름',value:myName(),max:10,ph:'이름을 입력해 주세요'},{id:'pw',label:'🔒 수정용 비밀번호 (나중에 내 캐릭터를 고칠 때 필요해요)',type:'password',max:20}],{ok:'저장하기',onSave:async v=>{const by=v.by.trim();if(!by){toast('이름을 입력해 주세요');return false}if((v.pw||'').length<4){toast('비밀번호는 4자 이상이에요');return false}LS.set('lv_name',by);
+ACT.dsave=async()=>{if(needLogin())return;const D=TMP.d,w=who();await DB.add('items',{type:'char',house:D.id,by:w.nick,uid:w.id,look:{...D.look},ts:Date.now()});bump(w.id,'nc',1,D.id);toast('저장했어요! ⭐를 눌러 대표 캐릭터로 정할 수 있어요');SCREENS.dress({id:D.id})};
+ACT.dsave_old=()=>{const D=TMP.d;formModal('캐릭터 저장',[{id:'by',label:'만든 사람 이름',value:myName(),max:10,ph:'이름을 입력해 주세요'},{id:'pw',label:'🔒 수정용 비밀번호 (나중에 내 캐릭터를 고칠 때 필요해요)',type:'password',max:20}],{ok:'저장하기',onSave:async v=>{const by=v.by.trim();if(!by){toast('이름을 입력해 주세요');return false}if((v.pw||'').length<4){toast('비밀번호는 4자 이상이에요');return false}LS.set('lv_name',by);
   await DB.add('items',{type:'char',house:D.id,by,look:{...D.look},pw:H(v.pw),ts:Date.now()});toast('저장했어요! ⭐를 눌러 대표 캐릭터로 정할 수 있어요');setTimeout(()=>SCREENS.dress({id:D.id}),0)}})};
 ACT.dupd=()=>{const D=TMP.d,c=D.chars.find(x=>x.id===D.editId);if(!c)return;
   const go=async()=>{const look={...D.look};await DB.setDoc('items',c.id,{look});c.look=look;if(D.h.mainId===c.id){const u={mainLook:look};await DB.setDoc('houses',D.id,u);D.h={...D.h,...u};HC[D.id]={...(HC[D.id]||{}),...u}}toast('캐릭터를 수정했어요 ✨');SCREENS.dress({id:D.id})};
-  c.pw?askPw(c.pw,go):go()};
+  if(!can(c.uid,D.id)){toast('내가 만든 캐릭터만 고칠 수 있어요');return}go()};
 
 /* ===== 사진 ===== */
 function makeThumb(src,max=240){return new Promise(res=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.7))};im.onerror=()=>res('');im.src=src})}
@@ -867,7 +950,7 @@ function readPhoto(file,max=720){return new Promise((res,rej)=>{const fr=new Fil
 SCREENS.album=async p=>{const id=p.id,t=RT;let h=HC[id]||{},ph=[];TMP.a={id,idx:0,ph};
   const draw=()=>{const A=TMP.a,cp=A.ph[A.idx];
     view.innerHTML=`<div class="screen sky sub">${stars(14,51)}${subHead(id,'album')}<button class="addbtn" data-act="aadd">＋</button><div class="sbody">
-    <div class="bigf"><button class="fa l" data-act="aprev">◀</button><div class="ph" style="${cp?`background-image:url(${cp.src})`:''}">${cp?'':'PHOTO'}</div><button class="fa r" data-act="anext">▶</button>${cp?`<button class="star" data-act="astar" data-pid="${cp.id}">${cp.id===TMP.a.main?'★':'☆'}</button>`:''}${S.admin&&cp?`<button class="xdel" data-act="adel" data-pid="${cp.id}">✕</button>`:''}</div>
+    <div class="bigf"><button class="fa l" data-act="aprev">◀</button><div class="ph" style="${cp?`background-image:url(${cp.src})`:''}">${cp?'':'PHOTO'}</div><button class="fa r" data-act="anext">▶</button>${cp?`<button class="star" data-act="astar" data-pid="${cp.id}">${cp.id===TMP.a.main?'★':'☆'}</button>`:''}${cp?`<button class="xdel" data-act="adel" data-pid="${cp.id}"${can(cp.uid,id)?'':' style="display:none"'}>✕</button>`:''}${S.admin&&cp?`<button class="xdel dl" data-act="adl">⬇</button><button class="xdel dl2" data-act="adlall" title="이 집 사진 모두 저장">⇊</button>`:''}</div>
     <div class="cap">${cp?`by ${esc(cp.by||'')}${cp.cap?' · '+esc(cp.cap):''} <span style="color:#8a85b8">(${A.idx+1}/${A.ph.length})</span>`:'오른쪽 위 ＋ 버튼으로 첫 사진을 올려보세요 📷'}</div>
     <div class="minis">${A.ph.slice(1).map((x,k)=>`<button class="mf${A.idx===k+1?' sel':''}" data-act="amini" data-k="${k+1}"><div class="ph" style="background-image:url(${x.src})"></div></button>`).join('')}</div></div></div>`};
   draw();subGuide();h=await getHouse(id);markSeen(id,'album',h);
@@ -883,42 +966,45 @@ ACT.astar=async el=>{const A=TMP.a,id=A.id,pid=el.dataset.pid,i=A.ph.findIndex(x
 ACT.aprev=()=>{const A=TMP.a;if(A.ph.length){A.idx=(A.idx-1+A.ph.length)%A.ph.length;SCREENS.album.redraw()}};
 ACT.anext=()=>{const A=TMP.a;if(A.ph.length){A.idx=(A.idx+1)%A.ph.length;SCREENS.album.redraw()}};
 ACT.amini=el=>{TMP.a.idx=+el.dataset.k;SCREENS.album.redraw()};
-SCREENS.album.redraw=()=>{const A=TMP.a,cp=A.ph[A.idx],ph=$('.bigf .ph');ph.style.backgroundImage=`url(${cp.src})`;const sb=$('.bigf .star');if(sb){sb.dataset.pid=cp.id;sb.textContent=cp.id===A.main?'★':'☆'}$('.cap').innerHTML=`by ${esc(cp.by||'')}${cp.cap?' · '+esc(cp.cap):''} <span style="color:#8a85b8">(${A.idx+1}/${A.ph.length})</span>`;document.querySelectorAll('.mf').forEach(m=>m.classList.toggle('sel',+m.dataset.k===A.idx));const x=$('.bigf .xdel');if(x)x.dataset.pid=cp.id};
-ACT.adel=async el=>{if(!confirm('이 사진을 삭제할까요?'))return;await DB.del('items',el.dataset.pid);const id=TMP.a.id;await DB.setDoc('houses',id,{albumTs:Date.now()});SCREENS.album({id})};
-ACT.aadd=()=>{const id=TMP.a.id;
-  const m=formModal('사진 올리기',[{html:'<label class="fl">사진 선택<input id="f_file" type="file" accept="image/*"></label><div id="prev" style="margin-top:8px"></div>'},{id:'by',label:'올리는 사람',value:myName(),max:10},{id:'cap',label:'한 줄 메모 (선택)',max:40}],{ok:'올리기',onSave:async v=>{
-    const f=$('#f_file').files[0];if(!f){toast('사진을 선택해 주세요');return false}if(!v.by.trim()){toast('이름을 입력해 주세요');return false}
-    try{const src=await readPhoto(f);LS.set('lv_name',v.by.trim());const ts=Date.now();await DB.add('items',{type:'photo',house:id,by:v.by.trim(),cap:v.cap.trim(),src,ts});await DB.setDoc('houses',id,{albumTs:ts});toast('사진을 올렸어요 📷');SCREENS.album({id});}catch(e){toast('사진을 올리지 못했어요');return false}}});
-  m.querySelector('#f_file').addEventListener('change',async e=>{const f=e.target.files[0];if(f){try{$('#prev').innerHTML=`<img style="width:100%;border-radius:6px;border:2px solid var(--ink)" src="${await readPhoto(f,400)}">`}catch(x){}}})};
+SCREENS.album.redraw=()=>{const A=TMP.a,cp=A.ph[A.idx],ph=$('.bigf .ph');ph.style.backgroundImage=`url(${cp.src})`;const sb=$('.bigf .star');if(sb){sb.dataset.pid=cp.id;sb.textContent=cp.id===A.main?'★':'☆'}$('.cap').innerHTML=`by ${esc(cp.by||'')}${cp.cap?' · '+esc(cp.cap):''} <span style="color:#8a85b8">(${A.idx+1}/${A.ph.length})</span>`;document.querySelectorAll('.mf').forEach(m=>m.classList.toggle('sel',+m.dataset.k===A.idx));const x=$('.bigf .xdel');if(x){x.dataset.pid=cp.id;x.style.display=can(cp.uid,A.id)?'':'none'}};
+ACT.adel=async el=>{const pc=TMP.a.ph.find(x=>x.id===el.dataset.pid);if(pc&&!can(pc.uid,TMP.a.id)){toast('내가 올린 사진만 지울 수 있어요');return}if(!confirm('이 사진을 삭제할까요?'))return;await DB.del('items',el.dataset.pid);if(pc)bump(pc.uid,'np',-1,TMP.a.id);const id=TMP.a.id;await DB.setDoc('houses',id,{albumTs:Date.now()});SCREENS.album({id})};
+ACT.aadd=()=>{if(needLogin())return;const id=TMP.a.id,w=who();
+  const m=formModal('사진 올리기',[{html:'<label class="fl">사진 선택 (여러 장 가능)<input id="f_file" type="file" accept="image/*" multiple></label><div id="prev" style="margin-top:8px;display:flex;gap:4px;flex-wrap:wrap"></div>'},{id:'cap',label:'한 줄 메모 (선택)',max:40}],{ok:'올리기',onSave:async v=>{
+    const fs=[...$('#f_file').files].slice(0,12);if(!fs.length){toast('사진을 선택해 주세요');return false}
+    try{let k=0;for(const f of fs){const src=await readPhoto(f),ts=Date.now()+k++;await DB.add('items',{type:'photo',house:id,by:w.nick,uid:w.id,cap:v.cap.trim(),src,ts});bump(w.id,'np',1,id);await DB.setDoc('houses',id,{albumTs:ts})}toast(fs.length+'장을 올렸어요 📷');SCREENS.album({id})}catch(e){toast('사진을 올리지 못했어요');return false}}});
+  m.querySelector('#f_file').addEventListener('change',async e=>{const fs=[...e.target.files].slice(0,12),pv=$('#prev');pv.innerHTML='';for(const f of fs.slice(0,6)){try{pv.innerHTML+=`<img style="width:30%;aspect-ratio:1;object-fit:cover;border-radius:6px;border:2px solid var(--ink)" src="${await readPhoto(f,200)}">`}catch(x){}}if(fs.length>6)pv.innerHTML+=`<span style="align-self:center;font-size:12px">+${fs.length-6}장</span>`})};
+function dlPhoto(x,i=0){const a=document.createElement('a');a.href=x.src;a.download=`${hdisp(x.house)}_${x.by||'사진'}_${i+1}.jpg`;document.body.appendChild(a);a.click();a.remove()}
+ACT.adl=()=>{const A=TMP.a,x=A.ph[A.idx];if(x)dlPhoto(x,A.idx)};
+ACT.adlall=async()=>{const A=TMP.a;for(let i=0;i<A.ph.length;i++){dlPhoto(A.ph[i],i);await sleep(350)}};
+ACT.pdl=()=>{const x=VW.list[VW.idx];dlPhoto(x,VW.idx)};
 
 /* ===== 우체통 ===== */
 function letterPaper(l,i,n,showTo){return `<div class="vwrap"><div class="paper"><div class="to">To. ${esc(hdisp(l.house))}</div><div class="tx">${esc(l.text)}</div><div class="fr">From. ${esc(l.by)}</div></div>
   <div class="vnav"><button class="btn-cream" data-act="vprev">◀</button><span style="font-size:12px">${i+1} / ${n}</span><button class="btn-cream" data-act="vnext">▶</button></div>
-  <div class="mbtns" style="justify-content:space-between"><div style="display:flex;gap:6px"><button class="btn-cream" data-act="ledit">✎ 수정</button><button class="btn-red" data-act="ldel">삭제</button></div><button class="btn-gold sm" data-act="vclose">닫기</button></div></div>`}
+  <div class="mbtns" style="justify-content:space-between"><div style="display:flex;gap:6px">${can(l.uid,l.house)?'<button class="btn-cream" data-act="ledit">✎ 수정</button><button class="btn-red" data-act="ldel">삭제</button>':''}</div><button class="btn-gold sm" data-act="vclose">닫기</button></div></div>`}
 let VW=null;
 function openViewer(kind,list,idx){VW={kind,list,idx};drawViewer()}
 function drawViewer(){let m=$('#layer .mback.vm');if(!m){m=document.createElement('div');m.className='mback vm';$('#layer').appendChild(m)}
   const x=VW.list[VW.idx],n=VW.list.length;
   if(VW.kind==='letter')m.innerHTML=letterPaper(x,VW.idx,n);
-  else m.innerHTML=`<div class="vwrap"><div class="pvimg" style="background-image:url(${x.src})"></div><div style="text-align:center;font-size:13px;margin-top:8px;color:#fff">by ${esc(x.by||'')}${x.cap?' · '+esc(x.cap):''}<br><span style="font-size:11px;color:#bfb9e6">${esc(hdisp(x.house))}네 앨범</span></div><div class="vnav"><button class="btn-cream" data-act="vprev">◀</button><span style="font-size:12px">${VW.idx+1} / ${n}</span><button class="btn-cream" data-act="vnext">▶</button></div><div class="mbtns" style="justify-content:center;gap:8px">${S.admin?'<button class="btn-red" data-act="pdel">🗑 삭제</button>':''}<button class="btn-gold sm" data-act="vclose">닫기</button></div></div>`}
+  else m.innerHTML=`<div class="vwrap"><div class="pvimg" style="background-image:url(${x.src})"></div><div style="text-align:center;font-size:13px;margin-top:8px;color:#fff">by ${esc(x.by||'')}${x.cap?' · '+esc(x.cap):''}<br><span style="font-size:11px;color:#bfb9e6">${esc(hdisp(x.house))}네 앨범</span></div><div class="vnav"><button class="btn-cream" data-act="vprev">◀</button><span style="font-size:12px">${VW.idx+1} / ${n}</span><button class="btn-cream" data-act="vnext">▶</button></div><div class="mbtns" style="justify-content:center;gap:8px">${S.admin?'<button class="btn-cream" data-act="pdl">⬇ 저장</button>':''}${can(x.uid,x.house)?'<button class="btn-red" data-act="pdel">🗑 삭제</button>':''}<button class="btn-gold sm" data-act="vclose">닫기</button></div></div>`}
 function viewerMove(d){if(!VW)return;VW.idx=(VW.idx+d+VW.list.length)%VW.list.length;drawViewer()}
-ACT.pdel=async()=>{const x=VW.list[VW.idx];if(!confirm('이 사진을 삭제할까요?'))return;await DB.del('items',x.id);const hh=await getHouse(x.house),u={albumTs:Date.now()};if(hh.coverId===x.id){u.coverId='';u.cover=''}
+ACT.pdel=async()=>{const x=VW.list[VW.idx];if(!can(x.uid,x.house)){toast('내가 올린 사진만 지울 수 있어요');return}if(!confirm('이 사진을 삭제할까요?'))return;await DB.del('items',x.id);bump(x.uid,'np',-1,x.house);const hh=await getHouse(x.house),u={albumTs:Date.now()};if(hh.coverId===x.id){u.coverId='';u.cover=''}
   await DB.setDoc('houses',x.house,u);HC[x.house]={...(HC[x.house]||{}),...u};ACT.vclose();toast('삭제했어요');render()};
 ACT.vdel=async el=>{const id=el.dataset.id;if(!confirm(hdisp(id)+'의 말씀을 삭제할까요?'))return;const u={verse:{left:'',right:'',pw:''},verseTs:0};await DB.setDoc('houses',id,u);HC[id]={...(HC[id]||{}),...u};ACT.close();toast('삭제했어요');render()};
 ACT.vprev=()=>viewerMove(-1);ACT.vnext=()=>viewerMove(1);ACT.vclose=()=>{const m=$('#layer .mback.vm');m&&m.remove();VW=null};
-ACT.ledit=()=>{const l=VW.list[VW.idx];askPw(l.pw,()=>composeLetter({letter:l}))};
-ACT.ldel=()=>{const l=VW.list[VW.idx];askPw(l.pw,async()=>{if(!confirm('이 편지를 삭제할까요?'))return;await DB.del('items',l.id);await DB.setDoc('houses',l.house,{postCount:DB.inc(-1)});ACT.vclose();toast('삭제했어요');render()})};
+ACT.ledit=()=>{const l=VW.list[VW.idx];if(!can(l.uid,l.house)){toast('내가 쓴 편지만 고칠 수 있어요');return}composeLetter({letter:l})};
+ACT.ldel=()=>{const l=VW.list[VW.idx];if(!can(l.uid,l.house)){toast('내가 쓴 편지만 지울 수 있어요');return}(async()=>{if(!confirm('이 편지를 삭제할까요?'))return;await DB.del('items',l.id);bump(l.uid,'nl',-1);await DB.setDoc('houses',l.house,{postCount:DB.inc(-1)});ACT.vclose();toast('삭제했어요');render()})()};
 function composeLetter({houseId=null,letter=null}={}){
+  if(!letter&&needLogin(()=>composeLetter({houseId})))return;const w=who()||{};
   const named=HOUSES.filter(h=>hname(h.id)),pool=named.length?named:HOUSES;
   const to=letter?`<div class="to" style="font-weight:400;margin-top:4px">To. ${esc(hdisp(letter.house))}</div>`:houseId?`<div style="font-weight:400;margin-top:4px">To. ${esc(hdisp(houseId))}</div>`:`<label class="fl">받는 사람<select id="f_to">${pool.map(h=>`<option value="${h.id}">${esc(hlabel(h.id))}</option>`).join('')}</select></label>`;
-  const f=[{html:to},{id:'text',label:'편지 내용',multi:true,rows:7,max:600,value:letter?letter.text:'',ph:'따뜻한 마음을 적어주세요 💌'},{id:'by',label:'보내는 사람',value:letter?letter.by:myName(),max:10}];
-  if(!letter)f.push({id:'pw',label:'🔒 비밀번호 (나중에 수정·삭제할 때 필요해요)',type:'password',max:20});
+  const f=[{html:to},{id:'text',label:'편지 내용',multi:true,rows:7,max:600,value:letter?letter.text:'',ph:'따뜻한 마음을 적어주세요 💌'},{html:`<div style="font-weight:400;font-size:13px;margin-top:6px">From. ${esc(letter?letter.by:w.nick)}</div>`}];
   formModal(letter?'편지 수정':'편지 쓰기',f,{ok:letter?'수정하기':'보내기',onSave:async v=>{
-    if(!v.text.trim()){toast('편지 내용을 써주세요');return false}if(!v.by.trim()){toast('보내는 사람 이름을 써주세요');return false}
-    LS.set('lv_name',v.by.trim());
-    if(letter){await DB.setDoc('items',letter.id,{text:v.text.trim(),by:v.by.trim()});ACT.vclose();toast('수정했어요')}
-    else{if((v.pw||'').length<4){toast('비밀번호는 4자 이상이에요');return false}const hid=houseId||v.to,ts=Date.now();
-      await DB.add('items',{type:'letter',house:hid,by:v.by.trim(),text:v.text.trim(),pw:H(v.pw),ts});await DB.setDoc('houses',hid,{postTs:ts,postCount:DB.inc(1)});toast('편지가 도착했어요 💌')}
+    if(!v.text.trim()){toast('편지 내용을 써주세요');return false}
+    if(letter){await DB.setDoc('items',letter.id,{text:v.text.trim()});ACT.vclose();toast('수정했어요')}
+    else{const hid=houseId||v.to,ts=Date.now();
+      await DB.add('items',{type:'letter',house:hid,by:w.nick,uid:w.id,text:v.text.trim(),ts});bump(w.id,'nl',1);guest(w.id,hid);await DB.setDoc('houses',hid,{postTs:ts,postCount:DB.inc(1)});toast('편지가 도착했어요 💌')}
     setTimeout(render,0)}})}
 SCREENS.post=async p=>{const id=p.id,t=RT;let h=HC[id]||{},ls=[];
   const draw=()=>{const nm=hdisp(id);
@@ -937,10 +1023,12 @@ SCREENS.verse=async p=>{const id=p.id,t=RT;let h=HC[id]||{};
     view.innerHTML=`<div class="screen sky sub">${stars(14,71)}${subHead(id,'verse')}<div class="sbody"><div class="bookw"><div class="page"><h4>나의 말씀</h4><div class="twrap"><textarea id="vl" maxlength="500" placeholder=" ">${esc(v.left||'')}</textarea><div class="ph2">${esc(tx('verse_left')).replace(/\n/g,'<br>')}</div></div></div><div class="page"><h4>나의 1년</h4><div class="twrap"><textarea id="vr" maxlength="800" placeholder=" ">${esc(v.right||'')}</textarea><div class="ph2">${esc(tx('verse_right')).replace(/\n/g,'<br>')}</div></div></div>${S.admin?`<div class="vadm"><button class="btn-gold sm" data-tk="verse_left">✎ 왼쪽 안내문</button><button class="btn-gold sm" data-tk="verse_right">✎ 오른쪽 안내문</button><button class="btn-red" style="font-size:11px;padding:2px 8px" data-act="vdel" data-id="${id}">🗑 말씀 지우기</button></div>`:''}</div>
     <div class="vfoot"><div class="hug">${charSVG(lookOf(h),{extra:bibleHold})}</div></div></div><button class="btn-gold sm vsave" data-act="vsave">저장하기</button></div>`};
   draw();subGuide();h=await getHouse(id);markSeen(id,'verse',h);if(t===RT){const a=$('#vl'),b=$('#vr'),ya=a?a.value:'',yb=b?b.value:'';draw();if(ya&&!h.verse)$('#vl').value=ya;if(yb&&!h.verse)$('#vr').value=yb}};
-ACT.vsave=()=>{const id=cur().p.id,l=$('#vl').value.trim(),r=$('#vr').value.trim();if(!l&&!r){toast('내용을 입력해 주세요');return}
-  const old=(HC[id]||{}).verse,doSave=async pw=>{const ts=Date.now(),v={left:l,right:r,pw:pw||(old&&old.pw)||''};await DB.setDoc('houses',id,{verse:v,verseTs:ts});HC[id]={...(HC[id]||{}),verse:v,verseTs:ts};markSeen(id,'verse',HC[id]);toast('말씀을 저장했어요 ✨')};
-  if(old&&old.pw)askPw(old.pw,()=>doSave());
-  else formModal('수정용 비밀번호',[{id:'pw',label:'나중에 수정할 때 쓸 비밀번호',type:'password',max:20}],{ok:'저장하기',note:'다른 사람이 마음대로 고치지 못하게 지켜줘요.',onSave:async v=>{if((v.pw||'').length<4){toast('비밀번호는 4자 이상이에요');return false}await doSave(H(v.pw))}})};
+ACT.vsave=async()=>{if(needLogin())return;const id=cur().p.id,l=$('#vl').value.trim(),r=$('#vr').value.trim();if(!l&&!r){toast('내용을 입력해 주세요');return}
+  const old=(HC[id]||{}).verse,w=who();
+  if(old&&(old.left||old.right)&&!can(old.uid,id)){toast('이 말씀은 쓴 사람만 고칠 수 있어요');return}
+  const ts=Date.now(),v={left:l,right:r,uid:(old&&old.uid)||w.id,by:(old&&old.by)||w.nick};
+  if(!old||!(old.left||old.right))bump(w.id,'nv',1,id);
+  await DB.setDoc('houses',id,{verse:v,verseTs:ts});HC[id]={...(HC[id]||{}),verse:v,verseTs:ts};markSeen(id,'verse',HC[id]);toast('말씀을 저장했어요 ✨')};
 
 /* ===== 집 꾸미기 ===== */
 SCREENS.decor=async p=>{const id=p.id,t=RT;let h=HC[id]||{};TMP.dc={id,key:TMP.dc&&TMP.dc.id===id?TMP.dc.key:'roof'};
@@ -974,7 +1062,7 @@ ACT.nopen=el=>{const h=TMP.vs[+el.dataset.i];modal(`<h3>${esc(hdisp(h.id))}의 �
 
 /* ===== 시작 ===== */
 (function boot(){READY=initDB();render();try{history.replaceState({n:1},'')}catch(e){HIST=false}
-  READY.then(refreshCfg).then(()=>{showSync();if(OPS.length)flush()}).then(()=>{if(cur().name==='lobby'&&!DRG&&!$('#layer').children.length)render()})})();
+  READY.then(refreshCfg).then(()=>{showSync();if(OPS.length)flush();verifyMe()}).then(()=>{if(cur().name==='lobby'&&!DRG&&!$('#layer').children.length)render()})})();
 </script>
 </body>
 </html>
