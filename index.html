@@ -459,8 +459,8 @@ const offline=()=>!!FIREBASE_CONFIG&&REAL.mode!=='firebase';
 const savOps=()=>{for(const k in RCT)delete RCT[k];LS.set(OPK,OPS.map(o=>({k:o.k,c:o.c,id:o.id,data:o.data})))};
 try{(LS.get(OPK)||[]).forEach(o=>OPS.push(o))}catch(e){}
 function showSync(){let el=$('#sync');if(!el){el=document.createElement('div');el.id='sync';document.body.appendChild(el)}
-  if(!OPS.length){el.style.display='none';return}el.style.display='block';el.textContent=offline()||FAILN?'⚠ 서버 연결 중… ('+OPS.length+'개 대기)':'☁ 저장 중…'}
-let FAILN=0,FL=false;
+  if(!OPS.length){el.style.display='none';return}el.style.display='block';el.textContent=/permission|PERMISSION/.test(LASTERR)?'⚠ 서버가 저장을 거부했어요 ('+OPS.length+'개 대기)':offline()||FAILN?'⚠ 서버 연결 중… ('+OPS.length+'개 대기)':'☁ 저장 중…'}
+let FAILN=0,FL=false,LASTERR='';
 async function flush(){if(FL)return;FL=true;
   try{await READY;
     while(OPS.length){
@@ -470,8 +470,8 @@ async function flush(){if(FL)return;FL=true;
         const hasInc=JSON.stringify(op.data||{}).includes('__inc');
         await (hasInc?t:withTO(t,20000));
         const k=op.c+'/'+op.id;if(k in RC){RC[k]=op.k==='del'?null:mrg(cl(RC[k])||{},cl(op.data))}
-        OPS.shift();savOps();FAILN=0;showSync()}
-      catch(e){console.error(e);FAILN++;showSync();if(FAILN===2)toast('저장이 아직 서버에 안 갔어요. 계속 다시 시도할게요');await sleep(Math.min(1500*FAILN,10000))}
+        OPS.shift();savOps();FAILN=0;LASTERR='';showSync()}
+      catch(e){console.error(e);LASTERR=String((e&&e.code)||(e&&e.message)||e);FAILN++;showSync();if(FAILN===2)toast('저장이 아직 서버에 안 갔어요. 계속 다시 시도할게요');await sleep(Math.min(1500*FAILN,10000))}
     }
   }finally{FL=false;showSync()}
   if(OPS.length)setTimeout(flush,3000)}
@@ -742,12 +742,20 @@ ACT.ausers=async()=>{const m=modal(`<h3>🛠 종합 현황</h3><div id="ulist" c
   <div id="tab_u">${L.map(u=>`<div class="urow"><div><b>${esc(u.real)}</b> <small>${rl[u.role||'guest']}${u.home?' · '+esc(hlabel(u.home)):ldrs(u).length?' · '+esc(ldrs(u).map(hdisp).join(', '))+' 셀원':''}</small><br><small>닉 ${esc(u.nick)} · 방문 ${Object.keys(u.visits||{}).length}집 · 최근 ${fmtT(u.last)}<br>단어 ${nn(u,'nw')} 캐릭터 ${nn(u,'nc')} 사진 ${nn(u,'np')} 편지 ${nn(u,'nl')} 말씀 ${nn(u,'nv')}</small></div><button class="btn-red" data-act="udel" data-id="${u.id}">삭제</button></div>`).join('')||'아직 입장한 사람이 없어요.'}</div>
   <div id="tab_h" style="display:none">${hrows.map(r=>`<div class="urow"><div><b>${esc(hlabel(r.id))}</b><br><small>리더 ${r.lead?'입장함':'아직'} · 셀원 ${r.kids}명<br>단어 ${r.w} 캐릭터 ${r.c} 사진 ${r.pp} 편지 ${r.pc} 말씀 ${r.v}</small></div><b>${r.sc}</b></div>`).join('')||'이름이 정해진 집이 없어요.'}</div>`};
 ACT.atab=el=>{const t=el.dataset.t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b===el));$('#tab_u').style.display=t==='u'?'':'none';$('#tab_h').style.display=t==='h'?'':'none'};
+ACT.syncchk=async()=>{const m=modal(`<h3>☁ 저장 확인</h3><div id="sck" class="ulist">확인 중…</div><div class="mbtns"><button class="btn-cream" data-act="syncgo">다시 보내기</button><button class="btn-gold sm" data-act="close">닫기</button></div>`);
+  const el=m.querySelector('#sck');if(!FIREBASE_CONFIG){el.innerHTML='체험 모드예요. 이 기기에만 저장돼요.';return}
+  let rd='❌',wr='❌',rc='',wc='',n=0;
+  try{await READY;const c=await withTO(REAL.getDoc('config','site'),8000);rd='✅';n=Object.keys((c&&c.texts)||{}).filter(k=>k.startsWith('hn_')&&c.texts[k]).length}catch(e){rc=String((e&&e.code)||(e&&e.message)||e)}
+  try{await withTO(REAL.setDoc('config','ping',{t:Date.now()}),8000);wr='✅'}catch(e){wc=String((e&&e.code)||(e&&e.message)||e)}
+  const bad=/permission/i.test(rc+wc);
+  el.innerHTML=`<div class="wsec"><div class="wrow"><div class="wh">서버 읽기</div><div class="wc">${rd} ${esc(rc)}</div></div></div><div class="wsec"><div class="wrow"><div class="wh">서버 쓰기</div><div class="wc">${wr} ${esc(wc)}</div></div></div><div class="wsec"><div class="wrow"><div class="wh">서버에 저장된 집 이름</div><div class="wc">${n}개</div></div></div><div class="wsec"><div class="wrow"><div class="wh">내 기기 대기 중</div><div class="wc">${OPS.length}개</div></div></div>${bad?'<div style="font-size:12px;color:#b3261e;margin-top:6px">Firebase 콘솔 → Firestore → 규칙에서 config · houses · items 읽기/쓰기를 허용하고 「게시」해 주세요.</div>':''}`};
+ACT.syncgo=()=>{FL=false;flush();toast('다시 보내는 중이에요');setTimeout(()=>{ACT.close();ACT.syncchk()},3500)};
 ACT.udel=async el=>{if(!confirm('이 사람의 입장 정보를 삭제할까요?\n(쓴 글은 그대로 남고, 같은 실명으로 다시 입장하면 새 비밀번호로 만들 수 있어요)'))return;await DB.del('items',el.dataset.id);ACT.close();ACT.ausers()};
 
 function go(name,p={}){STACK.push({name,p});try{history.pushState({n:STACK.length},'')}catch(e){HIST=false}render()}
 function swap(name,p={}){STACK[STACK.length-1]={name,p};render()}
 function render(){RT++;clearInterval(TMP.kt);document.querySelectorAll('.kbub').forEach(x=>x.remove());$('#layer').innerHTML='';const c=cur();view.innerHTML='';SCREENS[c.name](c.p,RT);
-  const ab=$('#adminbar');ab.hidden=!S.admin;ab.innerHTML=S.admin?'🛠 관리자 모드<button data-act="ausers">👥 입장자</button><button data-act="adminoff">끝내기</button>':''}
+  const ab=$('#adminbar');ab.hidden=!S.admin;ab.innerHTML=S.admin?'🛠 관리자 모드<button data-act="syncchk">☁ 저장확인</button><button data-act="ausers">👥 입장자</button><button data-act="adminoff">끝내기</button>':''}
 window.addEventListener('popstate',()=>{if(STACK.length>1){STACK.pop();render()}});
 ACT.back=()=>{if(STACK.length<=1)return;if(HIST){try{history.back();return}catch(e){}}STACK.pop();render()};
 const backBtn='<button class="back" data-act="back" aria-label="뒤로">←</button>';
