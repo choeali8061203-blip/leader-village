@@ -1070,11 +1070,11 @@ ACT.vsave=async()=>{if(needLogin())return;const id=cur().p.id;if(!(S.admin||(ME&
 SCREENS.decor=async p=>{const id=p.id,t=RT;let h=HC[id]||{};TMP.dc={id,key:TMP.dc&&TMP.dc.id===id?TMP.dc.key:'roof'};
   const draw=()=>{const k=TMP.dc.key,d={...DECO0,...(h.deco||{})};
     view.innerHTML=`<div class="screen sky sub">${stars(14,81)}${subHead(id,'decor')}<div class="sbody" style="justify-content:space-between"><div class="decwrap"><div class="hwrap">${roofHTML(id,h)}${roomHTML(id,h,false)}</div></div>
-    <div class="dpanel"><div class="chips">${DECO_KEYS.map(([a,l])=>`<button class="chip${a===k?' on':''}" data-act="dkey" data-k="${a}">${l}</button>`).join('')}</div>
-    <div class="sw">${PAL[k].map(([n,c])=>`<button class="${d[k]===c?'on':''}" data-act="dcol" data-c="${c}"><i style="background:${c}"></i>${n}</button>`).join('')}</div></div></div></div>`};
+    ${S.admin||(ME&&ME.house===id)?`<div class="dpanel"><div class="chips">${DECO_KEYS.map(([a,l])=>`<button class="chip${a===k?' on':''}" data-act="dkey" data-k="${a}">${l}</button>`).join('')}</div>
+    <div class="sw">${PAL[k].map(([n,c])=>`<button class="${d[k]===c?'on':''}" data-act="dcol" data-c="${c}"><i style="background:${c}"></i>${n}</button>`).join('')}</div></div>`:''}</div></div>`};
   draw();subGuide();h=await getHouse(id);if(t===RT){TMP.dc.h=h;draw()}TMP.dc.h=h;TMP.dc.draw=draw};
 ACT.dkey=el=>{TMP.dc.key=el.dataset.k;SCREENS.decor({id:TMP.dc.id})};
-ACT.dcol=async el=>{const D=TMP.dc,id=D.id,deco={...(HC[id]&&HC[id].deco||{}),[D.key]:el.dataset.c};HC[id]={...(HC[id]||{}),deco};await DB.setDoc('houses',id,{deco:{[D.key]:el.dataset.c}});SCREENS.decor({id})};
+ACT.dcol=async el=>{const D=TMP.dc,id=D.id;if(!(S.admin||(ME&&ME.house===id))){toast('집 주인만 꾸밀 수 있어요');return}const deco={...(HC[id]&&HC[id].deco||{}),[D.key]:el.dataset.c};HC[id]={...(HC[id]||{}),deco};await DB.setDoc('houses',id,{deco:{[D.key]:el.dataset.c}});SCREENS.decor({id})};
 
 /* ===== 키워드 전당 / 사진관 / 우체국 / 담벼락 ===== */
 const ADMB='<button class="adm-btn anb" data-act="adminlogin" aria-label="관리자">🛠</button>';
