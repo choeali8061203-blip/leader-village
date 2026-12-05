@@ -24,7 +24,8 @@ input,textarea,select{font-family:inherit;font-size:16px}
 #app{touch-action:pan-y;position:relative;max-width:480px;height:100dvh;margin:0 auto;overflow:hidden;background:var(--navy)}
 #view,.screen{position:absolute;inset:0}
 .screen{display:flex;flex-direction:column;overflow:hidden;animation:fin .25s ease}
-.screen{top:19px}
+.screen{top:10px}
+.vill::before{content:'';position:absolute;left:0;right:0;top:0;height:max(0px,calc(env(safe-area-inset-top) - 10px));background:#141240;z-index:4;pointer-events:none}.gt2.tu{display:flex;align-items:center;gap:6px;padding:4px 6px;font-size:13px;white-space:nowrap;text-align:left}.gt2.tu b{font-weight:400;flex:none}.gt2.tu small{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;color:#e8d9b8;font-size:11px}.gt2.tu button{flex:none;padding:0 6px;font-size:11px}
 @keyframes fin{from{opacity:0}to{opacity:1}}
 .scroll-y{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #snow{position:absolute;inset:0;z-index:40;pointer-events:none}
@@ -904,7 +905,7 @@ SCREENS.tmiu=async()=>{const t=RT;const hd=`<div class="screen tmi tg">${backBtn
   view.innerHTML=hd+'<div class="empty">불러오는 중…</div></div></div>';
   let L=[];try{L=(await DB.list('items',[['type','tmi']])).sort((a,b)=>(b.ts||0)-(a.ts||0))}catch(e){}if(t!==RT)return;TMP.tu=L;
   const cols=[[],[]];L.forEach((x,i)=>cols[i%2].push([x,i]));
-  const card=([x,i])=>`<div class="gb"><div class="gt2">🗣 ${esc(HIDX[x.house]!=null?hdisp(x.house)+'네 리더':'리더')}</div><div class="gc" style="text-align:left;flex:none">${esc(x.text)}</div><div class="by">${x.anon?'익명':'by '+esc(x.by||'')}${S.admin&&x.anon?' ('+esc(x.by||'')+')':''}${canTu(x)?`<button class="btn-gold sm" data-act="tuedit" data-i="${i}">✎</button>`:''}</div></div>`;
+  const card=([x,i])=>`<div class="gb"><div class="gt2 tu"><b>🗣 리더 ${esc(HIDX[x.house]!=null?hdisp(x.house):'')}</b><small>by ${x.anon?'익명':esc(x.by||'')}${S.admin&&x.anon?'('+esc(x.by||'')+')':''}</small>${canTu(x)?`<button class="btn-gold sm" data-act="tuedit" data-i="${i}">✎</button>`:''}</div><div class="gc" style="text-align:left;flex:none">${esc(x.text)}</div></div>`;
   view.innerHTML=hd+(L.length?`<div class="bgrid">${cols.map(c=>`<div class="bcol">${c.map(card).join('')}</div>`).join('')}</div>`:'<div class="empty" style="color:#d8d4ff">아직 올라온 TMI가 없어요.<br>우리 리더의 TMI를 첫 번째로 적어볼까요? 🗣</div>')+'</div></div>'};
 ACT.tmiu=()=>go('tmiu');
 const tuForm=(x,ok)=>{const hs=HOUSES.filter(h=>hname(h.id));return [{html:`<label class="fl">리더 선택<select id="f_hs">${hs.map(h=>`<option value="${h.id}"${x&&x.house===h.id?' selected':''}>${esc(hlabel(h.id))}</option>`).join('')}</select></label>`},{id:'t',label:'우리 리더의 TMI',value:x?x.text:'',multi:true,rows:5,max:300},{html:`<label class="anon"><input type="checkbox" id="f_an"${x&&x.anon?' checked':''}> 익명으로 쓰기</label>`}]};
@@ -1175,7 +1176,7 @@ SCREENS.wall=async()=>{const t=RT;view.innerHTML=`<div class="screen brick">${ba
 ACT.nopen=el=>{const h=TMP.vs[+el.dataset.i];modal(`<h3>${esc(h.verse.by||hdisp(h.id))}의 말씀</h3><div class="paper" style="max-width:none"><div class="to">나의 말씀</div><div class="tx" style="min-height:40px">${esc(h.verse.left||'-')}</div><div class="to" style="margin-top:12px">나의 1년</div><div class="tx" style="min-height:40px">${esc(h.verse.right||'-')}</div></div><div class="mbtns">${S.admin?`<button class="btn-red" data-act="vdel" data-id="${h.id}">🗑 삭제</button>`:''}<button class="btn-gold sm" data-act="close">닫기</button></div>`)};
 
 /* 상단 여백 색을 화면 맨 위 색과 맞춤 */
-(function(){const rx=/rgba?\([^)]*\)|#[0-9a-fA-F]{3,8}/,tint=()=>{const r=app.getBoundingClientRect();let e=document.elementFromPoint(r.left+r.width*.45,r.top+22),c='';
+(function(){const rx=/rgba?\([^)]*\)|#[0-9a-fA-F]{3,8}/,tint=()=>{const r=app.getBoundingClientRect();if(view.querySelector('.vill')){app.style.background='#141240';return}let e=document.elementFromPoint(r.left+r.width*.45,r.top+22),c='';
     while(e&&e!==document.body){const cs=getComputedStyle(e),m=(cs.backgroundImage||'').match(rx);if(m){c=m[0];break}const bc=cs.backgroundColor;if(bc&&!/rgba\(0, 0, 0, 0\)|transparent/.test(bc)){c=bc;break}e=e.parentElement}
     app.style.background=c||''};
   new MutationObserver(()=>{setTimeout(tint,30);setTimeout(tint,400)}).observe(view,{childList:true});tint()})();
