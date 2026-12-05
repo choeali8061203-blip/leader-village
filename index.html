@@ -24,7 +24,7 @@ input,textarea,select{font-family:inherit;font-size:16px}
 #app{touch-action:pan-y;position:relative;max-width:480px;height:100dvh;margin:0 auto;overflow:hidden;background:var(--navy)}
 #view,.screen{position:absolute;inset:0}
 .screen{display:flex;flex-direction:column;overflow:hidden;animation:fin .25s ease}
-.screen{top:38px}
+.screen{top:19px}
 @keyframes fin{from{opacity:0}to{opacity:1}}
 .scroll-y{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #snow{position:absolute;inset:0;z-index:40;pointer-events:none}
@@ -1173,6 +1173,12 @@ SCREENS.wall=async()=>{const t=RT;view.innerHTML=`<div class="screen brick">${ba
   const cols=['#fff3a8','#ffc9d9','#bfeccf','#bcdcff','#ffd2a1','#dcc8f5','#b9ece8','#f6b8b0'];
   view.innerHTML=`<div class="screen brick">${backBtn}${ADMB}<div class="sbody scroll-y" style="padding-top:calc(46px + env(safe-area-inset-top))"><div class="pagehead">📜 말씀 담벼락</div>${vs.length?`<div class="notes">${vs.map((h,i)=>`<button class="note" style="background:${cols[(i*3)%8]};transform:rotate(${[-2,1.5,-1,2.5,-1.5][i%5]}deg);font-family:inherit" data-act="nopen" data-i="${i}"><b>${esc(h.verse.by||hdisp(h.id))}의 말씀</b><span class="nt">${esc(h.verse.left||h.verse.right)}</span></button>`).join('')}</div>`:'<div class="empty" style="color:#f3d9d3">아직 붙은 쪽지가 없어요.<br>각 집의 「2026 나의 말씀」에서 적어주세요 📖</div>'}</div></div>`};
 ACT.nopen=el=>{const h=TMP.vs[+el.dataset.i];modal(`<h3>${esc(h.verse.by||hdisp(h.id))}의 말씀</h3><div class="paper" style="max-width:none"><div class="to">나의 말씀</div><div class="tx" style="min-height:40px">${esc(h.verse.left||'-')}</div><div class="to" style="margin-top:12px">나의 1년</div><div class="tx" style="min-height:40px">${esc(h.verse.right||'-')}</div></div><div class="mbtns">${S.admin?`<button class="btn-red" data-act="vdel" data-id="${h.id}">🗑 삭제</button>`:''}<button class="btn-gold sm" data-act="close">닫기</button></div>`)};
+
+/* 상단 여백 색을 화면 맨 위 색과 맞춤 */
+(function(){const rx=/rgba?\([^)]*\)|#[0-9a-fA-F]{3,8}/,tint=()=>{const r=app.getBoundingClientRect();let e=document.elementFromPoint(r.left+r.width*.45,r.top+22),c='';
+    while(e&&e!==document.body){const cs=getComputedStyle(e),m=(cs.backgroundImage||'').match(rx);if(m){c=m[0];break}const bc=cs.backgroundColor;if(bc&&!/rgba\(0, 0, 0, 0\)|transparent/.test(bc)){c=bc;break}e=e.parentElement}
+    app.style.background=c||''};
+  new MutationObserver(()=>{setTimeout(tint,30);setTimeout(tint,400)}).observe(view,{childList:true});tint()})();
 
 /* ===== 시작 ===== */
 (function boot(){READY=initDB();render();try{history.replaceState({n:1},'')}catch(e){HIST=false}
