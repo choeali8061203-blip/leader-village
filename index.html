@@ -68,7 +68,7 @@ input,textarea,select{font-family:inherit;font-size:16px}
 .lmsg{font-size:15px;line-height:1.8;margin:0 0 30px;color:#e9e5ff}
 .ground{position:absolute;left:0;right:0;bottom:0;height:15%;background:linear-gradient(#bdb9e0 0 12%,#e2e0f5 12%);border-top:3px solid #d8d5f2}
 .sk{display:flex;justify-content:space-around;align-items:flex-end;padding:0 4px;position:absolute;left:0;right:0}
-.sk.r1{top:-26px}.sk.r2{top:16px}
+.sk.r1{top:-26px}.sk.r2{top:16px}.secret{background:none;border:0;padding:0;margin:0;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}.lmode{display:flex;gap:6px;margin-bottom:8px}.lmode button{flex:1;padding:7px 0;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:14px}.lmode button.on{background:var(--gold)}
 .th{width:22px;flex:none}.sk.r2 .th{width:30px}
 .me-btn.r0{right:10px}.adm-btn.anb{bottom:auto;right:auto;top:calc(12px + env(safe-area-inset-top));left:48px;z-index:30;width:28px;height:28px;font-size:13px}
 .adm-btn.mid{right:auto;left:50%;margin-left:-16px}.adm-btn.top{bottom:auto;top:calc(10px + env(safe-area-inset-top));z-index:30}.me-btn{position:absolute;top:calc(10px + env(safe-area-inset-top));right:50px;height:32px;padding:0 11px;border-radius:16px;background:rgba(43,33,64,.85);border:2px solid #8a85b8;color:#ffe9a0;font-size:12px;z-index:30}
@@ -679,12 +679,19 @@ const can=(uid,hid)=>{if(S.admin)return true;if(!ME)return false;return !!((uid&
 const ldrs=u=>u&&u.leaders&&u.leaders.length?u.leaders:(u&&u.leader?[u.leader]:[]);
 const leadBox=(sel=[])=>{const n=HOUSES.filter(h=>hname(h.id)),pl=n.length?n:HOUSES;return `<div class="lpk">${pl.map(h=>`<label><input type="checkbox" value="${h.id}"${sel.includes(h.id)?' checked':''}>${esc(tx('cn_c'+h.ci))} · ${esc(hname(h.id)||('집'+(h.i+1)))}</label>`).join('')}</div>`};
 function needLogin(after){if(who())return false;loginModal(after);return true}
+const nk=x=>String(x||'').replace(/\s/g,'').toLowerCase();
+async function nickErr(nick,uid){if(nk(nick)==='익명')return '「익명」은 닉네임으로 쓸 수 없어요';const all=await DB.list('items',[['type','user']]);return all.some(u=>u.id!==uid&&nk(u.nick)===nk(nick))?'이미 쓰고 있는 닉네임이에요':''}
 function loginModal(after){
   const named=HOUSES.filter(h=>hname(h.id)),pool=named.length?named:HOUSES,cells={};
   pool.forEach(h=>(cells[h.ci]=cells[h.ci]||[]).push(h));
   const opts=`<option value="">선택해 주세요</option>`+Object.keys(cells).map(ci=>`<optgroup label="${esc(tx('cn_c'+ci))}">${cells[ci].map(h=>`<option value="${h.id}">${esc(hname(h.id)||('집'+(h.i+1)))}</option>`).join('')}</optgroup>`).join('');
-  const m=formModal('🏡 마을 입장',[{html:`<label class="fl">나는<select id="f_role"><option value="leader">리더</option><option value="member">셀원</option></select></label><label class="fl" id="w_who">리더 이름 (내 집)<select id="f_who">${opts}</select></label><div class="fl" id="w_lead" style="display:none">내 리더 (여러 명 선택 가능)${leadBox()}</div>`},{id:'real',label:'실명',max:8,ph:'실명을 입력해 주세요'},{id:'nick',label:'닉네임 (3글자 이내)',max:3,ph:'예) 별이'},{id:'pw',label:'🔒 비밀번호 (다시 입장할 때 필요해요)',type:'password',max:20}],{ok:'입장하기',
-    onSave:async v=>{const role=v.role,nick=(v.nick||'').trim(),pw=v.pw||'',wh=v.who,ld=[...m.querySelectorAll('#w_lead input:checked')].map(x=>x.value);
+  let mode='new';const m=formModal('🏡 마을 입장',[{html:`<div class="lmode"><button type="button" class="on" data-m="new">첫 입장</button><button type="button" data-m="back">다시 입장</button></div><label class="fl">나는<select id="f_role"><option value="leader">리더</option><option value="member">셀원</option></select></label><label class="fl" id="w_who">리더 이름 (내 집)<select id="f_who">${opts}</select></label><div class="fl" id="w_lead" style="display:none">내 리더 (여러 명 선택 가능)${leadBox()}</div>`},{id:'real',label:'실명',max:8,ph:'실명을 입력해 주세요'},{id:'nick',label:'닉네임 (3글자 이내)',max:3,ph:'예) 별이'},{id:'pw',label:'🔒 비밀번호 (다시 입장할 때 필요해요)',type:'password',max:20}],{ok:'입장하기',
+    onSave:async v=>{if(mode==='back'){const nm=(v.real||'').trim(),pw0=v.pw||'';if(!nm||!pw0){toast('이름과 비밀번호를 입력해 주세요');return false}let d=null;
+        try{const L=(await DB.list('items',[['type','user'],['real',nm]])).filter(u=>u.pwh===H(pw0));d=L[0]||null;if(!d){const A=await DB.list('items',[['type','user'],['role','leader']]);d=A.find(u=>hname(u.home)===nm&&u.pwh===H(pw0))||null}}catch(e){toast('서버에 연결하지 못했어요. 인터넷을 확인해 주세요');return false}
+        if(!d){toast('이름이나 비밀번호가 달라요');return false}
+        const lds=ldrs(d);ME={id:d.id,role:d.role||'member',house:d.home||'',leader:lds[0]||'',leaders:lds,real:d.real,nick:d.nick,pwh:d.pwh};LS.set('lv_me',ME);LS.set('lv_name',d.nick);DB.setDoc('items',d.id,{last:Date.now()});
+        toast((d.nick||'')+'님 다시 만나서 반가워요! 🎄');setTimeout(()=>{if(after)after();else if(cur().name==='lobby')go('gate');else render()},0);return}
+      const role=v.role,nick=(v.nick||'').trim(),pw=v.pw||'',wh=v.who,ld=[...m.querySelectorAll('#w_lead input:checked')].map(x=>x.value);
       let real=role==='leader'?hname(wh):(v.real||'').trim();
       if(role==='leader'&&!wh){toast('내 집을 선택해 주세요');return false}
       if(role==='member'&&!ld.length){toast('내 리더를 선택해 주세요');return false}
@@ -697,13 +704,16 @@ function loginModal(after){
         else{const L=await DB.list('items',[['type','user'],['real',real]]);d=L.find(u=>u.pwh===H(pw))||null;
           if(!d&&L.length){toast('이미 있는 이름이에요. 비밀번호를 확인해 주세요');return false}uid=d?d.id:'u_'+newId()}
       }catch(e){toast('서버에 연결하지 못했어요. 인터넷을 확인해 주세요');return false}
+      try{const ne=await nickErr(nick,uid);if(ne){toast(ne);return false}}catch(e){toast('서버에 연결하지 못했어요. 인터넷을 확인해 주세요');return false}
       const home=role==='leader'?wh:'',leaders=role==='member'?ld:[],leader=leaders[0]||'';
       if(d&&d.pwh){if(d.pwh!==H(pw)){toast('비밀번호가 달라요');return false}await DB.setDoc('items',uid,{nick,role,home,leader,leaders,last:now})}
       else await DB.setDoc('items',uid,{type:'user',role,real,home,leader,leaders,nick,pwh:H(pw),ts:now,last:now});
       ME={id:uid,role,house:home,leader,leaders,real,nick,pwh:H(pw)};LS.set('lv_me',ME);LS.set('lv_name',nick);
       toast(nick+'님 환영해요! 🎄');setTimeout(()=>{if(after)after();else if(cur().name==='lobby')go('gate');else render()},0)}});
   const rs=m.querySelector('#f_role'),rl=m.querySelector('#f_real').closest('label'),ww=m.querySelector('#w_who'),wl=m.querySelector('#w_lead');
-  const sync=()=>{const r=rs.value;ww.style.display=r==='leader'?'':'none';wl.style.display=r==='member'?'':'none';rl.style.display=r==='leader'?'none':''};sync();rs.addEventListener('change',sync);
+  const nl=m.querySelector('#f_nick').closest('label'),rrl=rs.closest('label'),rt=rl.firstChild;
+  const sync=()=>{const r=rs.value,b=mode==='back';rrl.style.display=b?'none':'';nl.style.display=b?'none':'';ww.style.display=!b&&r==='leader'?'':'none';wl.style.display=!b&&r==='member'?'':'none';rl.style.display=!b&&r==='leader'?'none':'';if(rt&&rt.nodeType===3)rt.nodeValue=b?'이름':'실명';m.querySelector('#f_real').placeholder=b?'가입한 이름을 입력해 주세요':'실명을 입력해 주세요';m.querySelector('.btn-gold.sm').textContent=b?'들어가기':'입장하기'};sync();rs.addEventListener('change',sync);
+  m.querySelectorAll('.lmode button').forEach(bt=>bt.addEventListener('click',()=>{mode=bt.dataset.m;m.querySelectorAll('.lmode button').forEach(x=>x.classList.toggle('on',x===bt));sync()}));
   return m}
 const reinfo=()=>{$('#layer').innerHTML='';ACT.myinfo()};
 ACT.myinfo=async()=>{if(!ME)return;const mem=ME.role==='member',m=modal(`<h3 class="tbox">✅ 내 정보 ✅</h3><div class="itb"><div><i>실명</i><b>${esc(ME.real)}</b></div><div><i>닉네임</i><b>${esc(ME.nick)}</b></div><div><i>${ME.role==='leader'?'내 집':'내 리더'}</i><b>${ME.role==='leader'?esc(hlabel(ME.house)):esc(ldrs(ME).map(hdisp).join(', '))}</b></div></div>
@@ -722,7 +732,7 @@ ACT.myinfo=async()=>{if(!ME)return;const mem=ME.role==='member',m=modal(`<h3 cla
    `<div class="wsec"><div class="wh">🌱 온기를 더해줄 집</div><div class="wc"><div class="rg">${rec.map(r=>`<div class="rc"><span>${esc(tx('cn_c'+HOUSES[HIDX[r.id]].ci))}<br>${esc(hname(r.id))}</span><button class="btn-gold sm" data-act="gohouse" data-id="${r.id}">방문</button></div>`).join('')}</div></div></div>`+
    (hs.length?`<div class="wsec"><div class="wh">👣 다녀간 손님</div><div class="wc">${gs.length?`<div class="rg">${gs.map(g=>`<div class="rc"><span>${esc(g.n)}<br><small>${fmtT(g.t).split(' ').slice(0,2).join(' ')}</small></span>${g.h&&HIDX[g.h]?`<button class="btn-gold sm" data-act="gohouse" data-id="${g.h}">방문</button>`:''}</div>`).join('')}</div>`:'<div style="font-size:12px;color:#6a6088">아직 없어요</div>'}</div></div>`:'')};
 ACT.myleads=()=>formModal('내 리더 변경',[{html:`<div class="fl" id="lbx">여러 명 선택할 수 있어요${leadBox(ldrs(ME))}</div>`}],{onSave:async()=>{const l=[...topModal().querySelectorAll('#lbx input:checked')].map(x=>x.value);if(!l.length){toast('리더를 선택해 주세요');return false}await DB.setDoc('items',ME.id,{leader:l[0],leaders:l});ME.leader=l[0];ME.leaders=l;LS.set('lv_me',ME);toast('바꿨어요');setTimeout(reinfo,0)}});
-ACT.mynick=()=>formModal('닉네임 변경',[{id:'v',label:'닉네임 (3글자 이내)',value:ME.nick,max:3}],{onSave:async v=>{const n=v.v.trim();if(!n){toast('닉네임을 입력해 주세요');return false}await DB.setDoc('items',ME.id,{nick:n});ME.nick=n;LS.set('lv_me',ME);LS.set('lv_name',n);toast('바꿨어요');setTimeout(reinfo,0)}});
+ACT.mynick=()=>formModal('닉네임 변경',[{id:'v',label:'닉네임 (3글자 이내)',value:ME.nick,max:3}],{onSave:async v=>{const n=v.v.trim();if(!n){toast('닉네임을 입력해 주세요');return false}let ne='';try{ne=await nickErr(n,ME.id)}catch(e){toast('서버에 연결하지 못했어요');return false}if(ne){toast(ne);return false}await DB.setDoc('items',ME.id,{nick:n});ME.nick=n;LS.set('lv_me',ME);LS.set('lv_name',n);toast('바꿨어요');setTimeout(reinfo,0)}});
 ACT.myreal=()=>formModal('실명 변경',[{id:'v',label:'실명',value:ME.real,max:8}],{onSave:async v=>{const n=v.v.trim();if(!n){toast('실명을 입력해 주세요');return false}await DB.setDoc('items',ME.id,{real:n});ME.real=n;LS.set('lv_me',ME);toast('바꿨어요');setTimeout(reinfo,0)}});
 const bump=(uid,k,d,hid)=>{if(uid&&uid!=='admin')DB.setDoc('items',uid,{[k]:DB.inc(d)});if(hid){const o={tr:DB.inc(d)};if(k==='nc'||k==='np'||k==='nv')o[k]=DB.inc(d);DB.setDoc('houses',hid,o);if(d>0)guest(uid,hid)}};
 function guest(uid,hid){if(!ME||ME.id!==uid||hid===ME.house)return;DB.setDoc('houses',hid,{guests:{[uid]:{n:ME.nick,rn:ME.real,r:ME.role,h:ME.house||ldrs(ME)[0]||'',t:Date.now()}}})}
@@ -803,13 +813,12 @@ const lstyle=k=>{const [x,y]=lpos(k);return x||y?` style="transform:translate(${
 const topBtns=v=>`${ME?`<button class="me-btn${v?' r0':''}" data-act="myinfo">${esc(ME.nick)}</button>`:''}<button class="adm-btn ${v?'anb':'top'}" data-act="adminlogin" aria-label="관리자">🛠</button>`;
 const dh=k=>S.admin?'<i class="dh" title="끌어서 옮기기">✥</i>':'';
 SCREENS.lobby=()=>{
-  const sky=(n,c)=>Array.from({length:n},(_,i)=>tinyHouse(ROOFS[(i+c)%7],(i*7+c)%5!==0)).join('');
+  const sky=(n,c,sec)=>Array.from({length:n},(_,i)=>{const h=tinyHouse(ROOFS[(i+c)%7],(i*7+c)%5!==0);return sec&&i===n-2?`<button class="secret" data-act="adminlogin" aria-label="관리자">${h}</button>`:h}).join('');
   view.innerHTML=`<div class="screen sky lobby${S.admin?' adm':''}">${stars(36,3)}<div class="moon">${moonSVG()}</div>
   <div class="lobby-main"><div class="lpos" data-pk="title"${lstyle('title')}>${dh()}<h1 class="ltitle">${E('lobby_t1')}<br>${E('lobby_t2')}</h1></div><div class="lpos" data-pk="msg"${lstyle('msg')}>${dh()}<p class="lmsg">${E('lobby_msg')}</p></div>
   <div class="lpos" data-pk="btn"${lstyle('btn')}>${dh()}<button class="btn-gold big" data-act="enter">${esc(tx('lobby_btn'))}</button></div></div>
-  <div class="ground"><div class="sk r1">${sky(14,0)}</div><div class="sk r2">${sky(10,3)}</div></div>
-  ${S.admin?'<button class="rst-btn" data-act="lreset">↺ 위치 초기화</button>':''}
-  <button class="adm-btn mid" data-act="adminlogin" aria-label="관리자">🛠</button></div>`};
+  <div class="ground"><div class="sk r1">${sky(14,0)}</div><div class="sk r2">${sky(10,3,1)}</div></div>
+  ${S.admin?'<button class="rst-btn" data-act="lreset">↺ 위치 초기화</button>':''}</div>`};
 ACT.lreset=async()=>{if(!confirm('제목·설명·버튼 위치를 처음으로 되돌릴까요?'))return;for(const k of ['title','msg','btn'])await saveText('lp_'+k,'');render()};
 let DRG=null;
 document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.closest('.dh');if(!h)return;const w=h.parentElement,k=w.dataset.pk,[x0,y0]=lpos(k);DRG={w,k,sx:e.clientX,sy:e.clientY,x0,y0,x:x0,y:y0,moved:false};try{h.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
@@ -931,7 +940,7 @@ function roomHTML(id,h,inter=true){
   const d={...DECO0,...(h.deco||{})},tops=topWords(h,6),A=inter?'data-act':'data-x';
   const nA=inter&&isNew(id,'album',h),nP=inter&&isNew(id,'post',h),nV=inter&&isNew(id,'verse',h),NB='<b class="nb">N</b>';
   const flakes=[8,26,44,62,80].map((l,i)=>`<i style="left:${l}%;animation-duration:${2.4+i*.5}s;animation-delay:${i*.6}s"></i>`).join('');
-  const bl=tops.length?tops:['나는 어떤 리더였을까?'],bubs=bl.map(w=>`<button class="sb${bl.length===1?' one':''}" ${A}="go_words">${esc(w)}</button>`).join('');
+  const ask=inter&&tops.length&&!TMP.kwo,bl=tops.length&&!ask?tops:['나는 어떤 리더였을까?'],bubs=bl.map(w=>`<button class="sb${bl.length===1?' one':''}" ${A}="${ask?'sbopen':'go_words'}">${esc(w)}</button>`).join('');
   return `<div class="room${inter?'':' static'}" style="--wall:${d.wall};--floor:${d.floor}"><div class="floor"></div><div class="base"></div>
   <button class="frame" ${A}="go_album" style="--fc:${d.frame}"><i class="pic${h.cover?' has':''}"${h.cover?` style="background:url(${h.cover}) center/cover"`:''}></i>${nA?NB:''}</button>
   <div class="win"><div class="pane">${flakes}</div><i class="cur l" style="background:${d.curtain}"></i><i class="cur r" style="background:${d.curtain}"></i><div class="sill"></div><button class="bible" ${A}="go_verse">${bibleSVG()}${nV?NB:''}</button></div>
@@ -951,7 +960,8 @@ function houseHTML(id,h){const nA=isNew(id,'album',h),nP=isNew(id,'post',h),nV=i
 const VERSES=[['두려워하지 말라 내가 너와 함께 함이라','이사야 41:10'],['수고하고 무거운 짐 진 자들아 다 내게로 오라 내가 너희를 쉬게 하리라','마태복음 11:28'],['내게 능력 주시는 자 안에서 내가 모든 것을 할 수 있느니라','빌립보서 4:13'],['내가 너희를 사랑한 것같이 너희도 서로 사랑하라','요한복음 15:12'],['그 중의 제일은 사랑이라','고린도전서 13:13'],['선을 행하되 낙심하지 말지니 포기하지 아니하면 때가 이르매 거두리라','갈라디아서 6:9'],['항상 기뻐하라 쉬지 말고 기도하라 범사에 감사하라','데살로니가전서 5:16-18'],['여호와는 나의 목자시니 내가 부족함이 없으리로다','시편 23:1'],['너희 수고가 주 안에서 헛되지 않은 줄 앎이라','고린도전서 15:58'],['우리가 사랑함은 그가 먼저 우리를 사랑하셨음이라','요한일서 4:19'],['착하고 충성된 종아 잘하였도다','마태복음 25:21'],['내 은혜가 네게 족하도다','고린도후서 12:9'],['그가 너로 말미암아 기뻐하시며 사랑으로 잠잠하시며','스바냐 3:17'],['너희 안에서 착한 일을 시작하신 이가 이루실 줄을 확신하노라','빌립보서 1:6'],['여호와는 나의 빛이요 나의 구원이시니 내가 누구를 두려워하리요','시편 27:1'],['너는 마음을 다하여 여호와를 신뢰하고 네 명철을 의지하지 말라','잠언 3:5'],['오직 여호와를 앙망하는 자는 새 힘을 얻으리니','이사야 40:31'],['강하고 담대하라 두려워하지 말며 놀라지 말라','여호수아 1:9'],['사랑은 오래 참고 사랑은 온유하며','고린도전서 13:4'],['네 길을 여호와께 맡기라 그를 의지하면 그가 이루시고','시편 37:5'],['너희는 세상의 빛이라','마태복음 5:14'],['내가 세상 끝날까지 너희와 항상 함께 있으리라','마태복음 28:20'],['너를 지키시는 이가 졸지 아니하시리로다','시편 121:3'],['사람이 마음으로 자기의 길을 계획할지라도 그 걸음을 인도하는 자는 여호와시니라','잠언 16:9'],['아름다운 말은 꿀송이 같아서 마음에 달고 뼈에 양약이 되느니라','잠언 16:24'],['즐거워하는 자들과 함께 즐거워하고 우는 자들과 함께 울라','로마서 12:15'],['오직 성령의 열매는 사랑과 희락과 화평과 오래 참음과 자비와 양선과 충성과 온유와 절제니','갈라디아서 5:22-23'],['누구든지 그리스도 안에 있으면 새로운 피조물이라','고린도후서 5:17'],['너희가 서로 사랑하면 이로써 모든 사람이 너희가 내 제자인 줄 알리라','요한복음 13:35'],['그러므로 우리가 낙심하지 아니하노라','고린도후서 4:16'],['하나님을 사랑하는 자에게는 모든 것이 합력하여 선을 이루느니라','로마서 8:28'],['주의 말씀은 내 발에 등이요 내 길에 빛이니이다','시편 119:105'],['너희 염려를 다 주께 맡기라 이는 그가 너희를 돌보심이라','베드로전서 5:7'],['각각 은사를 받은 대로 서로 봉사하라','베드로전서 4:10']];
 const moonText=id=>{let m=MOONMSG[Math.floor(Math.random()*MOONMSG.length)],n=hname(id);return n?m.replace(/\{n\}/g,n):m.replace(/, ?\{n\}/,'').replace(/\{n\}, ?/,'').replace('{n}의','너의').replace('{n} 덕분','너 덕분')};
 const MOONMSG=['{n}, 올해도 수고했어 💛','{n}, 네가 최고야!','{n} 덕분에 우리가 참 든든했어','{n}, 정말 고마워. 사랑해!','네가 있어서 참 좋았어, {n}','{n}, 오늘도 하나님이 널 응원해 ✨','{n}의 헌신, 하나님이 다 기억하셔','{n}, 너는 우리 공동체의 보물이야','{n}, 네 따뜻한 마음에 늘 힘을 얻어','수고 많았어, {n}! 푹 쉬어 🌙','{n}, 네 미소가 최고의 선물이야','{n}, 올 한 해 정말 멋졌어!','{n}, 네 수고를 달님도 알아줘 🌙','{n}, 오늘 하루도 잘 버텨줘서 고마워','{n}, 네가 우리 곁에 있어서 든든해','{n} 덕분에 웃은 날이 참 많았어','{n}, 한 해 동안 정말 애썼어 👏','{n}, 네 기도가 누군가에게 큰 힘이었어','{n}, 하나님이 너를 보며 기뻐하셔 💛','{n}, 너라서 가능했던 일들이 많았어','{n}, 지금 모습 그대로도 충분히 멋져','{n}, 따뜻한 겨울밤 보내 ☕','{n}, 내년에도 우리 같이 걷자!','{n}, 네가 심은 사랑이 열매 맺고 있어 🌱','{n}, 오늘은 네가 쉬어도 괜찮은 밤이야','{n}, 너의 한마디가 우리에겐 힘이었어'];
-SCREENS.house=async p=>{const id=p.id,t=RT;clearInterval(TMP.kt);noteVisit(id);TMP.kids={id,list:[]};TMP.moon={id,msg:moonText(id),verse:VERSES[Math.floor(Math.random()*VERSES.length)]};view.innerHTML=houseHTML(id,HC[id]||{});fixVerse();
+ACT.sbopen=()=>{TMP.kwo=1;const id=cur().p.id,tp=topWords(HC[id]||{},6),b=$('.sbs');if(b)b.innerHTML=tp.map(w=>`<button class="sb${tp.length===1?' one':''}" data-act="go_words">${esc(w)}</button>`).join('')};
+SCREENS.house=async p=>{const id=p.id,t=RT;TMP.kwo=0;clearInterval(TMP.kt);noteVisit(id);TMP.kids={id,list:[]};TMP.moon={id,msg:moonText(id),verse:VERSES[Math.floor(Math.random()*VERSES.length)]};view.innerHTML=houseHTML(id,HC[id]||{});fixVerse();
   let h=HC[id]||{},US=[];try{[h,US]=await Promise.all([getHouse(id),DB.list('items',[['type','user']])])}catch(e){}if(t!==RT)return;
   const ms=US.filter(u=>(u.role||'member')!=='leader'&&ldrs(u).includes(id)).sort((a,b)=>(a.ts||0)-(b.ts||0)).map(u=>({id:u.id,real:u.real,k:'m'})),ls=Object.entries(h.guests||{}).filter(([k,g])=>g.r==='leader'&&k!=='u_'+id).map(([k,g])=>({id:k,real:g.rn||g.n,k:'l'}));
   TMP.kids={id,list:ms.concat(ls)};view.innerHTML=houseHTML(id,h);fixVerse();paintKids(id);
