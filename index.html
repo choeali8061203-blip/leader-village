@@ -68,7 +68,7 @@ input,textarea,select{font-family:inherit;font-size:16px}
 .lmsg{font-size:15px;line-height:1.8;margin:0 0 30px;color:#e9e5ff}
 .ground{position:absolute;left:0;right:0;bottom:0;height:15%;background:linear-gradient(#bdb9e0 0 12%,#e2e0f5 12%);border-top:3px solid #d8d5f2}
 .sk{display:flex;justify-content:space-around;align-items:flex-end;padding:0 4px;position:absolute;left:0;right:0}
-.sk.r1{top:-26px}.sk.r2{top:16px}.secret{background:none;border:0;padding:0;margin:0;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}.lmode{display:flex;gap:6px;margin-bottom:8px}.lmode button{flex:1;padding:7px 0;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:14px}.lmode button.on{background:var(--gold)}
+.sk.r1{top:-26px}.sk.r2{top:16px}.ubt{display:flex;flex-direction:column;gap:4px;flex:none}.ubt button{font-size:11px;padding:3px 8px}.wsl{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.wc2{display:flex;align-items:center;background:var(--gold);border:2px solid var(--ink);border-radius:10px;padding:0 2px 0 6px}.wc2 input{width:5.2em;border:0;background:transparent;font:inherit;font-size:14px;color:var(--ink);padding:3px 0;outline:0}.wc2 button{background:none;border:0;color:var(--ink);font-size:14px;padding:2px 5px}.wadd{display:flex;gap:6px;margin-bottom:8px}.wadd input{flex:1;min-width:0;border:2px solid var(--ink);border-radius:10px;padding:7px 10px;font:inherit;font-size:14px}.ulg h4{margin:10px 0 4px;font-size:13px;color:var(--ink)}.ulg .urow{align-items:center}.ulg small{color:#6a6088}.secret{background:none;border:0;padding:0;margin:0;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}.lmode{display:flex;gap:6px;margin-bottom:8px}.lmode button{flex:1;padding:7px 0;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:14px}.lmode button.on{background:var(--gold)}
 .th{width:22px;flex:none}.sk.r2 .th{width:30px}
 .me-btn.r0{right:10px}.adm-btn.anb{bottom:auto;right:auto;top:calc(12px + env(safe-area-inset-top));left:48px;z-index:30;width:28px;height:28px;font-size:13px}
 .adm-btn.mid{right:auto;left:50%;margin-left:-16px}.adm-btn.top{bottom:auto;top:calc(10px + env(safe-area-inset-top));z-index:30}.me-btn{position:absolute;top:calc(10px + env(safe-area-inset-top));right:50px;height:32px;padding:0 11px;border-radius:16px;background:rgba(43,33,64,.85);border:2px solid #8a85b8;color:#ffe9a0;font-size:12px;z-index:30}
@@ -213,7 +213,7 @@ input,textarea,select{font-family:inherit;font-size:16px}
 .sbody{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
 /* words */
 .wbub{display:flex;flex-direction:column;position:relative;margin:6px 12px 0;background:var(--cream);color:var(--ink);border:4px solid #fff;border-radius:26px;padding:10px 8px;flex:1;min-height:0;overflow:hidden}
-.wgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;flex:1;min-height:0}
+.wgrid{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(20,1fr);gap:5px 4px;flex:1;min-height:0}.wbub{padding:8px 6px!important}.wd{font-size:11.5px;letter-spacing:-.6px;border-radius:7px;border-width:1.5px}.wd.cu{border-style:dashed;border-color:#a98be0}.wd b{top:-5px;right:-3px;font-size:9px;min-width:12px;line-height:12px;padding:0 3px}
 .wd{position:relative;display:flex;align-items:center;justify-content:center;background:#fff;border:2px solid #cfc8e6;border-radius:9px;padding:0;font-size:13px;color:var(--ink);text-align:center;min-width:0;white-space:nowrap}
 .wd.on{background:var(--gold);border-color:#e0a62e;box-shadow:0 0 0 2px #fff inset}
 .wd b{position:absolute;top:-6px;right:-4px;background:var(--red);color:#fff;border-radius:8px;font-size:10px;padding:0 4px;min-width:14px;line-height:14px;border:1px solid #fff;font-weight:400}
@@ -221,7 +221,8 @@ input,textarea,select{font-family:inherit;font-size:16px}
 .wfoot .chw{width:70px;position:relative;flex:none;height:108px}
 .wfoot .chw .tail{position:absolute;left:26px;top:-14px;border:9px solid transparent;border-top:14px solid #fff;border-bottom:0}
 .wfoot .chw svg{position:absolute;left:0;bottom:0;width:70px}
-.askb{position:relative;background:#fff;color:var(--ink);border-radius:14px;padding:9px 12px;font-size:14px;margin-bottom:50px;flex:none;line-height:1.35;white-space:nowrap}.rsnb{flex:none;margin-left:auto;margin-bottom:46px;padding:7px 9px;font-size:12px;line-height:1.3;white-space:nowrap}.rsnb+.sendw{margin-left:0}.rwd{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 6px}.rwd span{background:var(--gold);color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:0 7px;font-size:12px}.rsi{border-bottom:2px dashed #cfc9e8;padding:6px 0}.rsi .rtx{font-size:13px;line-height:1.55;white-space:pre-wrap;word-break:keep-all;color:var(--ink)}.rsi small{display:block;color:#6a6088;margin-top:3px}.rsh{background:#ece9fa;border-radius:6px;padding:3px 8px;margin-top:8px;font-size:13px;color:var(--ink)}.hch{cursor:pointer}.wtb{width:100%;border-collapse:collapse;border:2px solid #cfc9e8;border-radius:10px;font-size:13px;color:var(--ink);margin:6px 0}.wtb th{width:34%;background:#ece9fa;font-weight:400;font-size:12.5px;line-height:1.4;border-right:2px solid #cfc9e8}.wtb td{padding:4px 9px;border-bottom:2px solid #cfc9e8;white-space:nowrap}.wtb tr:last-child td{border-bottom:0}.wtb td+td{width:24%;text-align:right;border-left:2px solid #cfc9e8}
+.askb{position:relative;background:#fff;color:var(--ink);border-radius:14px;padding:9px 12px;font-size:14px;margin-bottom:50px;flex:none;line-height:1.35;white-space:nowrap}.rsnb{flex:none;margin-left:auto;margin-bottom:46px;padding:7px 9px;font-size:12px;line-height:1.3;white-space:nowrap}.rsnb+.sendw{margin-left:0}.rwd{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 6px}.rwd span{background:var(--gold);color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:0 7px;font-size:12px}.rsi{border-bottom:2px dashed #cfc9e8;padding:6px 0}.rsi .rtx{font-size:13px;line-height:1.55;white-space:pre-wrap;word-break:keep-all;color:var(--ink)}.rsi small{display:block;color:#6a6088;margin-top:3px}.rsh{background:#ece9fa;border-radius:6px;padding:3px 8px;margin-top:8px;font-size:13px;color:var(--ink)}.hch{cursor:pointer}.mt2{width:100%;border-collapse:collapse;border:2px solid #cfc9e8;font-size:12px;color:var(--ink);margin:6px 0;table-layout:fixed}.mt2 th{background:#ece9fa;font-weight:400;font-size:11px;line-height:1.3;border:1px solid #cfc9e8;padding:5px 2px;text-align:center}.mt2 th:first-child{width:31%;white-space:nowrap;font-size:10.5px;letter-spacing:-.5px}.mt2 td{border:1px solid #cfc9e8;background:#fffaf0;padding:6px 2px;text-align:center;font-size:14px;font-weight:700}.mtb{width:100%;border-collapse:collapse;border:2px solid #cfc9e8;font-size:12px;color:var(--ink);margin:6px 0;table-layout:fixed}.mtb th{width:23%;background:#ece9fa;font-weight:400;font-size:11.5px;line-height:1.35;border:1px solid #cfc9e8;padding:3px 2px}.mtb td{border:1px solid #cfc9e8;padding:4px 2px;text-align:center;white-space:nowrap}.mtb td.n{width:15%;font-size:13px}.mtb td.l{width:27%;background:#f6f4fd;font-size:11.5px}.mtb tr.hd td{background:#ece9fa;font-size:11px;padding:2px}.mtb tr.hd td[colspan]{border:0;background:#fff}
+.wtb{width:100%;border-collapse:collapse;border:2px solid #cfc9e8;border-radius:10px;font-size:13px;color:var(--ink);margin:6px 0}.wtb th{width:34%;background:#ece9fa;font-weight:400;font-size:12.5px;line-height:1.4;border-right:2px solid #cfc9e8}.wtb td{padding:4px 9px;border-bottom:2px solid #cfc9e8;white-space:nowrap}.wtb tr:last-child td{border-bottom:0}.wtb td+td{width:24%;text-align:right;border-left:2px solid #cfc9e8}
 .sendw{flex:none;margin-left:auto;margin-bottom:46px;padding:9px 14px;font-size:15px;line-height:1.3;white-space:nowrap}
 .askb::before{content:"";position:absolute;left:-8px;bottom:12px;border:6px solid transparent;border-right:9px solid #fff;border-left:0}
 .wfoot .info .btn-gold{white-space:nowrap}.wfoot .info{text-align:right;font-size:13px;color:#d8d4ff;flex:none;width:auto}
@@ -320,7 +321,8 @@ input,textarea,select{font-family:inherit;font-size:16px}
 .lcard{position:relative;background:#fffdf5;color:var(--ink);border:3px solid var(--ink);border-radius:6px;padding:10px 12px;margin:0 14px 10px;text-align:left}
 .lcard .lh{display:flex;justify-content:space-between;font-size:13px;font-weight:400}
 .lcard p{margin:6px 0 0;font-size:12px;color:#5a5070;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
-.brick{background:#7c4a46 repeating-linear-gradient(0deg,transparent 0 31px,rgba(0,0,0,.22) 31px 33px),repeating-linear-gradient(90deg,transparent 0 62px,rgba(0,0,0,.18) 62px 64px)}
+.brick::before{content:'';position:absolute;left:0;right:0;top:max(0px,calc(env(safe-area-inset-top) - 10px));height:30px;pointer-events:none;z-index:3;background:radial-gradient(circle at 9px 0,#fff 0 9px,transparent 9.6px) 0 14px/18px 12px repeat-x,radial-gradient(circle at 17px 0,#e4ebfa 0 6px,transparent 6.6px) 0 14px/29px 15px repeat-x,linear-gradient(#fff 0 12px,#e4ebfa 12px 14px,transparent 14px);filter:drop-shadow(0 2px 0 rgba(0,0,0,.3))}
+.brick{background:repeating-linear-gradient(0deg,transparent 0 31px,rgba(0,0,0,.22) 31px 33px),repeating-linear-gradient(90deg,transparent 0 62px,rgba(0,0,0,.18) 62px 64px),#7c4a46}
 .notes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 10px;padding:12px 14px 30px}
 .note{position:relative;color:#3a2f1a;border:0;padding:11px 7px 6px;text-align:left;font-size:10px;line-height:1.45;box-shadow:2px 4px 0 rgba(0,0,0,.3);aspect-ratio:1;word-break:keep-all}.note .nt{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
 .note::before{content:"";position:absolute;top:-6px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#d94f4f;border:2px solid var(--ink)}
@@ -384,14 +386,33 @@ const FIREBASE_CONFIG = {
 };
 */
 const ADMIN_PASSWORD = '2613';
+const SUPER_PASSWORD = '0691';
 
 /* ===== 기본 데이터 ===== */
 const CELLS = [['애코셀',9],['규코셀',9],['시코셀',9],['새코셀',8],['풍성셀',10],['혜코셀',10],['예코셀',8]];
 const HOUSES = []; CELLS.forEach(([n,c],ci)=>{ for(let i=0;i<c;i++) HOUSES.push({id:`c${ci}h${i}`,ci,i}); });
 const HIDX = Object.fromEntries(HOUSES.map((h,k)=>[h.id,k]));
-const WORDS = ['다정한','따뜻한','든든한','유쾌한','성실한','섬세한','열정적','긍정적','차분한','믿음직','친절한','센스쟁이','웃음왕','헌신적','겸손한','사랑꾼','리더십','경청왕','기도왕','부지런',
- '사랑넘침','기쁨넘침','평화로운','오래참는','자비로운','선한마음','충성된','온유한','절제왕','성령충만',
- '나눔왕','솔직한','꼼꼼한','용감한','슬기로운','포근한','귀염둥이','멋진','듬직한','은혜로운','활기찬','명랑한','꾸준한','책임감','정직한','배려왕','칭찬왕','분위기왕','햇살같은','미소천사','신실한','감사왕','찬양왕','말씀왕','평안한','소통왕','감동왕','영리한','다재다능','사랑스런','기쁨주는','마음넓은','한결같은','지혜로운','생기발랄'];
+const WORDS = [
+ '다정한','따뜻한','포근한','친절한','자비로운',
+ '온유한','사랑꾼','사랑스런','사랑넘침','배려왕',
+ '마음넓은','포용하는','나누는','헌신적','함께하는',
+ '선한마음','칭찬왕','감사왕','유쾌한','웃음왕',
+ '웃긴','재치있는','기쁨주는','기쁨넘침','명랑한',
+ '활기찬','발랄한','생기발랄','햇살같은','미소천사',
+ '귀염둥이','멋진','센스쟁이','우아한','카리스마',
+ '박력넘친','든든한','듬직한','믿음직','튼튼한',
+ '건강한','차분한','평화로운','화평한','평안한',
+ '편안한','수수한','겸손한','성실한','부지런',
+ '꾸준한','끈기있는','책임감','충성된','신실한',
+ '정직한','솔직한','한결같은','신념있는','오래참는',
+ '꼼꼼한','섬세한','빈틈없는','신중한','현실적인',
+ '감각있는','지혜로운','슬기로운','영리한','다재다능',
+ '유능한','창조적인','열정적','긍정적','용감한',
+ '적극적인','건설적인','성숙한','리더십','경청왕',
+ '소통하는','분위기업','존경하는','감동주는','기도하는',
+ '말씀읽는','찬양왕','은혜로운','성령충만','절제하는'];
+const REN={'나누는':'나눔왕','분위기업':'분위기왕','말씀읽는':'말씀왕','감동주는':'감동왕','소통하는':'소통왕','기도하는':'기도왕','절제하는':'절제왕'},RENI=Object.fromEntries(Object.entries(REN).map(([n,o])=>[o,n]));
+const fixW=h=>{if(h&&h.words){for(const o in RENI){if(h.words[o]){const n=RENI[o];h.words[n]=(h.words[n]||0)+h.words[o];delete h.words[o]}}}return h};
 const DEF = {
   lobby_t1:'2026 승리', lobby_t2:'리더마을',
   lobby_msg:'사랑스러운 승리청년 리더들이\n오순도순 모여 살았어요.\n함께 구경해볼까요?',
@@ -428,8 +449,8 @@ const LS={m:{},get(k){try{const v=localStorage.getItem(k);return v==null?null:JS
 const H=s=>{let h=5381;for(const c of 'lv26'+s)h=((h<<5)+h+c.charCodeAt(0))|0;return String(h)};
 const rng=seed=>()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
 const app=$('#app'), view=$('#view');
-const S={cfg:{texts:{},boards:DEFBOARDS},admin:false};
-try{S.admin=sessionStorage.getItem('lv_admin')==='1'}catch(e){}
+const S={cfg:{texts:{},boards:DEFBOARDS},admin:false,sadmin:false};
+try{const a=sessionStorage.getItem('lv_admin');S.admin=a==='1'||a==='2';S.sadmin=a==='2'}catch(e){}
 let ME=LS.get('lv_me');if(ME&&!ME.leaders)ME.leaders=ME.leader?[ME.leader]:[];
 const HC={}; // house cache
 const TMP={};
@@ -525,7 +546,7 @@ const hlabel=id=>{const h=HOUSES[HIDX[id]];return `${tx('cn_c'+h.ci)} · ${hname
 async function refreshCfg(){try{const c=await DB.getDoc('config','site');if(c)S.cfg={texts:c.texts||{},boards:(c.boards&&c.boards.length)?c.boards:DEFBOARDS}}catch(e){}}
 async function saveText(k,v){S.cfg.texts[k]=v;await DB.setDoc('config','site',{texts:{[k]:v}})}
 async function saveBoards(){await DB.setDoc('config','site',{boards:S.cfg.boards})}
-async function getHouse(id){try{const h=(await DB.getDoc('houses',id))||{};HC[id]=h;return h}catch(e){return HC[id]||{}}}
+async function getHouse(id){try{const h=fixW((await DB.getDoc('houses',id))||{});HC[id]=h;return h}catch(e){return HC[id]||{}}}
 const isNew=(id,t,h)=>(h[t+'Ts']||0)>(LS.get(`seen_${id}_${t}`)||0);
 const markSeen=(id,t,h)=>{if(h&&h[t+'Ts'])LS.set(`seen_${id}_${t}`,h[t+'Ts'])};
 const topWords=(h,n=3)=>Object.entries(h.words||{}).filter(([,c])=>c>0).sort((a,b)=>b[1]-a[1]||WORDS.indexOf(a[0])-WORDS.indexOf(b[0])).slice(0,n).map(e=>e[0]);
@@ -570,19 +591,27 @@ const hairFn={
  spiky:c=>R(4,2,8,2,c)+R(4,1,1,1,c)+R(6,0,2,2,c)+R(9,0,2,2,c)+R(11,1,1,1,c)+R(4,4,1,2,c)+R(11,4,1,2,c),
  braid:c=>R(4,2,8,3,c)+R(4,5,1,2,c)+R(11,5,1,2,c)+R(11,7,2,7,c)+R(11,9,2,1,'#fff'),
  afro:c=>R(2,0,12,5,c)+R(2,5,2,4,c)+R(12,5,2,4,c),
- beanie:c=>R(3,2,10,4,c)+R(3,5,10,1,'#fff')+R(7,0,2,2,'#fff')};
-const HAIRS=[['단발 검정','bob','#2b2140'],['단발 갈색','bob','#7a4a2b'],['단발 금발','bob','#f2c14e'],['짧은머리 검정','short','#2b2140'],['짧은머리 밤색','short','#6a4026'],['짧은머리 금발','short','#f2c14e'],['긴머리 검정','long','#2b2140'],['긴머리 갈색','long','#7a4a2b'],['긴머리 분홍','long','#f08ab0'],['양갈래 분홍','twin','#f08ab0'],['양갈래 갈색','twin','#7a4a2b'],['똥머리 보라','bun','#6b4a8c'],['똥머리 검정','bun','#2b2140'],['뽀글 주황','curly','#c0582b'],['포니테일','pony','#5a3a22'],['스파이크 파랑','spiky','#3a6fd0'],['땋은머리 갈색','braid','#7a4a2b'],['아프로 검정','afro','#2b2140'],['털모자 빨강','beanie','#d94f4f'],['털모자 초록','beanie','#3f8a5a']].map(([n,k,c])=>({n,f:()=>hairFn[k](c)}));
+ beanie:c=>R(3,2,10,4,c)+R(3,5,10,1,'#fff')+R(7,0,2,2,'#fff'),
+ twoblock:c=>R(4,1,8,3,c)+R(4,4,1,1,c)+R(11,4,1,1,c),
+ crew:c=>R(4,2,8,2,c)+R(4,4,1,1,c)+R(11,4,1,1,c),
+ part:c=>R(4,2,8,3,c)+R(4,5,1,2,c)+R(11,5,1,3,c)+R(6,2,1,2,'rgba(0,0,0,.28)'),
+ mohawk:c=>R(7,0,2,5,c)+R(6,2,1,2,c)+R(9,2,1,2,c),
+ slick:c=>R(4,2,8,3,c)+R(3,3,1,3,c)+R(12,3,1,3,c)+R(5,1,6,1,c),
+ wavy:c=>R(3,1,10,3,c)+R(3,4,2,3,c)+R(11,4,2,3,c)+R(5,1,2,1,'rgba(255,255,255,.35)')+R(9,2,2,1,'rgba(255,255,255,.35)'),
+ cap:c=>R(4,1,8,3,c)+R(3,4,10,1,'#2b2140')+R(12,3,3,2,c)};
+const HAIRS=[['단발 검정','bob','#2b2140'],['단발 갈색','bob','#7a4a2b'],['단발 금발','bob','#f2c14e'],['짧은머리 검정','short','#2b2140'],['짧은머리 밤색','short','#6a4026'],['짧은머리 금발','short','#f2c14e'],['긴머리 검정','long','#2b2140'],['긴머리 갈색','long','#7a4a2b'],['긴머리 분홍','long','#f08ab0'],['양갈래 분홍','twin','#f08ab0'],['양갈래 갈색','twin','#7a4a2b'],['똥머리 보라','bun','#6b4a8c'],['똥머리 검정','bun','#2b2140'],['뽀글 주황','curly','#c0582b'],['포니테일','pony','#5a3a22'],['스파이크 파랑','spiky','#3a6fd0'],['땋은머리 갈색','braid','#7a4a2b'],['아프로 검정','afro','#2b2140'],['털모자 빨강','beanie','#d94f4f'],['털모자 초록','beanie','#3f8a5a'],['투블럭 검정','twoblock','#2b2140'],['크루컷 밤색','crew','#6a4026'],['가르마 검정','part','#2b2140'],['가르마 갈색','part','#7a4a2b'],['모히칸 파랑','mohawk','#3a6fd0'],['올백 검정','slick','#2b2140'],['웨이브 밤색','wavy','#6a4026'],['야구모자 파랑','cap','#2f4f9a']].map(([n,k,c])=>({n,f:()=>hairFn[k](c)}));
 const PK='#f4a6b8',BLU='#7cc7ff',GLD='#ffd23f';
 const eD=()=>R(6,6,1,2,INK)+R(9,6,1,2,INK);
 const eArc=()=>R(4.8,7,.8,.8,INK)+R(5.6,6.2,.8,.8,INK)+R(6.4,7,.8,.8,INK)+R(8.8,7,.8,.8,INK)+R(9.6,6.2,.8,.8,INK)+R(10.4,7,.8,.8,INK);
 const mS=()=>R(7,9,2,1,INK);
 const chk=c=>R(5,8,1,1,c)+R(10,8,1,1,c);
 const hEye=x=>{const u=.7,c='#ff5b7f';return R(x,6.2,u,u,c)+R(x+2*u,6.2,u,u,c)+R(x,6.2+u,3*u,u,c)+R(x+u,6.2+2*u,u,u,c)};
-const sEye=x=>R(x+1,6,1,3,GLD)+R(x,7,3,1,GLD);
+const sEye=x=>R(x+.7,5.6,1.6,3.8,INK)+R(x-.4,6.7,3.8,1.6,INK)+R(x+1,6,1,3,'#ffb300')+R(x,7,3,1,'#ffb300')+R(x+1,7,1,1,'#fff6a8');
 const glass=x=>R(x,5.9,3.2,.5,INK)+R(x,8,3.2,.5,INK)+R(x,5.9,.5,2.6,INK)+R(x+2.7,5.9,.5,2.6,INK)+R(x+1.3,6.9,.6,.6,INK);
 const FACES=[['미소',()=>eD()+mS()+chk(PK)],['활짝',()=>eArc()+R(7,9,2,2,'#c0392b')],['윙크',()=>R(6,6,1,2,INK)+R(9,7,2,1,INK)+mS()+R(10,8,1,1,PK)],['졸림',()=>R(5,7,2,1,INK)+R(9,7,2,1,INK)+mS()],['놀람',()=>eD()+R(7,9,2,2,INK)],['수줍음',()=>eD()+mS()+R(5,8,2,1,'#f08ab0')+R(9,8,2,1,'#f08ab0')],
  ['하트눈',()=>hEye(4.9)+hEye(9.1)+mS()],['별눈',()=>sEye(5)+sEye(8)+mS()],['안경',()=>glass(4.5)+glass(8.3)+R(7.7,6.4,.6,.5,INK)+mS()],['선글라스',()=>R(5,6,6,2,INK)+R(5,6,2,1,'#6a6a96')+R(7,9,2,1,INK)],['울상',()=>eD()+R(6,8,1,2,BLU)+R(9,8,1,2,BLU)+R(7,10,2,1,INK)],['화남',()=>R(4.8,4.5,1.3,.8,INK)+R(6,5.2,1.3,.8,INK)+R(10,4.5,1.3,.8,INK)+R(8.7,5.2,1.3,.8,INK)+eD()+R(7,10,2,1,INK)+chk('#e0523a')],
- ['메롱',()=>eD()+R(7,9,3,1,INK)+R(8.5,10,1,1,'#f0768b')],['냥냥',()=>eD()+R(6,9,1,1,INK)+R(7,10,2,1,INK)+R(9,9,1,1,INK)+R(4,8,1,1,INK)+R(11,8,1,1,INK)],['반짝눈',()=>R(5,6,2,3,INK)+R(5,6,1,1,'#fff')+R(9,6,2,3,INK)+R(9,6,1,1,'#fff')+mS()],['눈웃음',()=>eArc()+mS()+chk('#f08ab0')],['주근깨',()=>eD()+mS()+R(4.8,8.2,.6,.6,'#c98b5a')+R(5.6,8.9,.6,.6,'#c98b5a')+R(10.6,8.2,.6,.6,'#c98b5a')+R(9.8,8.9,.6,.6,'#c98b5a')],['뾰로통',()=>eD()+R(7,10,2,1,INK)+chk(PK)],['씨익',()=>eD()+R(6,9,4,1,INK)+R(5,8,1,1,INK)+R(10,8,1,1,INK)],['꺄르르',()=>eArc()+R(6,9,4,1,INK)+R(7,10,2,1,'#f0768b')+chk(PK)]].map(([n,f])=>({n,f}));
+ ['메롱',()=>eD()+R(7,9,3,1,INK)+R(8.5,10,1,1,'#f0768b')],['냥냥',()=>eD()+R(6,9,1,1,INK)+R(7,10,2,1,INK)+R(9,9,1,1,INK)+R(4,8,1,1,INK)+R(11,8,1,1,INK)],['반짝눈',()=>R(5,6,2,3,INK)+R(5,6,1,1,'#fff')+R(9,6,2,3,INK)+R(9,6,1,1,'#fff')+mS()],['눈웃음',()=>eArc()+mS()+chk('#f08ab0')],['주근깨',()=>eD()+mS()+R(4.8,8.2,.6,.6,'#c98b5a')+R(5.6,8.9,.6,.6,'#c98b5a')+R(10.6,8.2,.6,.6,'#c98b5a')+R(9.8,8.9,.6,.6,'#c98b5a')],['뾰로통',()=>eD()+R(7,10,2,1,INK)+chk(PK)],['씨익',()=>eD()+R(6,9,4,1,INK)+R(5,8,1,1,INK)+R(10,8,1,1,INK)],['꺄르르',()=>eArc()+R(6,9,4,1,INK)+R(7,10,2,1,'#f0768b')+chk(PK)],
+ ['당황',()=>eD()+R(7,10,2,1,INK)+R(11,5,1,2,BLU)+R(11,7,1,1,BLU)],['고민',()=>eD()+R(5,5,2,1,INK)+R(9,4,2,1,INK)+R(8,10,3,1,INK)],['엉엉',()=>eD()+R(6,8,1,3,BLU)+R(9,8,1,3,BLU)+R(7,10,2,2,INK)],['하품',()=>R(5,7,2,1,INK)+R(9,7,2,1,INK)+R(7,9,2,3,INK)+R(7.5,10.5,1,1,'#f0768b')],['볼빨간',()=>eD()+mS()+R(4.6,8,1.6,1.2,'#ff5b7f')+R(9.8,8,1.6,1.2,'#ff5b7f')],['파이팅',()=>R(5,5,2,1,INK)+R(9,5,2,1,INK)+eD()+R(6,9,4,1,INK)+R(7,10,2,1,'#fff')],['동그란눈',()=>R(5,6,2,2,INK)+R(9,6,2,2,INK)+R(5,6,1,1,'#fff')+R(9,6,1,1,'#fff')+R(7,9,2,1,'#f0768b')],['삐죽',()=>eD()+R(7,9,3,1,INK)+R(9,8,1,1,INK)+R(5,5,2,1,INK)]].map(([n,f])=>({n,f}));
 const mkTop=(n,c,d)=>({n,c,d:d||(()=>'')});
 const TOPS=[
  mkTop('흰티','#f4f4f4'),
@@ -604,13 +633,21 @@ const TOPS=[
  mkTop('도트 티','#f6b5cf',()=>R(6,12,1,1,'#fff')+R(9,13,1,1,'#fff')+R(6,15,1,1,'#fff')+R(9,16,1,1,'#fff')+R(3,13,1,1,'#fff')+R(12,14,1,1,'#fff')),
  mkTop('민트 티','#8ad9c4',()=>R(6,12,4,1,'#fff')),
  mkTop('연보라 니트','#c9b6e8',()=>R(5,13,6,1,'#e8dcfa')+R(5,15,6,1,'#e8dcfa')),
- mkTop('롱패딩','#3a4a7a',()=>R(5,13,6,1,'#2b3560')+R(5,15,6,1,'#2b3560')+R(5,11,6,1,'#fff'))];
+ mkTop('롱패딩','#3a4a7a',()=>R(5,13,6,1,'#2b3560')+R(5,15,6,1,'#2b3560')+R(5,11,6,1,'#fff')),
+ mkTop('흰 후드','#f4f4f4',()=>R(7,12,1,3,'#cfcfe0')+R(8,12,1,3,'#cfcfe0')+R(5,11,6,1,'#d8d8e8')),
+ mkTop('남색 후드','#2f4f9a',()=>R(7,12,1,3,'#fff')+R(8,12,1,3,'#fff')+R(5,11,6,1,'#233a78')),
+ mkTop('베이지 코트','#cdb48a',()=>R(7,11,1,6,'#a89066')+R(6,13,1,1,'#7a5a2b')+R(6,15,1,1,'#7a5a2b')),
+ mkTop('청자켓','#5a82c0',()=>R(7,11,1,6,'#3a5a96')+R(5,13,2,2,'#3a5a96')+R(9,13,2,2,'#3a5a96')),
+ mkTop('파랑 체크','#4a78c9',()=>R(5,13,6,1,'#fff')+R(5,15,6,1,'#fff')+R(7,11,1,6,'#fff')+R(3,13,2,1,'#fff')+R(11,13,2,1,'#fff')),
+ mkTop('회색 맨투맨','#9a9aa8',()=>R(5,11,6,1,'#7a7a88')),
+ mkTop('초록 점퍼','#3f8a5a',()=>R(7,11,1,6,'#d8f0e0')+R(3,15,2,1,'#2b6a42')+R(11,15,2,1,'#2b6a42')),
+ mkTop('노랑 티','#f2c14e',()=>R(5,11,6,1,'#d9a73c'))];
 const PANTS=c=>R(5,17,3,4,c)+R(8,17,3,4,c);
 const SHORTS=c=>R(5,17,3,2,c)+R(8,17,3,2,c)+R(5,19,3,2,SK)+R(8,19,3,2,SK);
 const SKIRT=c=>R(4,17,8,3,c)+R(5,20,2,1,SK)+R(9,20,2,1,SK);
-const BOTTOMS=[['청바지',PANTS,'#3a5fa8'],['검정 바지',PANTS,'#2f2f3a'],['빨간 치마',SKIRT,'#d94f4f'],['카키 반바지',SHORTS,'#a9985a'],['초록 바지',PANTS,'#3f8a5a'],['노랑 바지',PANTS,'#e5b74a'],['연청바지',PANTS,'#7da7d9'],['흰 바지',PANTS,'#f4f4f4'],['회색 바지',PANTS,'#8a8a99'],['보라 바지',PANTS,'#6b4a8c'],['빨간 바지',PANTS,'#d94f4f'],['청 반바지',SHORTS,'#3a5fa8'],['네이비 반바지',SHORTS,'#2f4f9a'],['분홍 치마',SKIRT,'#f08ab0'],['하늘 치마',SKIRT,'#9ecbf2'],['노랑 치마',SKIRT,'#f2c14e'],['체크 치마',c=>SKIRT(c)+R(4,18,8,1,'#7a9ae0'),'#2f4f9a'],['흰 치마',SKIRT,'#f4f4f4'],['민트 바지',PANTS,'#8ad9c4'],['핑크 바지',PANTS,'#f6b5cf']].map(([n,fn,c])=>({n,f:()=>fn(c)}));
+const BOTTOMS=[['청바지',PANTS,'#3a5fa8'],['검정 바지',PANTS,'#2f2f3a'],['빨간 치마',SKIRT,'#d94f4f'],['카키 반바지',SHORTS,'#a9985a'],['초록 바지',PANTS,'#3f8a5a'],['노랑 바지',PANTS,'#e5b74a'],['연청바지',PANTS,'#7da7d9'],['흰 바지',PANTS,'#f4f4f4'],['회색 바지',PANTS,'#8a8a99'],['보라 바지',PANTS,'#6b4a8c'],['빨간 바지',PANTS,'#d94f4f'],['청 반바지',SHORTS,'#3a5fa8'],['네이비 반바지',SHORTS,'#2f4f9a'],['분홍 치마',SKIRT,'#f08ab0'],['하늘 치마',SKIRT,'#9ecbf2'],['노랑 치마',SKIRT,'#f2c14e'],['체크 치마',c=>SKIRT(c)+R(4,18,8,1,'#7a9ae0'),'#2f4f9a'],['흰 치마',SKIRT,'#f4f4f4'],['민트 바지',PANTS,'#8ad9c4'],['핑크 바지',PANTS,'#f6b5cf'],['갈색 바지',PANTS,'#7a4a2b'],['베이지 바지',PANTS,'#cdb48a'],['남색 바지',PANTS,'#2f4f9a'],['카키 바지',PANTS,'#8a8a4a'],['주황 바지',PANTS,'#d9803a'],['갈색 반바지',SHORTS,'#7a4a2b'],['검정 반바지',SHORTS,'#2f2f3a'],['보라 치마',SKIRT,'#8a6ab5']].map(([n,fn,c])=>({n,f:()=>fn(c)}));
 const SNK=c=>R(4,21,4,2,c)+R(8,21,4,2,c),BOOT=c=>R(4,19,4,4,c)+R(8,19,4,4,c);
-const SHOES=[['흰 운동화',SNK,'#f4f4f4'],['파랑 운동화',SNK,'#4a78c9'],['분홍 운동화',SNK,'#f08ab0'],['검정 운동화',SNK,'#3a3a4a'],['초록 운동화',SNK,'#4a9a6a'],['주황 운동화',SNK,'#d9803a'],['보라 운동화',SNK,'#8a6ab5'],['빨간 신발',SNK,'#d94f4f'],['검정 구두',SNK,'#2f2f3a'],['금색 구두',SNK,'#d9a73c'],['갈색 부츠',BOOT,'#7a4a2b'],['검정 부츠',BOOT,'#2f2f3a'],['흰 부츠',BOOT,'#f4f4f4'],['노랑 장화',BOOT,'#f2c14e'],['빨간 장화',BOOT,'#d94f4f'],['하늘 장화',BOOT,'#7cc7ff'],['분홍 슬리퍼',SNK,'#f6b5cf'],['맨발',SNK,SK],['노랑 운동화',SNK,'#f2c14e'],['민트 운동화',SNK,'#8ad9c4']].map(([n,fn,c])=>({n,f:()=>fn(c)}));
+const SHOES=[['흰 운동화',SNK,'#f4f4f4'],['파랑 운동화',SNK,'#4a78c9'],['분홍 운동화',SNK,'#f08ab0'],['검정 운동화',SNK,'#3a3a4a'],['초록 운동화',SNK,'#4a9a6a'],['주황 운동화',SNK,'#d9803a'],['보라 운동화',SNK,'#8a6ab5'],['빨간 신발',SNK,'#d94f4f'],['검정 구두',SNK,'#2f2f3a'],['금색 구두',SNK,'#d9a73c'],['갈색 부츠',BOOT,'#7a4a2b'],['검정 부츠',BOOT,'#2f2f3a'],['흰 부츠',BOOT,'#f4f4f4'],['노랑 장화',BOOT,'#f2c14e'],['빨간 장화',BOOT,'#d94f4f'],['하늘 장화',BOOT,'#7cc7ff'],['분홍 슬리퍼',SNK,'#f6b5cf'],['맨발',SNK,SK],['노랑 운동화',SNK,'#f2c14e'],['민트 운동화',SNK,'#8ad9c4'],['갈색 운동화',SNK,'#7a4a2b'],['회색 운동화',SNK,'#8a8a99'],['남색 운동화',SNK,'#2f4f9a'],['빨강 운동화',SNK,'#e0523a'],['갈색 구두',SNK,'#6a4026'],['베이지 부츠',BOOT,'#cdb48a'],['남색 장화',BOOT,'#2f4f9a'],['초록 장화',BOOT,'#3f8a5a']].map(([n,fn,c])=>({n,f:()=>fn(c)}));
 /* 효과 */
 const tg=(d,x)=>`<g class="tw" style="animation-delay:${d}s">${x}</g>`;
 const plus=(x,y,c,d=0)=>tg(d,R(x,y+1,3,1,c)+R(x+1,y,1,3,c));
@@ -637,6 +674,14 @@ const FX=[['없음',()=>''],
  ['새싹',()=>R(7,-3,1,3,'#3f8a5a')+R(5,-4,2,1,'#6fd08c')+R(5,-3,1,1,'#6fd08c')+R(8,-4,2,1,'#6fd08c')+R(9,-3,1,1,'#6fd08c')],
  ['큰 리본',()=>R(9,0,2,3,'#ff6b8b')+R(13,0,2,3,'#ff6b8b')+R(11,1,2,1,'#c0392b')],
  ['폭죽',()=>plus(-3,-2,'#ff6b8b',0)+plus(15,-1,'#6ab0ff',.4)+plus(7,-6,GLD,.8)+plus(-2,8,'#7be08a',1.2)+plus(16,9,'#ff9fb5',.6)],
+ ['나비',()=>tg(0,R(-3,4,2,2,'#7cc7ff')+R(-1,4,2,2,'#4a78c9')+R(-1,6,1,1,'#7cc7ff'))+tg(.6,R(15,10,2,2,'#ff9fb5')+R(17,10,2,2,'#e0523a')+R(17,12,1,1,'#ff9fb5'))],
+ ['달',()=>R(-4,3,1,3,'#ffe9a0')+R(-3,2,1,5,'#ffe9a0')+R(-2,2,2,1,'#ffe9a0')+R(-2,6,2,1,'#ffe9a0')+plus(15,2,'#fff3a0',.4)],
+ ['다이아',()=>tg(0,R(-3,3,1,1,'#7de8ff')+R(-4,4,3,1,'#7de8ff')+R(-3,5,1,1,'#7de8ff')+R(-3,4,1,1,'#fff'))+tg(.5,R(16,8,1,1,'#7de8ff')+R(15,9,3,1,'#7de8ff')+R(16,10,1,1,'#7de8ff')+R(16,9,1,1,'#fff'))],
+ ['클로버',()=>R(-4,12,2,2,'#3f8a5a')+R(-2,12,2,2,'#3f8a5a')+R(-4,14,2,2,'#3f8a5a')+R(-2,14,2,2,'#3f8a5a')+R(-2,16,1,3,'#2b6a42')],
+ ['캔디',()=>R(14,6,4,4,'#ff8fb3')+R(15,7,2,2,'#fff')+R(15,10,1,8,'#e8e0d0')],
+ ['선물',()=>R(14,15,5,4,'#e0523a')+R(16,15,1,4,GLD)+R(14,16,5,1,GLD)+R(15,14,1,1,GLD)+R(17,14,1,1,GLD)],
+ ['촛불',()=>R(15,10,2,6,'#fff')+tg(0,R(15.5,7.5,1,2.5,'#ffb84a'))+R(15,16,2,1,'#d8d0c0')],
+ ['벚꽃잎',()=>tg(0,R(-3,2,2,1,'#ffc1d6')+R(-2,3,1,1,'#ffc1d6'))+tg(.6,R(16,5,2,1,'#ffc1d6')+R(17,6,1,1,'#ffc1d6'))+tg(1.1,R(-2,12,2,1,'#ffc1d6'))+tg(1.5,R(16,14,2,1,'#ffc1d6'))],
  ['풍선',()=>R(14,-4,2,1,'#e0523a')+R(13,-3,4,3,'#e0523a')+R(14,0,2,1,'#e0523a')+R(14,-3,1,1,'#fff')+R(15,1,1,1,'#b3341f')+R(15,2,1,13,'#d0d0d0')+R(13,15,3,1,'#d0d0d0')]].map(([n,f])=>({n,f}));
 const CATS=[{k:'hair',l:'헤어',o:HAIRS,crop:'1 -3 14 15'},{k:'face',l:'표정',o:FACES,crop:'1 -3 14 15'},{k:'top',l:'상의',o:TOPS,crop:'1 9 14 10'},{k:'bottom',l:'하의',o:BOTTOMS,crop:'1 15 14 9'},{k:'shoes',l:'신발',o:SHOES,crop:'1 18 14 7'},{k:'fx',l:'효과',o:FX,crop:'-6 -6 28 34'}];
 const LOOK0={hair:0,face:0,top:0,bottom:0,shoes:0,fx:0};
@@ -719,7 +764,7 @@ const reinfo=()=>{$('#layer').innerHTML='';ACT.myinfo()};
 ACT.myinfo=async()=>{if(!ME)return;const mem=ME.role==='member',m=modal(`<h3 class="tbox">✅ 내 정보 ✅</h3><div class="itb"><div><i>실명</i><b>${esc(ME.real)}</b></div><div><i>닉네임</i><b>${esc(ME.nick)}</b></div><div><i>${ME.role==='leader'?'내 집':'내 리더'}</i><b>${ME.role==='leader'?esc(hlabel(ME.house)):esc(ldrs(ME).map(hdisp).join(', '))}</b></div></div>
   <h3 class="tbox" style="margin-top:8px">💞 주고 받은 온기 💞</h3><div id="wbox" class="ulist">불러오는 중…</div>
   <div class="mbtns mb4"><button class="btn-cream" data-act="myreal">실명 변경</button>${mem?'<button class="btn-cream" data-act="myleads">리더 변경</button>':''}<button class="btn-cream" data-act="mynick">닉네임 변경</button><button class="btn-red" data-act="logout">로그아웃</button><button class="btn-gold sm" data-act="close">닫기</button></div>`);
-  let u={},HL=[];try{[u,HL]=await Promise.all([DB.getDoc('items',ME.id),DB.list('houses')]);u=u||{}}catch(e){}
+  let u={},HL=[];try{[u,HL]=await Promise.all([DB.getDoc('items',ME.id),DB.list('houses')]);u=u||{};HL.forEach(fixW)}catch(e){}
   const n=k=>Math.max(0,u[k]||0),tot=n('nw')+n('nc')+n('np')+n('nl')+n('nv'),vis=Object.keys(u.visits||{}).length,map={};HL.forEach(h=>map[h.id]=h);
   const sc=id=>{const h=map[id]||{};return (h.postCount||0)+(h.tr||0)+wsum(h)};
   const ok=h=>hname(h.id)&&!isClosed(h.id)&&h.id!==ME.house;
@@ -727,8 +772,8 @@ ACT.myinfo=async()=>{if(!ME)return;const mem=ME.role==='member',m=modal(`<h3 cla
   const rec=pool.map(h=>({id:h.id,sc:sc(h.id),r:Math.random()})).sort((a,b)=>a.sc-b.sc||a.r-b.r).slice(0,4);
   const hs=ME.house?[ME.house]:ldrs(ME),seen={},gs=[];hs.forEach(hid=>Object.entries((map[hid]||{}).guests||{}).forEach(([k,g])=>{if(k!==ME.id&&!seen[k]){seen[k]=1;gs.push({...g,k})}}));gs.sort((a,b)=>(b.t||0)-(a.t||0));
   const el=m.querySelector('#wbox');if(!el)return;
-  el.innerHTML=`<div class="itb c2"><div><i>🏠 내가 방문한 집</i><b>${vis}곳</b></div><div><i>👋 내가 남긴 온기</i><b>전체 ${tot}</b></div></div><div class="itb c5"><div><i>💬 단어</i><b>${n('nw')}</b></div><div><i>👕 캐릭터</i><b>${n('nc')}</b></div><div><i>🖼️ 사진</i><b>${n('np')}</b></div><div><i>💌 편지</i><b>${n('nl')}</b></div><div><i>📖 말씀</i><b>${n('nv')}</b></div></div>`+
-   (ME.house?(()=>{const h=map[ME.house]||{},c=k=>Math.max(0,h[k]||0);return `<table class="wtb"><tr><th rowspan="5">💞 내 집에<br>모인 온기</th><td>💬 단어</td><td>${wsum(h)}</td></tr><tr><td>👕 캐릭터</td><td>${c('nc')}</td></tr><tr><td>🖼️ 사진</td><td>${c('np')}</td></tr><tr><td>💌 편지</td><td>${h.postCount||0}</td></tr><tr><td>📖 말씀</td><td>${c('nv')}</td></tr></table>`})():'')+
+  el.innerHTML=(()=>{const H=ME.house?(map[ME.house]||{}):null,rc=H?[wsum(H),Math.max(0,H.nc||0),Math.max(0,H.np||0),H.postCount||0]:null,sn=[n('nw'),n('nc'),n('np'),n('nl')],rt=rc?rc.reduce((x,y)=>x+y,0):0,st=sn.reduce((x,y)=>x+y,0),lb=['💬 단어','👕 캐릭터','🖼️ 사진','💌 편지'];
+    return `<table class="mt2"><tr><th>💞</th>${lb.map(l=>`<th>${l}</th>`).join('')}</tr><tr><th>보낸 온기 (총합)</th>${sn.map(v=>`<td>${v}</td>`).join('')}</tr><tr><th>받은 온기 (총합)</th>${lb.map((l,k)=>`<td>${rc?rc[k]:'-'}</td>`).join('')}</tr></table>`})()+
    `<div class="wsec"><div class="wh">🌱 온기를 더해줄 집</div><div class="wc"><div class="rg">${rec.map(r=>`<div class="rc"><span>${esc(tx('cn_c'+HOUSES[HIDX[r.id]].ci))}<br>${esc(hname(r.id))}</span><button class="btn-gold sm" data-act="gohouse" data-id="${r.id}">방문</button></div>`).join('')}</div></div></div>`+
    (hs.length?`<div class="wsec"><div class="wh">👣 다녀간 손님</div><div class="wc">${gs.length?`<div class="rg">${gs.map(g=>`<div class="rc"><span>${esc(g.n)}<br><small>${fmtT(g.t).split(' ').slice(0,2).join(' ')}</small></span>${g.h&&HIDX[g.h]?`<button class="btn-gold sm" data-act="gohouse" data-id="${g.h}">방문</button>`:''}</div>`).join('')}</div>`:'<div style="font-size:12px;color:#6a6088">아직 없어요</div>'}</div></div>`:'')};
 ACT.myleads=()=>formModal('내 리더 변경',[{html:`<div class="fl" id="lbx">여러 명 선택할 수 있어요${leadBox(ldrs(ME))}</div>`}],{onSave:async()=>{const l=[...topModal().querySelectorAll('#lbx input:checked')].map(x=>x.value);if(!l.length){toast('리더를 선택해 주세요');return false}await DB.setDoc('items',ME.id,{leader:l[0],leaders:l});ME.leader=l[0];ME.leaders=l;LS.set('lv_me',ME);toast('바꿨어요');setTimeout(reinfo,0)}});
@@ -736,7 +781,10 @@ ACT.mynick=()=>formModal('닉네임 변경',[{id:'v',label:'닉네임 (3글자 �
 ACT.myreal=()=>formModal('실명 변경',[{id:'v',label:'실명',value:ME.real,max:8}],{onSave:async v=>{const n=v.v.trim();if(!n){toast('실명을 입력해 주세요');return false}await DB.setDoc('items',ME.id,{real:n});ME.real=n;LS.set('lv_me',ME);toast('바꿨어요');setTimeout(reinfo,0)}});
 const bump=(uid,k,d,hid)=>{if(uid&&uid!=='admin')DB.setDoc('items',uid,{[k]:DB.inc(d)});if(hid){const o={tr:DB.inc(d)};if(k==='nc'||k==='np'||k==='nv')o[k]=DB.inc(d);DB.setDoc('houses',hid,o);if(d>0)guest(uid,hid)}};
 function guest(uid,hid){if(!ME||ME.id!==uid||hid===ME.house)return;DB.setDoc('houses',hid,{guests:{[uid]:{n:ME.nick,rn:ME.real,r:ME.role,h:ME.house||ldrs(ME)[0]||'',t:Date.now()}}})}
-function noteVisit(id){if(!ME||id===ME.house)return;const k='vis_'+ME.id,v=LS.get(k)||[];if(v.includes(id))return;v.push(id);LS.set(k,v);DB.setDoc('items',ME.id,{visits:{[id]:1}})}
+function noteVisit(id){if(!ME||id===ME.house)return;const k='vis_'+ME.id,v=LS.get(k)||[];if(v.includes(id))return;v.push(id);LS.set(k,v);DB.setDoc('items',ME.id,{visits:{[id]:Date.now()}})}
+const SEENL={hall:'🏆 키워드 전당',gallery:'🖼️ 추억 사진관',office:'💌 사랑의 우체국',wall:'📜 말씀 담벼락',tmi:'🗣 TMI 거리',tmiu:'🗣 동네방네 리더 TMI',words:'💬 내 리더는요',dress:'👕 리더 꾸미기',album:'🖼️ 추억의 앨범',post:'💌 사랑의 우체통',verse:'📖 2026 나의 말씀',decor:'🏠 집 꾸미기'};
+function noteSeen(k){if(!ME||!ME.id)return;const key='seen_'+ME.id+'_'+k,t=LS.get(key)||0;if(Date.now()-t<600000)return;LS.set(key,Date.now());DB.setDoc('items',ME.id,{seen:{[k]:Date.now()}})}
+const warmTable=(h,t)=>{h=h||{};const c=k=>Math.max(0,h[k]||0);return `<table class="wtb"><tr><th rowspan="4">${t}</th><td>💬 단어</td><td>${wsum(h)}</td></tr><tr><td>👕 캐릭터</td><td>${c('nc')}</td></tr><tr><td>🖼️ 사진</td><td>${c('np')}</td></tr><tr><td>💌 편지</td><td>${h.postCount||0}</td></tr></table>`};
 const wsum=h=>Object.values(h.words||{}).reduce((a,b)=>a+Math.max(0,b||0),0);
 ACT.gohouse=el=>{const id=el.dataset.id;ACT.close();go('house',{id})};
 ACT.logout=()=>{if(!confirm('로그아웃할까요? 다시 입장할 때 실명과 비밀번호가 필요해요.'))return;ME=null;LS.set('lv_me',null);STACK=[{name:'lobby',p:{}}];render();toast('로그아웃했어요')};
@@ -745,15 +793,15 @@ async function verifyMe(){if(!ME||offline())return;let d=null;try{d=await DB.get
   if(d.nick&&d.nick!==ME.nick){ME.nick=d.nick;LS.set('lv_me',ME)}if(ME.role==='member'&&d.leaders&&d.leaders.join()!==(ME.leaders||[]).join()){ME.leaders=d.leaders;ME.leader=d.leaders[0]||'';LS.set('lv_me',ME)}DB.setDoc('items',ME.id,{last:Date.now()})}
 const fmtT=t=>t?new Date(t).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'}):'-';
 ACT.ausers=async()=>{const m=modal(`<h3>🛠 종합 현황</h3><div id="ulist" class="ulist">불러오는 중…</div><div class="mbtns"><button class="btn-gold sm" data-act="close">닫기</button></div>`);
-  let L=[],HL=[];try{L=(await DB.list('items',[['type','user']])).sort((a,b)=>(b.last||0)-(a.last||0))}catch(e){}try{HL=await DB.list('houses')}catch(e){}
+  let L=[],HL=[];try{L=(await DB.list('items',[['type','user']])).sort(S.sadmin?(a,b)=>(b.last||0)-(a.last||0):(a,b)=>String(a.real).localeCompare(String(b.real),'ko'))}catch(e){}try{HL=await DB.list('houses');HL.forEach(fixW)}catch(e){}let RS=[];if(S.sadmin){try{RS=await DB.list('items',[['type','reason']])}catch(e){}}const rts={};RS.forEach(r=>{if((r.ts||0)>(rts[r.uid]||0))rts[r.uid]=r.ts});TMP.ul=L;
   const el=m.querySelector('#ulist');if(!el)return;const map={};HL.forEach(h=>map[h.id]=h);
-  const nn=(u,k)=>Math.max(0,u[k]||0),by=r=>L.filter(u=>(u.role||'guest')===r).length;
-  const sumC=HL.reduce((a,h)=>a+Math.max(0,h.nc||0),0),sumP=HL.reduce((a,h)=>a+Math.max(0,h.np||0),0),sumV=HL.reduce((a,h)=>a+Math.max(0,h.nv||0),0),sumL=HL.reduce((a,h)=>a+(h.postCount||0),0),sumW=HL.reduce((a,h)=>a+wsum(h),0);
+  const nn=(u,k)=>Math.max(0,u[k]||0),whn=u=>Object.values(u.wh||{}).filter(Boolean).length||((u.wh==null&&nn(u,'nw')>0)?1:0),vn=u=>Object.values(u.visits||{}).filter(Boolean).length,by=r=>L.filter(u=>(u.role||'guest')===r).length;
+  const sumC=HL.reduce((a,h)=>a+Math.max(0,h.nc||0),0),sumP=HL.reduce((a,h)=>a+Math.max(0,h.np||0),0),sumV=HL.reduce((a,h)=>a+Math.max(0,h.nv||0),0),sumL=HL.reduce((a,h)=>a+(h.postCount||0),0),sumW=L.reduce((a,u)=>a+whn(u),0);
   const hrows=HOUSES.filter(h=>hname(h.id)).map(h=>{const d=map[h.id]||{};return {id:h.id,kids:L.filter(u=>(u.role||'member')!=='leader'&&ldrs(u).includes(h.id)).length,lead:L.some(u=>u.home===h.id),pc:d.postCount||0,c:Math.max(0,d.nc||0),pp:Math.max(0,d.np||0),v:Math.max(0,d.nv||0),w:wsum(d),sc:(d.postCount||0)+(d.tr||0)+wsum(d)}}).sort((a,b)=>a.sc-b.sc);
   const rl={leader:'리더',member:'셀원',guest:'게스트'};
   el.innerHTML=`<div class="tabs"><button class="on" data-act="atab" data-t="u">입장자</button><button data-act="atab" data-t="h">집 소식</button></div>
-  <div class="ucnt">입장자 ${L.length}명 (리더 ${by('leader')} · 셀원 ${by('member')} · 게스트 ${by('guest')})<br>단어 ${sumW} 캐릭터 ${sumC} 사진 ${sumP} 편지 ${sumL} 말씀 ${sumV}</div>
-  <div id="tab_u">${L.map(u=>`<div class="urow"><div><b>${esc(u.real)}</b> <small>${rl[u.role||'guest']}${u.home?' · '+esc(hlabel(u.home)):ldrs(u).length?' · '+esc(ldrs(u).map(hdisp).join(', '))+' 셀원':''}</small><br><small>닉 ${esc(u.nick)} · 방문 ${Object.keys(u.visits||{}).length}집 · 최근 ${fmtT(u.last)}<br>단어 ${nn(u,'nw')} 캐릭터 ${nn(u,'nc')} 사진 ${nn(u,'np')} 편지 ${nn(u,'nl')} 말씀 ${nn(u,'nv')}</small></div><button class="btn-red" data-act="udel" data-id="${u.id}">삭제</button></div>`).join('')||'아직 입장한 사람이 없어요.'}</div>
+  <div class="ucnt">입장자 ${L.length}명 (리더 ${by('leader')} · 셀원 ${by('member')} · 게스트 ${by('guest')})<br>단어 ${sumW}집 캐릭터 ${sumC} 사진 ${sumP} 편지 ${sumL} 말씀 ${sumV}</div>
+  <div id="tab_u">${L.map(u=>`<div class="urow"><div><b>${esc(u.real)}</b> <small>${rl[u.role||'guest']}${u.home?' · '+esc(hlabel(u.home)):ldrs(u).length?' · '+esc(ldrs(u).map(hdisp).join(', '))+' 셀원':''}</small><br><small>닉 ${esc(u.nick)}${S.sadmin?` · 방문 ${vn(u)}집<br>최근 입장 ${fmtT(u.last)} · 이유 작성 ${fmtT(rts[u.id])}`:''}<br>단어 ${whn(u)}집 캐릭터 ${nn(u,'nc')} 사진 ${nn(u,'np')} 편지 ${nn(u,'nl')} 말씀 ${nn(u,'nv')}</small></div><div class="ubt">${S.sadmin?`<button class="btn-cream" data-act="ulog" data-id="${u.id}">📜 기록</button>`:''}<button class="btn-red" data-act="udel" data-id="${u.id}">삭제</button></div></div>`).join('')||'아직 입장한 사람이 없어요.'}</div>
   <div id="tab_h" style="display:none">${hrows.map(r=>`<div class="urow"><div><b>${esc(hlabel(r.id))}</b><br><small>리더 ${r.lead?'입장함':'아직'} · 셀원 ${r.kids}명<br>단어 ${r.w} 캐릭터 ${r.c} 사진 ${r.pp} 편지 ${r.pc} 말씀 ${r.v}</small></div><b>${r.sc}</b></div>`).join('')||'이름이 정해진 집이 없어요.'}</div>`};
 ACT.atab=el=>{const t=el.dataset.t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b===el));$('#tab_u').style.display=t==='u'?'':'none';$('#tab_h').style.display=t==='h'?'':'none'};
 ACT.syncchk=async()=>{const m=modal(`<h3>☁ 저장 확인</h3><div id="sck" class="ulist">확인 중…</div><div class="mbtns"><button class="btn-cream" data-act="syncgo">다시 보내기</button><button class="btn-gold sm" data-act="close">닫기</button></div>`);
@@ -764,12 +812,29 @@ ACT.syncchk=async()=>{const m=modal(`<h3>☁ 저장 확인</h3><div id="sck" cla
   const bad=/permission/i.test(rc+wc);
   el.innerHTML=`<div class="wsec"><div class="wrow"><div class="wh">서버 읽기</div><div class="wc">${rd} ${esc(rc)}</div></div></div><div class="wsec"><div class="wrow"><div class="wh">서버 쓰기</div><div class="wc">${wr} ${esc(wc)}</div></div></div><div class="wsec"><div class="wrow"><div class="wh">서버에 저장된 집 이름</div><div class="wc">${n}개</div></div></div><div class="wsec"><div class="wrow"><div class="wh">내 기기 대기 중</div><div class="wc">${OPS.length}개</div></div></div>${bad?'<div style="font-size:12px;color:#b3261e;margin-top:6px">Firebase 콘솔 → Firestore → 규칙에서 config · houses · items 읽기/쓰기를 허용하고 「게시」해 주세요.</div>':''}`};
 ACT.syncgo=()=>{FL=false;flush();toast('다시 보내는 중이에요');setTimeout(()=>{ACT.close();ACT.syncchk()},3500)};
+ACT.ulog=async el=>{if(!S.sadmin)return;const uid=el.dataset.id,u=(TMP.ul||[]).find(x=>x.id===uid);if(!u)return;TMP.lu=uid;
+  const m=modal(`<h3>📜 ${esc(u.real)} (${esc(u.nick)}) 활동 기록</h3><div id="lgb" class="ulist ulg">불러오는 중…</div><div class="mbtns"><button class="btn-gold sm" data-act="close">닫기</button></div>`);
+  let IT=[],HL=[];try{[IT,HL]=await Promise.all([DB.list('items',[['uid',uid]]),DB.list('houses')])}catch(e){}
+  const vs=HL.filter(h=>h.verse&&h.verse.uid===uid&&(h.verse.left||h.verse.right)),TL={letter:'💌 편지',photo:'🖼️ 사진',char:'👕 캐릭터',tmi:'🗣 TMI',reason:'💭 이유'};
+  const items=IT.filter(x=>x.type!=='user'&&TL[x.type]).sort((a,b)=>(b.ts||0)-(a.ts||0));
+  const vis=Object.entries(u.visits||{}).filter(([,t])=>t).sort((a,b)=>(b[1]>1?b[1]:0)-(a[1]>1?a[1]:0)),seen=Object.entries(u.seen||{}).filter(([,t])=>t).sort((a,b)=>b[1]-a[1]);
+  const b=m.querySelector('#lgb');if(!b)return;
+  const row=(t,sub,act,ex)=>`<div class="urow"><div>${t}<br><small>${sub}</small></div><button class="btn-red" data-act="${act}" ${ex}>삭제</button></div>`;
+  b.innerHTML=`<h4>🏠 방문한 집 (${vis.length})</h4>${vis.map(([h,t])=>row(esc(hlabel(h)),t>1?fmtT(t):'-','ulv',`data-u="${uid}" data-h="${h}"`)).join('')||'<small>기록이 없어요</small>'}
+  <h4>👀 둘러본 곳 (${seen.length})</h4>${seen.map(([k,t])=>row(esc(SEENL[k]||k),fmtT(t),'ulsn',`data-u="${uid}" data-k="${k}"`)).join('')||'<small>기록이 없어요</small>'}
+  <h4>✍️ 작성한 것 (${items.length+vs.length})</h4>${items.map(x=>row(TL[x.type]+(x.house?' · '+esc(hlabel(x.house)):''),esc((x.text||(x.type==='char'?'캐릭터를 만들었어요':'사진을 올렸어요')).slice(0,40))+' · '+fmtT(x.ts),'uli',`data-id="${x.id}"`)).join('')}${vs.map(h=>row('📖 말씀 · '+esc(hlabel(h.id)),esc((h.verse.left||h.verse.right).slice(0,40))+' · '+fmtT(h.verseTs),'ulvs',`data-id="${h.id}"`)).join('')}${items.length+vs.length?'':'<small>기록이 없어요</small>'}`};
+const ulRe=()=>{const id=TMP.lu;ACT.close();const el=document.createElement('i');el.dataset.id=id;ACT.ulog(el)};
+ACT.ulv=async el=>{if(!confirm('이 방문 기록을 지울까요?'))return;await DB.setDoc('items',el.dataset.u,{visits:{[el.dataset.h]:0}});const u=(TMP.ul||[]).find(x=>x.id===el.dataset.u);if(u&&u.visits)u.visits[el.dataset.h]=0;ulRe()};
+ACT.ulsn=async el=>{if(!confirm('이 기록을 지울까요?'))return;await DB.setDoc('items',el.dataset.u,{seen:{[el.dataset.k]:0}});const u=(TMP.ul||[]).find(x=>x.id===el.dataset.u);if(u&&u.seen)u.seen[el.dataset.k]=0;ulRe()};
+ACT.uli=async el=>{if(!confirm('이 글을 삭제할까요?'))return;const x=(await DB.list('items',[['uid',TMP.lu]])).find(y=>y.id===el.dataset.id);if(!x)return;await DB.del('items',x.id);
+  if(x.type==='char')bump(x.uid,'nc',-1,x.house);else if(x.type==='photo')bump(x.uid,'np',-1,x.house);else if(x.type==='letter'){bump(x.uid,'nl',-1);await DB.setDoc('houses',x.house,{postCount:DB.inc(-1)})}ulRe()};
+ACT.ulvs=async el=>{if(!confirm('이 말씀을 삭제할까요?'))return;const id=el.dataset.id,u={verse:{left:'',right:'',pw:''},verseTs:0};await DB.setDoc('houses',id,u);HC[id]={...(HC[id]||{}),...u};ulRe()};
 ACT.udel=async el=>{if(!confirm('이 사람의 입장 정보를 삭제할까요?\n(쓴 글은 그대로 남고, 같은 실명으로 다시 입장하면 새 비밀번호로 만들 수 있어요)'))return;await DB.del('items',el.dataset.id);ACT.close();ACT.ausers()};
 
 function go(name,p={}){STACK.push({name,p});try{history.pushState({n:STACK.length},'')}catch(e){HIST=false}render()}
 function swap(name,p={}){STACK[STACK.length-1]={name,p};render()}
 function render(){RT++;clearInterval(TMP.kt);document.querySelectorAll('.kbub').forEach(x=>x.remove());$('#layer').innerHTML='';const c=cur();view.innerHTML='';SCREENS[c.name](c.p,RT);
-  const ab=$('#adminbar');ab.hidden=!S.admin;ab.innerHTML=S.admin?'🛠 관리자 모드<button data-act="syncchk">☁ 저장확인</button><button data-act="rsall">💭 이유</button><button data-act="ausers">👥 입장자</button><button data-act="adminoff">끝내기</button>':''}
+  const ab=$('#adminbar');ab.hidden=!S.admin;ab.innerHTML=S.admin?(S.sadmin?'👑 최종관리자':'🛠 관리자 모드')+'<button data-act="admpw">🔑</button><button data-act="syncchk">☁ 저장확인</button><button data-act="rsall">💭 이유</button><button data-act="ausers">👥 입장자</button><button data-act="adminoff">끝내기</button>':''}
 window.addEventListener('popstate',()=>{if(STACK.length>1){STACK.pop();render()}});
 ACT.back=()=>{if(STACK.length<=1)return;if(HIST){try{history.back();return}catch(e){}}STACK.pop();render()};
 const backBtn='<button class="back" data-act="back" aria-label="뒤로">←</button>';
@@ -802,8 +867,12 @@ app.addEventListener('mouseup',e=>{if(mdx==null)return;const dx=e.clientX-mdx;md
   (function tick(){x.clearRect(0,0,W,Hh);x.fillStyle='rgba(255,255,255,.85)';fl.forEach(f=>{f.y+=f.v;f.d+=.02;f.x+=Math.sin(f.d)*.4;if(f.y>Hh){f.y=-4;f.x=Math.random()*W}x.fillRect(Math.round(f.x),Math.round(f.y),f.s,f.s)});requestAnimationFrame(tick)})()})();
 
 /* ===== 관리자 ===== */
-ACT.adminlogin=()=>S.admin?ACT.ausers():formModal('관리자 모드',[{id:'pw',label:'비밀번호',type:'password',max:30}],{ok:'들어가기',onSave:async v=>{if(v.pw!==ADMIN_PASSWORD){toast('비밀번호가 달라요');return false}S.admin=true;try{sessionStorage.setItem('lv_admin','1')}catch(e){}toast('관리자 모드 ON 🛠');setTimeout(render,0)}});
-ACT.adminoff=()=>{S.admin=false;try{sessionStorage.removeItem('lv_admin')}catch(e){}render()};
+const dkey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function setAdmin(l){S.admin=true;S.sadmin=l===2;try{sessionStorage.setItem('lv_admin',String(l))}catch(e){}const t=LS.get('lv_adm');LS.set('lv_adm',{d:dkey(),l:Math.max(l,t&&t.d===dkey()?t.l:0)});toast(l===2?'최종관리자 모드 ON 👑':'관리자 모드 ON 🛠');setTimeout(render,0)}
+const admPrompt=()=>formModal('관리자 모드',[{id:'pw',label:'비밀번호',type:'password',max:30}],{ok:'들어가기',onSave:async v=>{if(v.pw===SUPER_PASSWORD){setAdmin(2);return}if(v.pw===ADMIN_PASSWORD){const t=LS.get('lv_adm');if(t&&t.d===dkey()&&t.l===2)LS.set('lv_adm',{d:dkey(),l:1});setAdmin(1);return}toast('비밀번호가 달라요');return false}});
+ACT.adminlogin=()=>{if(S.admin)return ACT.ausers();const t=LS.get('lv_adm');if(t&&t.d===dkey()&&t.l){setAdmin(t.l);return}admPrompt()};
+ACT.admpw=()=>admPrompt();
+ACT.adminoff=()=>{S.admin=false;S.sadmin=false;try{sessionStorage.removeItem('lv_admin')}catch(e){}render()};
 function editText(k){const raw=S.cfg.texts[k]||'';const multi=(tx(k)||'').length>16||k.includes('msg')||k.includes('board')||k.includes('verse');
   formModal('글 수정',[{id:'v',label:'',value:raw||(k.startsWith('hn_')||k.startsWith('cn_')?'':DEF[k]||''),multi,rows:5,max:300}],{note:'비우고 저장하면 기본 문구로 돌아가요.',onSave:async v=>{await saveText(k,v.v.trim());render()}})}
 
@@ -944,7 +1013,7 @@ function roomHTML(id,h,inter=true){
   return `<div class="room${inter?'':' static'}" style="--wall:${d.wall};--floor:${d.floor}"><div class="floor"></div><div class="base"></div>
   <button class="frame" ${A}="go_album" style="--fc:${d.frame}"><i class="pic${h.cover?' has':''}"${h.cover?` style="background:url(${h.cover}) center/cover"`:''}></i>${nA?NB:''}</button>
   <div class="win"><div class="pane">${flakes}</div><i class="cur l" style="background:${d.curtain}"></i><i class="cur r" style="background:${d.curtain}"></i><div class="sill"></div><button class="bible" ${A}="go_verse">${bibleSVG()}${nV?NB:''}</button></div>
-  <div class="fpglow"></div><div class="fp">${fireSVG()}<div class="pots">${[1,2,0].map(k=>`<i class="pot">${potSVG(k)}</i>`).join('')}</div></div>
+  <div class="fpglow"></div><div class="fp" ${A}="fpwarm" style="cursor:pointer">${fireSVG()}<div class="pots">${[1,2,0].map(k=>`<i class="pot">${potSVG(k)}</i>`).join('')}</div></div>
   <div class="carpet" style="background:${d.carpet}"></div><div class="sbs">${bubs}</div>
   <button class="hero" ${A}="go_dress">${charSVG(lookOf(h))}</button>
   ${inter?'<div class="kl kw"></div>':''}<button class="mbox" ${A}="go_post">${mailSVG(d.post)}<span class="mt">POST</span><span class="mc">${h.postCount||0}통</span>${nP?NB:''}</button></div>`}
@@ -960,6 +1029,7 @@ function houseHTML(id,h){const nA=isNew(id,'album',h),nP=isNew(id,'post',h),nV=i
 const VERSES=[['두려워하지 말라 내가 너와 함께 함이라','이사야 41:10'],['수고하고 무거운 짐 진 자들아 다 내게로 오라 내가 너희를 쉬게 하리라','마태복음 11:28'],['내게 능력 주시는 자 안에서 내가 모든 것을 할 수 있느니라','빌립보서 4:13'],['내가 너희를 사랑한 것같이 너희도 서로 사랑하라','요한복음 15:12'],['그 중의 제일은 사랑이라','고린도전서 13:13'],['선을 행하되 낙심하지 말지니 포기하지 아니하면 때가 이르매 거두리라','갈라디아서 6:9'],['항상 기뻐하라 쉬지 말고 기도하라 범사에 감사하라','데살로니가전서 5:16-18'],['여호와는 나의 목자시니 내가 부족함이 없으리로다','시편 23:1'],['너희 수고가 주 안에서 헛되지 않은 줄 앎이라','고린도전서 15:58'],['우리가 사랑함은 그가 먼저 우리를 사랑하셨음이라','요한일서 4:19'],['착하고 충성된 종아 잘하였도다','마태복음 25:21'],['내 은혜가 네게 족하도다','고린도후서 12:9'],['그가 너로 말미암아 기뻐하시며 사랑으로 잠잠하시며','스바냐 3:17'],['너희 안에서 착한 일을 시작하신 이가 이루실 줄을 확신하노라','빌립보서 1:6'],['여호와는 나의 빛이요 나의 구원이시니 내가 누구를 두려워하리요','시편 27:1'],['너는 마음을 다하여 여호와를 신뢰하고 네 명철을 의지하지 말라','잠언 3:5'],['오직 여호와를 앙망하는 자는 새 힘을 얻으리니','이사야 40:31'],['강하고 담대하라 두려워하지 말며 놀라지 말라','여호수아 1:9'],['사랑은 오래 참고 사랑은 온유하며','고린도전서 13:4'],['네 길을 여호와께 맡기라 그를 의지하면 그가 이루시고','시편 37:5'],['너희는 세상의 빛이라','마태복음 5:14'],['내가 세상 끝날까지 너희와 항상 함께 있으리라','마태복음 28:20'],['너를 지키시는 이가 졸지 아니하시리로다','시편 121:3'],['사람이 마음으로 자기의 길을 계획할지라도 그 걸음을 인도하는 자는 여호와시니라','잠언 16:9'],['아름다운 말은 꿀송이 같아서 마음에 달고 뼈에 양약이 되느니라','잠언 16:24'],['즐거워하는 자들과 함께 즐거워하고 우는 자들과 함께 울라','로마서 12:15'],['오직 성령의 열매는 사랑과 희락과 화평과 오래 참음과 자비와 양선과 충성과 온유와 절제니','갈라디아서 5:22-23'],['누구든지 그리스도 안에 있으면 새로운 피조물이라','고린도후서 5:17'],['너희가 서로 사랑하면 이로써 모든 사람이 너희가 내 제자인 줄 알리라','요한복음 13:35'],['그러므로 우리가 낙심하지 아니하노라','고린도후서 4:16'],['하나님을 사랑하는 자에게는 모든 것이 합력하여 선을 이루느니라','로마서 8:28'],['주의 말씀은 내 발에 등이요 내 길에 빛이니이다','시편 119:105'],['너희 염려를 다 주께 맡기라 이는 그가 너희를 돌보심이라','베드로전서 5:7'],['각각 은사를 받은 대로 서로 봉사하라','베드로전서 4:10']];
 const moonText=id=>{let m=MOONMSG[Math.floor(Math.random()*MOONMSG.length)],n=hname(id);return n?m.replace(/\{n\}/g,n):m.replace(/, ?\{n\}/,'').replace(/\{n\}, ?/,'').replace('{n}의','너의').replace('{n} 덕분','너 덕분')};
 const MOONMSG=['{n}, 올해도 수고했어 💛','{n}, 네가 최고야!','{n} 덕분에 우리가 참 든든했어','{n}, 정말 고마워. 사랑해!','네가 있어서 참 좋았어, {n}','{n}, 오늘도 하나님이 널 응원해 ✨','{n}의 헌신, 하나님이 다 기억하셔','{n}, 너는 우리 공동체의 보물이야','{n}, 네 따뜻한 마음에 늘 힘을 얻어','수고 많았어, {n}! 푹 쉬어 🌙','{n}, 네 미소가 최고의 선물이야','{n}, 올 한 해 정말 멋졌어!','{n}, 네 수고를 달님도 알아줘 🌙','{n}, 오늘 하루도 잘 버텨줘서 고마워','{n}, 네가 우리 곁에 있어서 든든해','{n} 덕분에 웃은 날이 참 많았어','{n}, 한 해 동안 정말 애썼어 👏','{n}, 네 기도가 누군가에게 큰 힘이었어','{n}, 하나님이 너를 보며 기뻐하셔 💛','{n}, 너라서 가능했던 일들이 많았어','{n}, 지금 모습 그대로도 충분히 멋져','{n}, 따뜻한 겨울밤 보내 ☕','{n}, 내년에도 우리 같이 걷자!','{n}, 네가 심은 사랑이 열매 맺고 있어 🌱','{n}, 오늘은 네가 쉬어도 괜찮은 밤이야','{n}, 너의 한마디가 우리에겐 힘이었어'];
+ACT.fpwarm=async()=>{const id=cur().p.id,h=HC[id]||await getHouse(id);modal(`<h3>🔥 ${hname(id)?esc(hname(id))+'네 집':'우리 집'}</h3>${warmTable(h,'🔥 이 집에<br>남겨진 온기')}<div class="mbtns"><button class="btn-gold sm" data-act="close">닫기</button></div>`)};
 ACT.sbopen=()=>{TMP.kwo=1;const id=cur().p.id,tp=topWords(HC[id]||{},6),b=$('.sbs');if(b)b.innerHTML=tp.map(w=>`<button class="sb${tp.length===1?' one':''}" data-act="go_words">${esc(w)}</button>`).join('')};
 SCREENS.house=async p=>{const id=p.id,t=RT;TMP.kwo=0;clearInterval(TMP.kt);noteVisit(id);TMP.kids={id,list:[]};TMP.moon={id,msg:moonText(id),verse:VERSES[Math.floor(Math.random()*VERSES.length)]};view.innerHTML=houseHTML(id,HC[id]||{});fixVerse();
   let h=HC[id]||{},US=[];try{[h,US]=await Promise.all([getHouse(id),DB.list('items',[['type','user']])])}catch(e){}if(t!==RT)return;
@@ -974,17 +1044,17 @@ function subHead(id,name){return `${backBtn}<div class="subhead"><button class="
 const subGuide=()=>guideOnce('sub','좌우로 스와이프하면<br>다른 메뉴 화면으로 넘어가요 👈👉');
 
 /* ===== 내 리더는요 ===== */
-function fitWords(){const b=$('.wbub'),g=$('.wgrid');if(!b||!g)return;const cs=getComputedStyle(b),bt=[...g.children];
+function fitWords(){return;const b=$('.wbub'),g=$('.wgrid');if(!b||!g)return;const cs=getComputedStyle(b),bt=[...g.children];
   const av=b.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),rows=Math.ceil(bt.length/5);
   bt.forEach(e=>e.style.display='');
   if(rows*33+(rows-1)*5<=av){g.style.gridTemplateRows=`repeat(${rows},1fr)`;b.style.overflowY='hidden'}
   else{g.style.gridTemplateRows=`repeat(${rows},38px)`;b.style.overflowY='auto'}}
-SCREENS.words=async p=>{const id=p.id,t=RT;let h=HC[id]||{};TMP.w={id,sel:[...(LS.get('picks_'+id)||[])]};
+SCREENS.words=async p=>{const id=p.id,t=RT;let h=HC[id]||{};TMP.w={id,sel:(LS.get('picks_'+id)||[]).map(w=>RENI[w]||w)};
   const draw=()=>{const sel=TMP.w.sel,wd=h.words||{};
     view.innerHTML=`<div class="screen sky sub">${stars(18,31)}${subHead(id,'words')}<div class="sbody">
     <div style="text-align:center;font-size:12.5px;margin-top:6px;white-space:nowrap">${hname(id)?`나의 리더 <b style="color:var(--gold)">${esc(hname(id))}</b>${josa(hname(id),'은','는')}요…`:'나의 리더는요…'} <span style="color:#bfb9e6">어울리는 단어 골라주기 (최대 5개)</span>${S.admin?` <button class="btn-red" style="font-size:11px;padding:2px 8px" data-act="wclear">🗑 단어 모두 지우기</button>`:''}</div>
-    <div class="wbub"><div class="wgrid">${WORDS.map(w=>`<button class="wd${sel.includes(w)?' on':''}" data-act="wpick" data-w="${w}">${w}${wd[w]>0?`<b>${wd[w]}</b>`:''}</button>`).join('')}</div></div>
-    <div class="wfoot"><div class="chw"><div style="position:absolute;bottom:0;left:0;width:76px">${charSVG(lookOf(h))}</div></div><div class="askb">나는 어떤 사람이야?</div><button class="btn-cream rsnb" data-act="wreason">✍️ 이유<br>작성</button><button class="btn-gold sendw" data-act="wsave">단어<br>보내기</button></div></div></div>`;fitWords()};
+    <div class="wbub"><div class="wgrid">${(()=>{const ext=Object.keys(wd).filter(k=>wd[k]>0&&!WORDS.includes(k)).sort((a,b)=>wd[b]-wd[a]);sel.forEach(k=>{if(!WORDS.includes(k)&&!ext.includes(k))ext.push(k)});return WORDS.concat(ext).slice(0,100)})().map(w=>`<button class="wd${sel.includes(w)?' on':''}${WORDS.includes(w)?'':' cu'}" data-act="wpick" data-w="${esc(w)}">${esc(w)}${wd[w]>0?`<b>${wd[w]}</b>`:''}</button>`).join('')}</div></div>
+    <div class="wfoot"><div class="chw"><div style="position:absolute;bottom:0;left:0;width:76px">${charSVG(lookOf(h))}</div></div><div class="askb">나는 어떤 사람이야?</div><button class="btn-gold sendw" data-act="wsave">단어<br>보내기</button></div></div></div>`;fitWords()};
   draw();subGuide();h=await getHouse(id);if(t===RT){draw()}};
 ACT.wreason=async()=>{if(needLogin())return;const id=TMP.w.id,w=who(),sel=TMP.w.sel.slice();if(!sel.length){toast('단어를 먼저 골라주세요');return}
   const key='rs_'+(w.id||'admin')+'_'+id;let old=null;try{old=await DB.getDoc('items',key)}catch(e){}
@@ -1006,10 +1076,21 @@ ACT.rsdel=async el=>{if(!confirm('이 이유를 삭제할까요?'))return;await 
 ACT.wclear=async()=>{const id=TMP.w.id;if(!confirm('이 집에 모인 단어를 모두 지울까요?'))return;const h=await getHouse(id),z={};Object.keys(h.words||{}).forEach(k=>z[k]=0);
   if(Object.keys(z).length)await DB.setDoc('houses',id,{words:z});try{localStorage.removeItem('picks_'+id)}catch(e){}toast('단어를 지웠어요');SCREENS.words({id})};
 ACT.wpick=el=>{const w=el.dataset.w,s=TMP.w.sel,i=s.indexOf(w);if(i>=0){s.splice(i,1);el.classList.remove('on')}else{if(s.length>=5){toast('최대 5개까지 고를 수 있어요');return}s.push(w);el.classList.add('on')}};
-ACT.wsave=async()=>{const {id,sel}=TMP.w,old=LS.get('picks_'+id)||[],add=sel.filter(w=>!old.includes(w)),rem=old.filter(w=>!sel.includes(w));
-  if(!add.length&&!rem.length){toast(sel.length?'이미 보냈어요 💛':'단어를 골라주세요');return}
-  const wd={};add.forEach(w=>wd[w]=DB.inc(1));rem.forEach(w=>wd[w]=DB.inc(-1));
-  try{await DB.setDoc('houses',id,{words:wd});const net=add.length-rem.length;if(net){const w0=who();bump(w0&&w0.id,'nw',net,id)}LS.set('picks_'+id,sel);toast('고마워요! 마음이 전달됐어요 💛');await getHouse(id);if(cur().name==='words')SCREENS.words({id})}catch(e){toast('저장에 실패했어요')}};
+const cleanW=x=>String(x||'').replace(/[.\/\[\]*~`\s]/g,'').slice(0,6);
+async function sendWords(id,sel,rs){const old=(LS.get('picks_'+id)||[]).map(w=>RENI[w]||w),add=sel.filter(w=>!old.includes(w)),rem=old.filter(w=>!sel.includes(w));
+  if(!add.length&&!rem.length&&!rs){toast('이미 보냈어요 💛');return false}
+  try{const w0=who();if(add.length||rem.length){const wd={};add.forEach(w=>wd[w]=DB.inc(1));rem.forEach(w=>wd[w]=DB.inc(-1));await DB.setDoc('houses',id,{words:wd});const net=add.length-rem.length;if(net)bump(w0&&w0.id,'nw',net,id);if(w0&&w0.id!=='admin')DB.setDoc('items',w0.id,{wh:{[id]:sel.length?1:0}});LS.set('picks_'+id,sel)}
+    if(rs)await DB.setDoc('items','rs_'+(w0.id||'admin')+'_'+id,{type:'reason',house:id,uid:w0.id||'admin',by:w0.nick||'',real:w0.real||'',words:sel,text:rs,ts:Date.now()});
+    TMP.w.sel=sel.slice();toast('고마워요! 마음이 전달됐어요 💛');await getHouse(id);if(cur().name==='words')SCREENS.words({id})}catch(e){toast('저장에 실패했어요');return false}}
+const paintWs=()=>{const el=document.getElementById('wsl');if(el)el.innerHTML=TMP.wm.map((w,i)=>`<span class="wc2"><input value="${esc(w)}" maxlength="6" data-wi="${i}" autocomplete="off"><button type="button" data-act="wdel" data-i="${i}">✕</button></span>`).join('')||'<small style="color:#6a6088">아래에서 단어를 직접 써서 추가해 보세요</small>'};
+document.addEventListener('input',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.wi!=null&&TMP.wm)TMP.wm[+t.dataset.wi]=t.value});
+ACT.wsave=async()=>{if(needLogin())return;const id=TMP.w.id,w0=who();TMP.wm=TMP.w.sel.slice();
+  const m=formModal('💌 단어 보내기',[{html:`<div class="note2" style="margin:0 0 4px">단어를 눌러 고치거나 ✕로 지우고, 직접 써서 넣을 수도 있어요 (최대 5개)<br>직접 쓸 땐 <b>4글자 이내</b>를 추천해요 ✨</div><div id="wsl" class="wsl"></div><div class="wadd"><input id="wnew" maxlength="6" placeholder="직접 쓰기 (4글자 이내 추천)" autocomplete="off"><button type="button" class="btn-cream" data-act="wadd">＋ 추가</button></div>`},{id:'rs',label:'이유 보내기 (선택)',multi:true,rows:3,max:500,ph:ME&&ME.role==='member'?'셀원들은 꼭 써주기♥️':'이 단어들을 고른 이유를 적어주세요'}],{ok:'보내기',
+    onSave:async v=>{const sel=[...new Set(TMP.wm.map(cleanW).filter(Boolean))].slice(0,5),old=LS.get('picks_'+id)||[];if(!sel.length&&!old.length){toast('단어를 하나 이상 넣어주세요');return false}return sendWords(id,sel,(v.rs||'').trim())}});
+  paintWs();const nw=m.querySelector('#wnew');nw.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();ACT.wadd()}});
+  try{const o=await DB.getDoc('items','rs_'+(w0.id||'admin')+'_'+id),ta=m.querySelector('#f_rs');if(o&&o.text&&ta&&!ta.value)ta.value=o.text}catch(e){}};
+ACT.wadd=()=>{const el=document.getElementById('wnew');if(!el)return;const w=cleanW(el.value);if(!w)return;if(TMP.wm.length>=5){toast('최대 5개까지 넣을 수 있어요');return}if(TMP.wm.map(cleanW).includes(w)){toast('이미 있는 단어예요');return}TMP.wm.push(w);el.value='';paintWs()};
+ACT.wdel=el=>{TMP.wm.splice(+el.dataset.i,1);paintWs()};
 
 /* ===== 리더 꾸미기 ===== */
 SCREENS.dress=async p=>{const id=p.id,t=RT;let h=HC[id]||{},chars=[];TMP.d={id,look:{...lookOf(h)},h,chars};
@@ -1150,7 +1231,7 @@ ACT.hprev=()=>hmove(-1);ACT.hnext=()=>hmove(1);
 const FOUR=['hall','gallery','office','wall'];FOUR.forEach(n=>SWIPE[n]=dir=>{const i=FOUR.indexOf(n);swap(FOUR[(i+dir+FOUR.length)%FOUR.length])});
 ACT.halltoggle=async()=>{await saveText('hall_off',S.cfg.texts.hall_off?'':'1');render()};
 SCREENS.hall=async()=>{const t=RT;view.innerHTML=`<div class="screen sky">${stars(20,91)}${backBtn}${ADMB}<div class="sbody scroll-y" style="padding-top:calc(46px + env(safe-area-inset-top))"><div class="pagehead">🏆 키워드 전당</div><div class="empty">불러오는 중…</div></div></div>`;
-  let hs=[];try{[hs]=await Promise.all([DB.list('houses'),refreshCfg()])}catch(e){}if(t!==RT)return;const map=Object.fromEntries(hs.map(h=>[h.id,h]));
+  let hs=[];try{[hs]=await Promise.all([DB.list('houses'),refreshCfg()]);hs.forEach(fixW)}catch(e){}if(t!==RT)return;const map=Object.fromEntries(hs.map(h=>[h.id,h]));
   const ids=HOUSES.filter(h=>hname(h.id)).map(h=>h.id),off=!!S.cfg.texts.hall_off,own=ME&&(ME.house||ldrs(ME)[0]);
   let i=Math.floor(Math.random()*ids.length);TMP.hall={ids,map,i,off};
   const hide=off&&!S.admin,items=ids.map(id=>{const d=map[id]||{},w=topWords(d);return `<div class="pedestal"><div class="hch" data-act="hrs" data-id="${id}">${charSVG(lookOf(d),{pad:1})}</div><b>${esc(hname(id))}</b>${hide?'':`<div class="wds">${w.length?w.map(x=>`<span>${esc(x)}</span>`).join(''):'<em>아직 단어가 없어요</em>'}</div>`}</div>`}).join('');
@@ -1179,15 +1260,16 @@ SCREENS.office=async()=>{const t=RT;view.innerHTML=`<div class="screen sky">${st
   view.innerHTML=`<div class="screen sky">${stars(20,93)}${backBtn}${ADMB}<div class="sbody" style="padding-top:calc(46px + env(safe-area-inset-top))"><div class="pagehead" style="padding-bottom:4px">💌 사랑의 우체국</div><div style="text-align:center;padding:4px 0 10px"><button class="btn-gold sm" data-act="owrite">✉️ 편지 쓰기</button></div><div class="scroll-y" style="flex:1">${ls.length?`<div class="ogrid">${ls.map((l,i)=>`<button class="env" data-act="lopen" data-i="${i}">${envSVG(i)}<small>To. ${esc(hdisp(l.house))}<br>From. ${esc(l.by)}</small></button>`).join('')}</div>`:'<div class="empty">아직 도착한 편지가 없어요.<br>첫 편지를 써볼까요?</div>'}<div style="height:30px"></div></div></div></div>`};
 ACT.owrite=()=>composeLetter({});
 SCREENS.wall=async()=>{const t=RT;view.innerHTML=`<div class="screen brick">${backBtn}${ADMB}<div class="sbody scroll-y" style="padding-top:calc(46px + env(safe-area-inset-top))"><div class="pagehead">📜 말씀 담벼락</div><div class="empty">불러오는 중…</div></div></div>`;
-  let hs=[];try{[hs]=await Promise.all([DB.list('houses'),refreshCfg()])}catch(e){}if(t!==RT)return;
+  let hs=[];try{[hs]=await Promise.all([DB.list('houses'),refreshCfg()]);hs.forEach(fixW)}catch(e){}if(t!==RT)return;
   const vs=hs.filter(h=>h.verse&&(h.verse.left||h.verse.right)&&HIDX[h.id]!=null).sort((a,b)=>(b.verseTs||0)-(a.verseTs||0));TMP.vs=vs;
   const cols=['#fff3a8','#ffc9d9','#bfeccf','#bcdcff','#ffd2a1','#dcc8f5','#b9ece8','#f6b8b0'];
   view.innerHTML=`<div class="screen brick">${backBtn}${ADMB}<div class="sbody scroll-y" style="padding-top:calc(46px + env(safe-area-inset-top))"><div class="pagehead">📜 말씀 담벼락</div>${vs.length?`<div class="notes">${vs.map((h,i)=>`<button class="note" style="background:${cols[(i*3)%8]};transform:rotate(${[-2,1.5,-1,2.5,-1.5][i%5]}deg);font-family:inherit" data-act="nopen" data-i="${i}"><b>${esc(h.verse.by||hdisp(h.id))}의 말씀</b><span class="nt">${esc(h.verse.left||h.verse.right)}</span></button>`).join('')}</div>`:'<div class="empty" style="color:#f3d9d3">아직 붙은 쪽지가 없어요.<br>각 집의 「2026 나의 말씀」에서 적어주세요 📖</div>'}</div></div>`};
 ACT.nopen=el=>{const h=TMP.vs[+el.dataset.i];modal(`<h3>${esc(h.verse.by||hdisp(h.id))}의 말씀</h3><div class="paper" style="max-width:none"><div class="to">나의 말씀</div><div class="tx" style="min-height:40px">${esc(h.verse.left||'-')}</div><div class="to" style="margin-top:12px">나의 1년</div><div class="tx" style="min-height:40px">${esc(h.verse.right||'-')}</div></div><div class="mbtns">${S.admin?`<button class="btn-red" data-act="vdel" data-id="${h.id}">🗑 삭제</button>`:''}<button class="btn-gold sm" data-act="close">닫기</button></div>`)};
 
+Object.keys(SEENL).forEach(n=>{const f=SCREENS[n];if(f)SCREENS[n]=function(){noteSeen(n);return f.apply(this,arguments)}});
 /* 상단 여백 색을 화면 맨 위 색과 맞춤 */
 (function(){const rx=/rgba?\([^)]*\)|#[0-9a-fA-F]{3,8}/,tint=()=>{const r=app.getBoundingClientRect();if(view.querySelector('.vill')){app.style.background='#141240';return}let e=document.elementFromPoint(r.left+r.width*.45,r.top+22),c='';
-    while(e&&e!==document.body){const cs=getComputedStyle(e),m=(cs.backgroundImage||'').match(rx);if(m){c=m[0];break}const bc=cs.backgroundColor;if(bc&&!/rgba\(0, 0, 0, 0\)|transparent/.test(bc)){c=bc;break}e=e.parentElement}
+    while(e&&e!==document.body){const cs=getComputedStyle(e),m=((cs.backgroundImage||'').match(new RegExp(rx.source,'g'))||[]).find(x=>!/^rgba/.test(x));if(m){c=m;break}const bc=cs.backgroundColor;if(bc&&!/rgba\(0, 0, 0, 0\)|transparent/.test(bc)){c=bc;break}e=e.parentElement}
     app.style.background=c||''};
   new MutationObserver(()=>{setTimeout(tint,30);setTimeout(tint,400)}).observe(view,{childList:true});tint()})();
 
