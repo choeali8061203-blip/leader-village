@@ -473,6 +473,7 @@ function mkLocal(){
     async getDoc(c,id){const d=st[c]&&st[c][id];return d?clone(d):null},
     async setDoc(c,id,data){st[c]=st[c]||{};st[c][id]=merge(st[c][id]||{},data);save()},
     async list(c,f=[]){return Object.entries(st[c]||{}).map(([id,d])=>({id,...clone(d)})).filter(d=>f.every(([k,v])=>d[k]===v))},
+    async page(c,after,n){return Object.entries(st[c]||{}).map(([id,d])=>({id,...clone(d)})).filter(d=>d.ts!=null&&(after==null||d.ts<after)).sort((a,b)=>b.ts-a.ts).slice(0,n)},
     async add(c,data){const id='l'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);st[c]=st[c]||{};st[c][id]=clone(data);save();return id},
     async del(c,id){if(st[c])delete st[c][id];save()},
     inc:n=>({__inc:n})};
@@ -516,6 +517,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&OPS.lengt
 setInterval(()=>{if(OPS.length)flush();else if(offline())reconnect()},8000);
 const DB={get mode(){return REAL.mode},
   async getDoc(c,id){const k=c+'/'+id;let b;if(pend(c,id)&&k in RC)b=RC[k];else if(k in RC&&RCT['D'+k]&&Date.now()-RCT['D'+k]<15000)b=RC[k];else{try{b=await withTO((async()=>{await READY;if(offline())throw new Error('offline');return REAL.getDoc(c,id)})(),7000);RC[k]=b;RCT['D'+k]=Date.now()}catch(e){b=k in RC?RC[k]:null}}return applyOps(c,id,b)},
+  async page(c,after,n){try{return await withTO((async()=>{await READY;if(offline())throw new Error('offline');return REAL.page(c,after,n)})(),20000)}catch(e){return null}},
   async list(c,f=[]){const lk='L'+c+JSON.stringify(f);let L;if(pend(c)&&lk in RC)L=RC[lk];else if(lk in RC&&RCT[lk]&&Date.now()-RCT[lk]<15000)L=RC[lk];else{try{L=await withTO((async()=>{await READY;if(offline())throw new Error('offline');return REAL.list(c,f)})(),7000);RC[lk]=L;RCT[lk]=Date.now()}catch(e){L=RC[lk]||[]}}
     const m=new Map(L.map(x=>[x.id,x]));
     for(const id of new Set(OPS.filter(o=>o.c===c).map(o=>o.id))){const b=m.get(id),r=b?(({id:_,...x})=>x)(b):null,d=applyOps(c,id,r);if(d===null){m.delete(id);continue}const it={id,...d};if(f.every(([k,v])=>it[k]===v))m.set(id,it);else m.delete(id)}
@@ -535,6 +537,7 @@ async function initDB(quiet){
       async getDoc(c,id){const s=await F.getDoc(F.doc(f,c,id));return s.exists()?s.data():null},
       async setDoc(c,id,data){await F.setDoc(F.doc(f,c,id),conv(data),{merge:true})},
       async list(c,fl=[]){const cs=fl.map(([k,v])=>F.where(k,'==',v));const q=cs.length?F.query(F.collection(f,c),...cs):F.collection(f,c);const s=await F.getDocs(q);return s.docs.map(d=>({id:d.id,...d.data()}))},
+      async page(c,after,n){const q=F.query(F.collection(f,c),F.orderBy('ts','desc'),...(after==null?[]:[F.startAfter(after)]),F.limit(n));const s=await F.getDocs(q);return s.docs.map(d=>({id:d.id,...d.data()}))},
       async add(c,data){return (await F.addDoc(F.collection(f,c),conv(data))).id},
       async del(c,id){await F.deleteDoc(F.doc(f,c,id))},
       inc:n=>({__inc:n})};
@@ -1286,11 +1289,19 @@ SCREENS.hall=async()=>{const t=RT;view.innerHTML=`<div class="screen sky">${star
   ${S.sadmin?`<div style="text-align:center;margin-top:8px"><button class="btn-gold sm" data-act="halltoggle">${off?'🔒 비공개 중 → 공개하기':'🔓 공개 중 → 비공개로'}</button></div>`:''}
   ${items?`<div class="grid2">${items}</div>`:''}</div></div>`};
 SCREENS.gallery=async()=>{const t=RT;TMP.gs={on:false,set:new Set()};const hd=`<div class="screen sky">${stars(20,92)}${backBtn}${ADMB}<div class="sbody scroll-y" style="padding-top:calc(46px + env(safe-area-inset-top))"><div class="pagehead">📷 추억 사진관</div><div style="text-align:center;padding:0 0 10px"><button class="btn-gold sm" data-act="gadd">📷 사진 올리기</button></div>`;view.innerHTML=hd+`<div class="empty">불러오는 중…</div></div></div>`;
-  let ps=[];try{ps=(await DB.list('items',[['type','photo']])).sort((a,b)=>(b.ts||0)-(a.ts||0))}catch(e){}if(t!==RT)return;{const mp=new Map();ps.forEach(x=>{const k=x.uid+'|'+x.src,g=mp.get(k);if(g){g.grp.push(x);g.hs.push(x.house)}else mp.set(k,{...x,grp:[x],hs:[x.house]})});ps=[...mp.values()]}TMP.g=ps;
-  TMP.gdraw=()=>{const G=TMP.gs,sc=$('.sbody'),y=sc?sc.scrollTop:0;
+  let ps=[];const mp=new Map();let cursor=null,done=false,busy=false,fail=false,shown=0;TMP.g=ps;
+  const take=arr=>{let n=0;arr.forEach(x=>{if(x.type!=='photo')return;const k=x.uid+'|'+x.src,g=mp.get(k);if(g){g.grp.push(x);g.hs.push(x.house)}else{const o={...x,grp:[x],hs:[x.house]};mp.set(k,o);ps.push(o);n++}});return n};
+  const tile=(p,i)=>{const G=TMP.gs;return `<button class="pol${G.on&&G.set.has(i)?' sel':''}" style="padding:4px 4px 2px;font-family:inherit" data-act="gopen" data-i="${i}"><div class="im" style="background-image:url(${p.src})"></div><span>by ${esc(p.by||'')}</span>${G.on?`<i class="ck">${G.set.has(i)?'✔':''}</i>`:''}</button>`};
+  const foot=()=>{const f=$('#gmore');if(!f)return;f.innerHTML=busy?'사진 불러오는 중…':fail?'<button class="btn-cream" data-act="gmore">다시 불러오기</button>':done?'':'<button class="btn-cream" data-act="gmore">더 보기</button>';f.style.display=(!busy&&!fail&&done)||(!ps.length&&!busy&&!fail)?'none':''};
+  const chk=()=>{const sc=$('.sbody');if(sc&&!busy&&!done&&!fail&&sc.scrollTop+sc.clientHeight>sc.scrollHeight-700)more()};
+  const more=async()=>{if(busy||done)return;busy=true;fail=false;foot();let got=0,loops=0;while(!done&&got<8&&loops++<60){const rr=await DB.page('items',cursor,12);if(t!==RT){busy=false;return}if(!rr){fail=true;break}if(!rr.length){done=true;break}cursor=rr[rr.length-1].ts;got+=take(rr);if(rr.length<12)done=true}busy=false;if(t!==RT)return;
+    const g=$('.grid3');if(g&&shown){g.insertAdjacentHTML('beforeend',ps.slice(shown).map((p,k)=>tile(p,shown+k)).join(''));shown=ps.length;foot()}else TMP.gdraw();setTimeout(chk,60)};
+  TMP.gmore=more;
+  TMP.gdraw=()=>{const G=TMP.gs,sc=$('.sbody'),y=sc?sc.scrollTop:0;shown=ps.length;
   const bar=S.sadmin&&ps.length?`<div class="gbar"><button class="btn-cream" data-act="gseltog">${G.on?'선택 끝':'☑ 선택'}</button>${G.on?`<button class="btn-cream" data-act="gselall">${G.set.size===ps.length?'전체 해제':'전체 선택'}</button><button class="btn-gold sm" data-act="gsave">⬇ 저장 (${G.set.size})</button>`:''}</div>`:'';
-  view.innerHTML=hd+bar+(ps.length?`<div class="grid3">${ps.map((p,i)=>`<button class="pol${G.on&&G.set.has(i)?' sel':''}" style="padding:4px 4px 2px;font-family:inherit" data-act="gopen" data-i="${i}"><div class="im" style="background-image:url(${p.src})"></div><span>by ${esc(p.by||'')}</span>${G.on?`<i class="ck">${G.set.has(i)?'✔':''}</i>`:''}</button>`).join('')}</div>`:'<div class="empty">아직 올라온 사진이 없어요.<br>각 집의 추억의 앨범에서 올려주세요 📷</div>')+'</div></div>';const n=$('.sbody');if(n)n.scrollTop=y};
-  TMP.gdraw()};
+  view.innerHTML=hd+bar+(ps.length?`<div class="grid3">${ps.map(tile).join('')}</div>`:(busy?'<div class="empty">불러오는 중…</div>':done?'<div class="empty">아직 올라온 사진이 없어요.<br>각 집의 추억의 앨범에서 올려주세요 📷</div>':''))+'<div id="gmore" class="empty" style="margin:8px 0 24px"></div></div></div>';const n=$('.sbody');if(n){n.scrollTop=y;n.addEventListener('scroll',chk,{passive:true})}foot()};
+  more()};
+ACT.gmore=()=>{TMP.gmore&&TMP.gmore()};
 ACT.gadd=()=>{if(needLogin())return;const w=who(),mine=ME?(ME.house?[ME.house]:ldrs(ME)):[];
   const m=formModal('사진 올리기',[{html:`<label class="fl">사진 선택 (여러 장 가능)<input id="f_file" type="file" accept="image/*" multiple></label><div id="prev" style="margin-top:8px;display:flex;gap:4px;flex-wrap:wrap"></div><div class="fl" id="hbx">올릴 집 (여러 곳 선택 가능)${leadBox(mine)}</div>${S.sadmin?'<label class="anon"><input type="checkbox" id="allh"> 전체 집에 올리기</label>':''}`},{id:'cap',label:'한 줄 메모 (선택)',max:40}],{ok:'올리기',onSave:async v=>{
     const fs=[...$('#f_file').files].slice(0,12),all=!!(topModal().querySelector('#allh')||{}).checked,hs=all?HOUSES.filter(h=>hname(h.id)).map(h=>h.id):[...topModal().querySelectorAll('#hbx input:checked')].map(x=>x.value);
