@@ -305,7 +305,7 @@ input,textarea,select{font-family:inherit;font-size:16px}
 .stage::before,.stage::after{content:"";position:absolute;top:0;bottom:0;width:15%;z-index:2;background:repeating-linear-gradient(90deg,#9b1c2c 0 9px,#7a1422 9px 18px);box-shadow:0 0 14px rgba(0,0,0,.5)}.stage::before{left:0}.stage::after{right:0}
 .stage .spot{position:absolute;left:50%;top:0;width:78%;height:100%;margin-left:-39%;background:linear-gradient(rgba(255,240,170,.55),rgba(255,240,170,.05));clip-path:polygon(38% 0,62% 0,100% 100%,0 100%)}
 .stage .sfl{position:absolute;left:0;right:0;bottom:0;height:46px;background:repeating-linear-gradient(90deg,#b07a4a 0 26px,#9a6a3c 26px 28px);border-top:4px solid #4a2d17;z-index:1}
-.stage .stg{position:absolute;inset:0;z-index:3}.pop2{animation:fin .3s ease}
+.stage .stg{position:absolute;inset:0;z-index:3;display:block;background:none;border:0;border-radius:0;margin:0;overflow:visible}.stage .stg b,.stage .stg span{background:none;border:0;width:auto;margin:0;padding:0;display:inline}.stage .swds span{background:#fff;border:2px solid var(--ink);padding:0 5px}.pop2{animation:fin .3s ease}
 .stage .podw{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);width:56%;text-align:center}
 .stage .podw .chr{height:150px;width:auto;display:block;margin:0 auto -3px}
 .stage .pod{background:linear-gradient(#f0cf78 0 10px,#d6a640 10px);border:3px solid var(--ink);border-radius:6px 6px 0 0;padding:5px 4px 8px;color:var(--ink);font-size:15px;box-shadow:0 4px 0 rgba(0,0,0,.35)}
@@ -313,8 +313,8 @@ input,textarea,select{font-family:inherit;font-size:16px}
 .stage .sa{position:absolute;top:42%;z-index:6;width:32px;height:44px;border-radius:10px;background:var(--cream);border:3px solid var(--ink);color:var(--ink);padding:0;font-size:14px}.stage .sa.l{left:6px}.stage .sa.r{right:6px}
 .stage .cs{position:absolute;left:50%;top:26%;transform:translateX(-50%);background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:16px;padding:12px 18px;text-align:center;font-size:18px;line-height:1.5;white-space:nowrap}.stage .cs::after{content:"";position:absolute;left:50%;bottom:-12px;margin-left:-8px;border:8px solid transparent;border-top:12px solid var(--ink);border-bottom:0}
 .pedestal{background:var(--cream);color:var(--ink);border:3px solid var(--ink);border-radius:10px;padding:10px 6px 8px;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.35)}
-.pedestal .chr{width:78px;margin:0 auto}
-.pedestal b{display:block;margin-top:6px;font-size:14px}
+.peds{gap:6px}.pedestal{display:flex;align-items:center;gap:3px;padding:6px 4px 6px}.pedestal.hd{justify-content:center}.pedestal .pc{flex:none;width:46px}.pedestal .chr{width:44px;margin:0 auto}.pedestal .wds{flex:1;min-width:0;flex-direction:column;align-items:flex-start;justify-content:center;margin-top:0;gap:3px}.pedestal .wds span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px;padding:0 4px;border-width:1.5px}
+.pedestal b{display:block;margin-top:3px;font-size:11px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pedestal .wds{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:6px}
 .pedestal .wds span{background:var(--gold);border:2px solid var(--ink);border-radius:10px;font-size:10px;padding:1px 6px}
 .pedestal .wds em{font-size:10px;color:#8a85a0;font-style:normal}
@@ -1283,11 +1283,11 @@ SCREENS.hall=async()=>{const t=RT;view.innerHTML=`<div class="screen sky">${star
   let hs=[];try{[hs]=await Promise.all([DB.list('houses'),refreshCfg()]);hs.forEach(fixW)}catch(e){}if(t!==RT)return;const map=Object.fromEntries(hs.map(h=>[h.id,h]));
   const ids=HOUSES.filter(h=>hname(h.id)).map(h=>h.id),off=!!S.cfg.texts.hall_off,own=ME&&(ME.house||ldrs(ME)[0]);
   let i=Math.floor(Math.random()*ids.length);TMP.hall={ids,map,i,off};
-  const hide=off&&!S.sadmin,items=ids.map(id=>{const d=map[id]||{},w=topWords(d);return `<div class="pedestal"><div class="hch" data-act="hrs" data-id="${id}">${charSVG(lookOf(d),{pad:1})}</div><b>${esc(hname(id))}</b>${hide?'':`<div class="wds">${w.length?w.map(x=>`<span>${esc(x)}</span>`).join(''):'<em>아직 단어가 없어요</em>'}</div>`}</div>`}).join('');
+  const hide=off&&!S.sadmin,items=ids.map(id=>{const d=map[id]||{},w=topWords(d);return `<div class="pedestal${hide?' hd':''}"><div class="pc"><div class="hch" data-act="hrs" data-id="${id}">${charSVG(lookOf(d),{pad:1})}</div><b>${esc(hname(id))}</b></div>${hide?'':`<div class="wds">${w.length?w.map(x=>`<span>${esc(x)}</span>`).join(''):'<em>아직 없어요</em>'}</div>`}</div>`}).join('');
   view.innerHTML=`<div class="screen sky">${stars(20,91)}${backBtn}${ADMB}<div class="sbody scroll-y" style="padding-top:calc(46px + env(safe-area-inset-top))"><div class="pagehead">🏆 키워드 전당</div>
   <div class="stage"><i class="spot"></i>${hallLive()?'<button class="sa l" data-act="hprev">◀</button><button class="sa r" data-act="hnext">▶</button>':''}<div id="stg" class="stg">${hallStage()}</div><div class="sfl"></div></div>
   ${S.sadmin?`<div style="text-align:center;margin-top:8px"><button class="btn-gold sm" data-act="halltoggle">${off?'🔒 비공개 중 → 공개하기':'🔓 공개 중 → 비공개로'}</button></div>`:''}
-  ${items?`<div class="grid2">${items}</div>`:''}</div></div>`};
+  ${items?`<div class="grid3 peds">${items}</div>`:''}</div></div>`};
 SCREENS.gallery=async()=>{const t=RT;TMP.gs={on:false,set:new Set()};const hd=`<div class="screen sky">${stars(20,92)}${backBtn}${ADMB}<div class="sbody scroll-y" style="padding-top:calc(46px + env(safe-area-inset-top))"><div class="pagehead">📷 추억 사진관</div><div style="text-align:center;padding:0 0 10px"><button class="btn-gold sm" data-act="gadd">📷 사진 올리기</button></div>`;view.innerHTML=hd+`<div class="empty">불러오는 중…</div></div></div>`;
   let ps=[];const mp=new Map();let cursor=null,done=false,busy=false,fail=false,shown=0;TMP.g=ps;
   const take=arr=>{let n=0;arr.forEach(x=>{if(x.type!=='photo')return;const k=x.uid+'|'+x.src,g=mp.get(k);if(g){g.grp.push(x);g.hs.push(x.house)}else{const o={...x,grp:[x],hs:[x.house]};mp.set(k,o);ps.push(o);n++}});return n};
